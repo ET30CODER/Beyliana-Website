@@ -11,7 +11,7 @@ export default function Navbar() {
           <div className="flex-shrink-0 flex items-center">
             <Link href="/">
               <Image
-                src="/beyliana-import-sourcing-logo.svg"
+                src="/images/beyliana-import-sourcing-logo.svg" 
                 alt="Beyliana Import & Sourcing Logo"
                 width={180}
                 height={60}
