@@ -27,18 +27,27 @@ export default function Navbar() {
           </div>
 
           {/* CENTER: DESKTOP NAVIGATION LINKS */}
-          <nav className="hidden md:flex space-x-8" aria-label="Main Navigation">
+          <nav className="hidden lg:flex space-x-5" aria-label="Main Navigation">
             <Link href="/" className="text-[#002060] hover:text-[#F05A28] font-semibold transition-colors duration-200">
               Home
             </Link>
             <Link href="/about-us" className="text-[#002060] hover:text-[#F05A28] font-semibold transition-colors duration-200">
-              About Us
+              About
             </Link>
             <Link href="/services" className="text-[#002060] hover:text-[#F05A28] font-semibold transition-colors duration-200">
               Services
             </Link>
+            <Link href="/tools" className="text-[#002060] hover:text-[#F05A28] font-semibold transition-colors duration-200">
+              Tools
+            </Link>
             <Link href="/import-guides" className="text-[#002060] hover:text-[#F05A28] font-semibold transition-colors duration-200">
-              Import Guides
+              Guides
+            </Link>
+            <Link href="/blog" className="text-[#002060] hover:text-[#F05A28] font-semibold transition-colors duration-200">
+              Blog
+            </Link>
+            <Link href="/faq" className="text-[#002060] hover:text-[#F05A28] font-semibold transition-colors duration-200">
+              FAQ
             </Link>
             <Link href="/contact" className="text-[#002060] hover:text-[#F05A28] font-semibold transition-colors duration-200">
               Contact
@@ -46,7 +55,7 @@ export default function Navbar() {
           </nav>
 
           {/* RIGHT SIDE: WHATSAPP, PHONE & CTA BUTTON (Desktop) */}
-          <div className="hidden md:flex items-center space-x-5">
+          <div className="hidden lg:flex items-center space-x-5">
             
             {/* WhatsApp Button */}
             <a 
@@ -82,17 +91,19 @@ export default function Navbar() {
           </div>
 
           {/* MOBILE MENU BUTTON */}
-          <div className="md:hidden flex items-center">
+          <div className="lg:hidden flex items-center">
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               className="text-[#002060] hover:text-[#F05A28] focus:outline-none p-2"
               aria-label="Toggle mobile menu"
             >
               {isMobileMenuOpen ? (
+                // X Icon (Close)
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                 </svg>
               ) : (
+                // Hamburger Icon (Open)
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
                 </svg>
@@ -104,7 +115,7 @@ export default function Navbar() {
 
       {/* MOBILE MENU DROPDOWN */}
       {isMobileMenuOpen && (
-        <div className="md:hidden bg-white border-t border-gray-100 shadow-lg absolute w-full left-0">
+        <div className="lg:hidden bg-white border-t border-gray-100 shadow-lg absolute w-full left-0">
           <div className="px-4 pt-2 pb-6 space-y-2">
             <Link href="/" className="block px-3 py-3 text-base font-semibold text-[#002060] hover:bg-gray-50 hover:text-[#F05A28] rounded-md" onClick={() => setIsMobileMenuOpen(false)}>
               Home
@@ -115,8 +126,17 @@ export default function Navbar() {
             <Link href="/services" className="block px-3 py-3 text-base font-semibold text-[#002060] hover:bg-gray-50 hover:text-[#F05A28] rounded-md" onClick={() => setIsMobileMenuOpen(false)}>
               Services
             </Link>
+            <Link href="/tools" className="block px-3 py-3 text-base font-semibold text-[#002060] hover:bg-gray-50 hover:text-[#F05A28] rounded-md" onClick={() => setIsMobileMenuOpen(false)}>
+              Tools & Calculators
+            </Link>
             <Link href="/import-guides" className="block px-3 py-3 text-base font-semibold text-[#002060] hover:bg-gray-50 hover:text-[#F05A28] rounded-md" onClick={() => setIsMobileMenuOpen(false)}>
               Import Guides
+            </Link>
+            <Link href="/blog" className="block px-3 py-3 text-base font-semibold text-[#002060] hover:bg-gray-50 hover:text-[#F05A28] rounded-md" onClick={() => setIsMobileMenuOpen(false)}>
+              Blog
+            </Link>
+            <Link href="/faq" className="block px-3 py-3 text-base font-semibold text-[#002060] hover:bg-gray-50 hover:text-[#F05A28] rounded-md" onClick={() => setIsMobileMenuOpen(false)}>
+              FAQ
             </Link>
             <Link href="/contact" className="block px-3 py-3 text-base font-semibold text-[#002060] hover:bg-gray-50 hover:text-[#F05A28] rounded-md" onClick={() => setIsMobileMenuOpen(false)}>
               Contact
