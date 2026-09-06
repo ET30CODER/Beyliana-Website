@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
-   import Footer from "@/components/Footer";
+import Footer from "@/components/Footer"; // ✅ Imported
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -19,20 +19,18 @@ export const metadata: Metadata = {
   description: "Beyliana Import and Sourcing connects businesses with verified suppliers in China, handling sourcing, shipping, and customs clearance to Ethiopia.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">
-        {/* This is where the Navbar lives */}
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
+      <body className="min-h-full flex flex-col bg-white">
         <Navbar />
         
-        {/* This is where your page content will load */}
         <main className="flex-grow">
           {children}
         </main>
+
+        <Footer /> {/* 👈 THIS WAS MISSING! Add this line right here! */}
+        
       </body>
     </html>
   );
