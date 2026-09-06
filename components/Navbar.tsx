@@ -7,9 +7,10 @@ import { usePathname } from 'next/navigation';
 
 export default function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isResourcesOpen, setIsResourcesOpen] = useState(false);
   const pathname = usePathname();
 
-  // Automatically close mobile menu when the user navigates to a new page
+  // Close mobile menu when navigating
   useEffect(() => {
     setIsMobileMenuOpen(false);
   }, [pathname]);
@@ -32,7 +33,7 @@ export default function Navbar() {
 
   return (
     <>
-      {/* Dark Backdrop for Mobile Menu (Click to close) */}
+      {/* Dark Backdrop for Mobile Menu */}
       {isMobileMenuOpen && (
         <div
           className="fixed inset-0 bg-black/50 z-40 lg:hidden backdrop-blur-sm transition-opacity"
@@ -59,14 +60,69 @@ export default function Navbar() {
             </div>
 
             {/* CENTER: DESKTOP NAVIGATION LINKS */}
-            <nav className="hidden lg:flex space-x-2" aria-label="Main Navigation">
+            <nav className="hidden lg:flex items-center space-x-2" aria-label="Main Navigation">
               <Link href="/" className={getDesktopLinkClass('/')}>Home</Link>
               <Link href="/about-us" className={getDesktopLinkClass('/about-us')}>About</Link>
               <Link href="/services" className={getDesktopLinkClass('/services')}>Services</Link>
               <Link href="/tools" className={getDesktopLinkClass('/tools')}>Tools</Link>
-              <Link href="/import-guides" className={getDesktopLinkClass('/import-guides')}>Guides</Link>
-              <Link href="/blog" className={getDesktopLinkClass('/blog')}>Blog</Link>
-              <Link href="/faq" className={getDesktopLinkClass('/faq')}>FAQ</Link>
+              
+              {/* Resources Dropdown */}
+              <div className="relative">
+                <button
+                  onClick={() => setIsResourcesOpen(!isResourcesOpen)}
+                  onMouseEnter={() => setIsResourcesOpen(true)}
+                  className={`px-3 py-2 font-semibold transition-colors duration-200 rounded-md flex items-center gap-1 ${
+                    pathname === '/import-guides' || pathname === '/blog' || pathname === '/faq'
+                      ? "text-[#F05A28] bg-orange-50/50"
+                      : "text-[#002060] hover:text-[#F05A28] hover:bg-gray-50"
+                  }`}
+                >
+                  Resources
+                  <svg xmlns="http://www.w3.org/2000/svg" className={`h-4 w-4 transition-transform ${isResourcesOpen ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                  </svg>
+                </button>
+
+                {/* Dropdown Menu */}
+                {isResourcesOpen && (
+                  <div 
+                    className="absolute top-full left-0 mt-1 w-56 bg-white rounded-lg shadow-xl border border-gray-100 py-2 z-50"
+                    onMouseLeave={() => setIsResourcesOpen(false)}
+                  >
+                    <Link 
+                      href="/import-guides" 
+                      className={`block px-4 py-2.5 text-sm transition-colors ${
+                        pathname === '/import-guides' 
+                          ? "text-[#F05A28] bg-orange-50 font-semibold"
+                          : "text-[#002060] hover:bg-gray-50"
+                      }`}
+                    >
+                       Import Guides
+                    </Link>
+                    <Link 
+                      href="/blog" 
+                      className={`block px-4 py-2.5 text-sm transition-colors ${
+                        pathname === '/blog' 
+                          ? "text-[#F05A28] bg-orange-50 font-semibold"
+                          : "text-[#002060] hover:bg-gray-50"
+                      }`}
+                    >
+                      📝 Blog
+                    </Link>
+                    <Link 
+                      href="/faq" 
+                      className={`block px-4 py-2.5 text-sm transition-colors ${
+                        pathname === '/faq' 
+                          ? "text-[#F05A28] bg-orange-50 font-semibold"
+                          : "text-[#002060] hover:bg-gray-50"
+                      }`}
+                    >
+                      ❓ FAQ
+                    </Link>
+                  </div>
+                )}
+              </div>
+
               <Link href="/contact" className={getDesktopLinkClass('/contact')}>Contact</Link>
             </nav>
 
@@ -136,9 +192,15 @@ export default function Navbar() {
               <Link href="/about-us" className={getMobileLinkClass('/about-us')}>About Us</Link>
               <Link href="/services" className={getMobileLinkClass('/services')}>Services</Link>
               <Link href="/tools" className={getMobileLinkClass('/tools')}>Tools & Calculators</Link>
-              <Link href="/import-guides" className={getMobileLinkClass('/import-guides')}>Import Guides</Link>
-              <Link href="/blog" className={getMobileLinkClass('/blog')}>Blog</Link>
-              <Link href="/faq" className={getMobileLinkClass('/faq')}>FAQ</Link>
+              
+              {/* Resources Section (Mobile) */}
+              <div className="pt-2 pb-2">
+                <p className="px-4 py-2 text-sm font-semibold text-gray-500 uppercase tracking-wider">Resources</p>
+                <Link href="/import-guides" className={getMobileLinkClass('/import-guides')}>📚 Import Guides</Link>
+                <Link href="/blog" className={getMobileLinkClass('/blog')}>📝 Blog</Link>
+                <Link href="/faq" className={getMobileLinkClass('/faq')}> FAQ</Link>
+              </div>
+              
               <Link href="/contact" className={getMobileLinkClass('/contact')}>Contact</Link>
               
               {/* Mobile Contact Actions */}
