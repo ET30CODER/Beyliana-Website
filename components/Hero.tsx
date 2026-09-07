@@ -3,315 +3,419 @@ import Link from 'next/link';
 export default function Hero() {
   return (
     <>
-      {/* ===== HERO SECTION ===== */}
+      {/* ===== COMPACT HERO SECTION ===== */}
       <section 
         className="relative bg-gradient-to-br from-[#001a4d] via-[#002060] to-[#003080] text-white overflow-hidden"
         aria-labelledby="hero-heading"
       >
-        {/* Animated Background Elements - Ethiopia Inspired */}
+        {/* Background Pattern */}
         <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-40 left-20 w-96 h-96 bg-[#F05A28] rounded-full blur-3xl animate-pulse"></div>
-          <div className="absolute bottom-40 right-20 w-[500px] h-[500px] bg-blue-400 rounded-full blur-3xl animate-pulse delay-1000"></div>
+          <div className="absolute top-40 left-20 w-96 h-96 bg-[#F05A28] rounded-full blur-3xl"></div>
+          <div className="absolute bottom-40 right-20 w-[500px] h-[500px] bg-blue-400 rounded-full blur-3xl"></div>
         </div>
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-24 md:pt-28 md:pb-32">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-16 md:pt-28 md:pb-24">
           
-          {/* TOP BADGE - Ethiopia Specific */}
-          <div className="flex justify-center mb-8">
+          {/* TOP BADGE - Bilingual */}
+          <div className="flex justify-center mb-6">
             <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#F05A28]/20 backdrop-blur-sm border border-[#F05A28]/40 text-sm font-semibold">
               <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
               <span className="text-white">
-                🇪🇹 Ethiopia's China Import Specialists
+                🇪🇹 Ethiopia's China Import Experts | የኢትዮጵያ ቻይና ምፖርት ባለሙያዎች
               </span>
             </div>
           </div>
 
-          {/* MAIN HEADING - Unique Positioning */}
-          <div className="text-center max-w-5xl mx-auto mb-8">
+          {/* MAIN HEADING */}
+          <div className="text-center max-w-5xl mx-auto mb-6">
             <h1 
               id="hero-heading"
-              className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight tracking-tight"
+              className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight tracking-tight mb-4"
             >
-              Your Bridge from
+              From China to Ethiopia
               <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#F05A28] to-orange-300">
-                Chinese Factories
+                ሳይጨነቁ ያስገቡ
               </span>
-              <br />
-              to Ethiopian Markets
             </h1>
+            <p className="text-xl text-gray-300 italic">
+              Import Without Worries | ቻይና ያለ ጋት ያስቡ
+            </p>
           </div>
 
-          {/* SUBHEADLINE - Addresses Ethiopian-Specific Challenges */}
-          <p className="text-center text-lg md:text-xl text-gray-300 max-w-3xl mx-auto mb-10 leading-relaxed px-4">
-            We solve Ethiopia's toughest import challenges: <span className="text-white font-semibold">forex shortages</span>, 
-            <span className="text-white font-semibold"> customs delays</span>, and <span className="text-white font-semibold">supplier verification</span>. 
-            From sourcing in Guangzhou to delivery in Bole, we handle everything with transparent ETB pricing 
-            and zero hidden charges.
+          {/* SUBHEADLINE - Compact */}
+          <p className="text-center text-lg md:text-xl text-gray-300 max-w-3xl mx-auto mb-8 leading-relaxed px-4">
+            We handle sourcing, Djibouti shipping, customs clearance & delivery to Addis. 
+            Transparent ETB pricing, zero hidden fees.
           </p>
 
-          {/* DUAL CTAs - Action-Oriented */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16 px-4">
+          {/* PRIMARY CTAs */}
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12 px-4">
             <Link 
               href="/quote"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#F05A28] text-white px-8 py-4 rounded-lg font-bold text-lg hover:bg-[#d94e1f] transition-all shadow-lg hover:shadow-xl hover:scale-105"
             >
+              Get Free Quote
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
               </svg>
-              Get Free Sourcing Quote
             </Link>
             <Link 
               href="/tools"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/10 backdrop-blur-sm border-2 border-white/30 text-white px-8 py-4 rounded-lg font-bold text-lg hover:bg-white/20 transition-all"
             >
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
-              </svg>
-              Landed Cost Calculator
+              Calculate Cost
             </Link>
           </div>
 
-          {/* TRUST BULLETS - Ethiopia-Specific Differentiators */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-4xl mx-auto px-4">
-            <div className="flex items-start gap-3 bg-white/5 backdrop-blur-sm rounded-lg p-4 border border-white/10">
-              <div className="w-10 h-10 rounded-full bg-[#F05A28]/20 flex items-center justify-center flex-shrink-0">
-                <svg className="w-5 h-5 text-[#F05A28]" fill="currentColor" viewBox="0 0 20 20">
-                  <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                </svg>
-              </div>
-              <div>
-                <p className="font-semibold text-white text-sm">Forex Solutions</p>
-                <p className="text-xs text-gray-400 mt-1">Navigate Ethiopia's forex requirements</p>
-              </div>
-            </div>
-            
-            <div className="flex items-start gap-3 bg-white/5 backdrop-blur-sm rounded-lg p-4 border border-white/10">
-              <div className="w-10 h-10 rounded-full bg-[#F05A28]/20 flex items-center justify-center flex-shrink-0">
-                <svg className="w-5 h-5 text-[#F05A28]" fill="currentColor" viewBox="0 0 20 20">
-                  <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                </svg>
-              </div>
-              <div>
-                <p className="font-semibold text-white text-sm">Djibouti Corridor</p>
-                <p className="text-xs text-gray-400 mt-1">Expert handling via Djibouti Port</p>
-              </div>
-            </div>
-            
-            <div className="flex items-start gap-3 bg-white/5 backdrop-blur-sm rounded-lg p-4 border border-white/10">
-              <div className="w-10 h-10 rounded-full bg-[#F05A28]/20 flex items-center justify-center flex-shrink-0">
-                <svg className="w-5 h-5 text-[#F05A28]" fill="currentColor" viewBox="0 0 20 20">
-                  <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                </svg>
-              </div>
-              <div>
-                <p className="font-semibold text-white text-sm">Factory Verification</p>
-                <p className="text-xs text-gray-400 mt-1">On-ground team in Guangzhou</p>
-              </div>
-            </div>
-            
-            <div className="flex items-start gap-3 bg-white/5 backdrop-blur-sm rounded-lg p-4 border border-white/10">
-              <div className="w-10 h-10 rounded-full bg-[#F05A28]/20 flex items-center justify-center flex-shrink-0">
-                <svg className="w-5 h-5 text-[#F05A28]" fill="currentColor" viewBox="0 0 20 20">
-                  <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                </svg>
-              </div>
-              <div>
-                <p className="font-semibold text-white text-sm">Industrial Zone Supply</p>
-                <p className="text-xs text-gray-400 mt-1">Raw materials for manufacturers</p>
-              </div>
-            </div>
+          {/* QUICK LINKS - Internal Navigation */}
+          <div className="flex flex-wrap items-center justify-center gap-6 text-sm px-4">
+            <Link href="/services" className="flex items-center gap-2 text-gray-300 hover:text-[#F05A28] transition-colors">
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+              </svg>
+              Our Services
+            </Link>
+            <Link href="/import-guides" className="flex items-center gap-2 text-gray-300 hover:text-[#F05A28] transition-colors">
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+              </svg>
+              Import Guides
+            </Link>
+            <Link href="/blog" className="flex items-center gap-2 text-gray-300 hover:text-[#F05A28] transition-colors">
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+              </svg>
+              Blog
+            </Link>
+            <Link href="/about-us" className="flex items-center gap-2 text-gray-300 hover:text-[#F05A28] transition-colors">
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+              </svg>
+              About Us
+            </Link>
           </div>
         </div>
 
         {/* Wave Divider */}
         <div className="absolute bottom-0 left-0 right-0">
-          <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-auto">
-            <path d="M0 120L60 110C120 100 240 80 360 70C480 60 600 60 720 65C840 70 960 80 1080 85C1200 90 1320 90 1380 90L1440 90V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0Z" fill="white"/>
+          <svg viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-auto">
+            <path d="M0 80L60 70C120 60 240 40 360 35C480 30 600 40 720 45C840 50 960 50 1080 55C1200 60 1320 70 1380 75L1440 80V80H1380C1320 80 1200 80 1080 80C960 80 840 80 720 80C600 80 480 80 360 80C240 80 120 80 60 80H0Z" fill="white"/>
           </svg>
         </div>
       </section>
 
-      {/* ===== UNIQUE VALUE PROPOSITION SECTION ===== */}
-      <section className="bg-white py-16 border-b border-gray-200">
+      {/* ===== COMPACT STATS BAR ===== */}
+      <section className="bg-white py-8 border-b border-gray-200" aria-label="Key statistics">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+            <div className="p-3">
+              <p className="text-2xl md:text-3xl font-bold text-[#002060]">$5B+</p>
+              <p className="text-xs text-gray-600 font-medium">China-Ethiopia Trade</p>
+            </div>
+            <div className="p-3">
+              <p className="text-2xl md:text-3xl font-bold text-[#002060]">30-45 Days</p>
+              <p className="text-xs text-gray-600 font-medium">Via Djibouti Port</p>
+            </div>
+            <div className="p-3">
+              <p className="text-2xl md:text-3xl font-bold text-[#002060]">500+</p>
+              <p className="text-xs text-gray-600 font-medium">Verified Suppliers</p>
+            </div>
+            <div className="p-3">
+              <p className="text-2xl md:text-3xl font-bold text-[#002060]">100%</p>
+              <p className="text-xs text-gray-600 font-medium">Transparent Pricing</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ===== SERVICES SECTION - Grid with Links ===== */}
+      <section className="bg-gray-50 py-16" aria-labelledby="services-heading">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          
+          {/* Section Header */}
+          <div className="text-center mb-12">
+            <h2 id="services-heading" className="text-3xl md:text-4xl font-bold text-[#002060] mb-4">
+              Our Import Services | አገልግሎቶቻችን
+            </h2>
+            <p className="text-gray-600 text-lg max-w-2xl mx-auto">
+              End-to-end solutions for Ethiopian businesses importing from China
+            </p>
+            <Link 
+              href="/services" 
+              className="inline-flex items-center gap-2 text-[#F05A28] font-semibold hover:underline mt-2"
+            >
+              View All Services
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </Link>
+          </div>
+
+          {/* Services Grid */}
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            
+            {/* Service 1: Product Sourcing */}
+            <Link href="/services#sourcing" className="group bg-white rounded-xl p-6 shadow-sm border border-gray-100 hover:shadow-lg hover:border-[#F05A28]/30 transition-all">
+              <div className="w-12 h-12 rounded-lg bg-[#002060]/10 flex items-center justify-center mb-4 group-hover:bg-[#F05A28]/20 transition-colors">
+                <svg className="w-6 h-6 text-[#002060] group-hover:text-[#F05A28]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" />
+                </svg>
+              </div>
+              <h3 className="text-xl font-bold text-[#002060] mb-2">Product Sourcing</h3>
+              <p className="text-gray-600 text-sm mb-3">Find verified suppliers in Guangzhou, Chengdu & Yiwu. Factory audits & quality checks.</p>
+              <span className="text-[#F05A28] text-sm font-semibold group-hover:translate-x-1 inline-block transition-transform">
+                Learn more →
+              </span>
+            </Link>
+
+            {/* Service 2: Shipping & Logistics */}
+            <Link href="/services#shipping" className="group bg-white rounded-xl p-6 shadow-sm border border-gray-100 hover:shadow-lg hover:border-[#F05A28]/30 transition-all">
+              <div className="w-12 h-12 rounded-lg bg-[#002060]/10 flex items-center justify-center mb-4 group-hover:bg-[#F05A28]/20 transition-colors">
+                <svg className="w-6 h-6 text-[#002060] group-hover:text-[#F05A28]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0" />
+                </svg>
+              </div>
+              <h3 className="text-xl font-bold text-[#002060] mb-2">Sea & Air Freight</h3>
+              <p className="text-gray-600 text-sm mb-3">Djibouti Port clearance, Addis delivery. Air: 10-14 days, Sea: 30-45 days.</p>
+              <span className="text-[#F05A28] text-sm font-semibold group-hover:translate-x-1 inline-block transition-transform">
+                Learn more →
+              </span>
+            </Link>
+
+            {/* Service 3: Customs Clearance */}
+            <Link href="/services#customs" className="group bg-white rounded-xl p-6 shadow-sm border border-gray-100 hover:shadow-lg hover:border-[#F05A28]/30 transition-all">
+              <div className="w-12 h-12 rounded-lg bg-[#002060]/10 flex items-center justify-center mb-4 group-hover:bg-[#F05A28]/20 transition-colors">
+                <svg className="w-6 h-6 text-[#002060] group-hover:text-[#F05A28]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+              </div>
+              <h3 className="text-xl font-bold text-[#002060] mb-2">Customs Clearance</h3>
+              <p className="text-gray-600 text-sm mb-3">Ethiopian Customs Commission compliance, duty payment, documentation.</p>
+              <span className="text-[#F05A28] text-sm font-semibold group-hover:translate-x-1 inline-block transition-transform">
+                Learn more →
+              </span>
+            </Link>
+
+            {/* Service 4: Forex Support */}
+            <Link href="/import-guides/forex-banking" className="group bg-white rounded-xl p-6 shadow-sm border border-gray-100 hover:shadow-lg hover:border-[#F05A28]/30 transition-all">
+              <div className="w-12 h-12 rounded-lg bg-[#002060]/10 flex items-center justify-center mb-4 group-hover:bg-[#F05A28]/20 transition-colors">
+                <svg className="w-6 h-6 text-[#002060] group-hover:text-[#F05A28]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <h3 className="text-xl font-bold text-[#002060] mb-2">Forex & Banking</h3>
+              <p className="text-gray-600 text-sm mb-3">LC guidance, CBE procedures, forex allocation support.</p>
+              <span className="text-[#F05A28] text-sm font-semibold group-hover:translate-x-1 inline-block transition-transform">
+                Read Guide →
+              </span>
+            </Link>
+
+            {/* Service 5: Quality Control */}
+            <Link href="/services#inspection" className="group bg-white rounded-xl p-6 shadow-sm border border-gray-100 hover:shadow-lg hover:border-[#F05A28]/30 transition-all">
+              <div className="w-12 h-12 rounded-lg bg-[#002060]/10 flex items-center justify-center mb-4 group-hover:bg-[#F05A28]/20 transition-colors">
+                <svg className="w-6 h-6 text-[#002060] group-hover:text-[#F05A28]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <h3 className="text-xl font-bold text-[#002060] mb-2">Factory Inspection</h3>
+              <p className="text-gray-600 text-sm mb-3">On-ground quality checks in China before shipment.</p>
+              <span className="text-[#F05A28] text-sm font-semibold group-hover:translate-x-1 inline-block transition-transform">
+                Learn more →
+              </span>
+            </Link>
+
+            {/* Service 6: Industrial Supply */}
+            <Link href="/services#industrial" className="group bg-white rounded-xl p-6 shadow-sm border border-gray-100 hover:shadow-lg hover:border-[#F05A28]/30 transition-all">
+              <div className="w-12 h-12 rounded-lg bg-[#002060]/10 flex items-center justify-center mb-4 group-hover:bg-[#F05A28]/20 transition-colors">
+                <svg className="w-6 h-6 text-[#002060] group-hover:text-[#F05A28]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+                </svg>
+              </div>
+              <h3 className="text-xl font-bold text-[#002060] mb-2">Industrial Zone Supply</h3>
+              <p className="text-gray-600 text-sm mb-3">Raw materials for Bole Lemi, Hawassa, Eastern Industry Zone.</p>
+              <span className="text-[#F05A28] text-sm font-semibold group-hover:translate-x-1 inline-block transition-transform">
+                Learn more →
+              </span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ===== IMPORT GUIDES TEASER ===== */}
+      <section className="bg-white py-16 border-t border-gray-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             
             {/* Left: Content */}
             <div>
-              <h2 className="text-3xl md:text-4xl font-bold text-[#002060] mb-6">
-                Why Ethiopian Businesses Choose Beyliana
+              <h2 className="text-3xl md:text-4xl font-bold text-[#002060] mb-4">
+                Import Guides & Resources
               </h2>
-              <p className="text-gray-600 text-lg leading-relaxed mb-8">
-                While others just ship, we <span className="font-semibold text-[#002060]">solve Ethiopia's unique import challenges</span>. 
-                From navigating forex regulations to clearing complex customs at Djibouti, we've built our entire 
-                operation around the realities of importing to Ethiopia.
+              <p className="text-gray-600 text-lg mb-6">
+                Learn everything about importing from China to Ethiopia: customs procedures, HS codes, 
+                forex requirements, and avoiding common pitfalls.
               </p>
               
-              <div className="space-y-4">
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-lg bg-[#002060]/10 flex items-center justify-center flex-shrink-0">
-                    <span className="text-2xl">🏭</span>
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-[#002060] mb-1">Industrial Zone Specialists</h3>
-                    <p className="text-gray-600 text-sm">Supplying raw materials to Bole Lemi, Hawassa, and Eastern Industry Zone manufacturers</p>
-                  </div>
-                </div>
-                
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-lg bg-[#002060]/10 flex items-center justify-center flex-shrink-0">
-                    <span className="text-2xl"></span>
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-[#002060] mb-1">Forex & Banking Support</h3>
-                    <p className="text-gray-600 text-sm">Guidance on LC requirements, forex allocation, and CBE procedures</p>
-                  </div>
-                </div>
-                
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-lg bg-[#002060]/10 flex items-center justify-center flex-shrink-0">
-                    <span className="text-2xl"></span>
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-[#002060] mb-1">Customs Compliance</h3>
-                    <p className="text-gray-600 text-sm">Expert handling of Ethiopian Customs Commission regulations and documentation</p>
-                  </div>
-                </div>
+              <div className="space-y-3 mb-8">
+                <Link href="/import-guides/customs-procedures" className="flex items-center gap-3 text-gray-700 hover:text-[#F05A28] transition-colors group">
+                  <svg className="w-5 h-5 text-[#F05A28]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                  </svg>
+                  <span className="group-hover:underline">Ethiopian Customs Procedures</span>
+                </Link>
+                <Link href="/import-guides/forex-banking" className="flex items-center gap-3 text-gray-700 hover:text-[#F05A28] transition-colors group">
+                  <svg className="w-5 h-5 text-[#F05A28]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  <span className="group-hover:underline">Forex & LC Requirements</span>
+                </Link>
+                <Link href="/import-guides/djibouti-shipping" className="flex items-center gap-3 text-gray-700 hover:text-[#F05A28] transition-colors group">
+                  <svg className="w-5 h-5 text-[#F05A28]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0" />
+                  </svg>
+                  <span className="group-hover:underline">Djibouti Port Shipping Guide</span>
+                </Link>
               </div>
+
+              <Link 
+                href="/import-guides"
+                className="inline-flex items-center gap-2 bg-[#002060] text-white px-6 py-3 rounded-lg font-bold hover:bg-[#001a4d] transition-all"
+              >
+                Browse All Guides
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </Link>
             </div>
 
-            {/* Right: Visual/Stats */}
+            {/* Right: Visual Card */}
             <div className="bg-gradient-to-br from-[#002060] to-[#003080] rounded-2xl p-8 text-white">
-              <h3 className="text-2xl font-bold mb-6">Trusted by Ethiopian Importers</h3>
-              <div className="space-y-6">
-                <div className="flex items-center justify-between p-4 bg-white/10 rounded-lg">
-                  <span className="text-gray-300">Textile Manufacturers</span>
-                  <span className="text-2xl font-bold text-[#F05A28]">150+</span>
-                </div>
-                <div className="flex items-center justify-between p-4 bg-white/10 rounded-lg">
-                  <span className="text-gray-300">Construction Companies</span>
-                  <span className="text-2xl font-bold text-[#F05A28]">80+</span>
-                </div>
-                <div className="flex items-center justify-between p-4 bg-white/10 rounded-lg">
-                  <span className="text-gray-300">Monthly Shipments</span>
-                  <span className="text-2xl font-bold text-[#F05A28]">50+</span>
-                </div>
-                <div className="flex items-center justify-between p-4 bg-white/10 rounded-lg">
-                  <span className="text-gray-300">Success Rate</span>
-                  <span className="text-2xl font-bold text-[#F05A28]">98%</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ===== STATS BAR ===== */}
-      <section className="bg-gray-50 py-12 border-b border-gray-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-            <div>
-              <p className="text-3xl md:text-4xl font-bold text-[#002060] mb-2">$5B+</p>
-              <p className="text-sm text-gray-600 font-medium">Annual China-Ethiopia Trade</p>
-            </div>
-            <div>
-              <p className="text-3xl md:text-4xl font-bold text-[#002060] mb-2">30-45 Days</p>
-              <p className="text-sm text-gray-600 font-medium">Sea Freight via Djibouti</p>
-            </div>
-            <div>
-              <p className="text-3xl md:text-4xl font-bold text-[#002060] mb-2">10-14 Days</p>
-              <p className="text-sm text-gray-600 font-medium">Air Freight Delivery</p>
-            </div>
-            <div>
-              <p className="text-3xl md:text-4xl font-bold text-[#002060] mb-2">All-In</p>
-              <p className="text-sm text-gray-600 font-medium">Transparent ETB Pricing</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ===== ALREADY HAVE SUPPLIER SECTION - Unique Angle ===== */}
-      <section className="bg-gradient-to-r from-[#002060] to-[#003080] py-16 text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            
-            {/* Left: Content */}
-            <div>
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 text-sm font-semibold mb-4">
-                <span className="text-[#F05A28]">🤝</span>
-                <span>Already Working with Chinese Suppliers?</span>
-              </div>
-              <h2 className="text-3xl md:text-4xl font-bold mb-6">
-                Let Us Handle the Logistics
-              </h2>
-              <p className="text-gray-300 text-lg leading-relaxed mb-8">
-                You've found your supplier. Now let us handle the complex part: navigating Djibouti Port, 
-                Ethiopian customs clearance, forex documentation, and delivery to your warehouse in Addis Ababa, 
-                Dire Dawa, or any industrial zone.
+              <h3 className="text-2xl font-bold mb-4">Free Import Checklist</h3>
+              <p className="text-gray-300 mb-6">
+                Download our comprehensive 20-point checklist for importing from China to Ethiopia. 
+                Avoid costly mistakes and delays.
               </p>
-              
-              <div className="flex flex-col sm:flex-row gap-4">
-                <Link 
-                  href="/shipping-request"
-                  className="inline-flex items-center justify-center gap-2 bg-[#F05A28] text-white px-6 py-3 rounded-lg font-bold hover:bg-[#d94e1f] transition-all shadow-lg"
-                >
-                  Submit Shipping Request
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              <div className="space-y-3 mb-6">
+                <div className="flex items-center gap-3">
+                  <svg className="w-5 h-5 text-[#F05A28]" fill="currentColor" viewBox="0 0 20 20">
+                    <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                   </svg>
-                </Link>
-                <Link 
-                  href="/tools"
-                  className="inline-flex items-center justify-center gap-2 bg-white/10 border-2 border-white/30 text-white px-6 py-3 rounded-lg font-bold hover:bg-white/20 transition-all"
-                >
-                  Calculate Landed Cost
-                </Link>
+                  <span className="text-sm">HS Code Classification</span>
+                </div>
+                <div className="flex items-center gap-3">
+                  <svg className="w-5 h-5 text-[#F05A28]" fill="currentColor" viewBox="0 0 20 20">
+                    <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                  </svg>
+                  <span className="text-sm">Required Documents</span>
+                </div>
+                <div className="flex items-center gap-3">
+                  <svg className="w-5 h-5 text-[#F05A28]" fill="currentColor" viewBox="0 0 20 20">
+                    <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                  </svg>
+                  <span className="text-sm">Duty & VAT Calculator</span>
+                </div>
               </div>
+              <Link 
+                href="/import-guides"
+                className="inline-flex items-center gap-2 bg-[#F05A28] text-white px-6 py-3 rounded-lg font-bold hover:bg-[#d94e1f] transition-all w-full justify-center"
+              >
+                Download Free Guide
+              </Link>
             </div>
+          </div>
+        </div>
+      </section>
 
-            {/* Right: Benefits List */}
-            <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20">
-              <h3 className="text-xl font-bold mb-6">What We Handle For You:</h3>
-              <ul className="space-y-4">
-                <li className="flex items-start gap-3">
-                  <svg className="w-6 h-6 text-[#F05A28] flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
-                    <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                  </svg>
-                  <div>
-                    <p className="font-semibold mb-1">Supplier Coordination</p>
-                    <p className="text-sm text-gray-300">We communicate directly with your Chinese supplier in Mandarin</p>
-                  </div>
-                </li>
-                <li className="flex items-start gap-3">
-                  <svg className="w-6 h-6 text-[#F05A28] flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
-                    <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                  </svg>
-                  <div>
-                    <p className="font-semibold mb-1">Djibouti Port Clearance</p>
-                    <p className="text-sm text-gray-300">Expert handling of port procedures and documentation</p>
-                  </div>
-                </li>
-                <li className="flex items-start gap-3">
-                  <svg className="w-6 h-6 text-[#F05A28] flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
-                    <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                  </svg>
-                  <div>
-                    <p className="font-semibold mb-1">Ethiopian Customs</p>
-                    <p className="text-sm text-gray-300">Complete customs clearance and duty payment</p>
-                  </div>
-                </li>
-                <li className="flex items-start gap-3">
-                  <svg className="w-6 h-6 text-[#F05A28] flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
-                    <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                  </svg>
-                  <div>
-                    <p className="font-semibold mb-1">Door Delivery</p>
-                    <p className="text-sm text-gray-300">Final delivery to your warehouse anywhere in Ethiopia</p>
-                  </div>
-                </li>
-              </ul>
-            </div>
+      {/* ===== BLOG TEASER ===== */}
+      <section className="bg-gray-50 py-16 border-t border-gray-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between mb-8">
+            <h2 className="text-3xl font-bold text-[#002060]">Latest from Our Blog</h2>
+            <Link href="/blog" className="text-[#F05A28] font-semibold hover:underline flex items-center gap-2">
+              View All Posts
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </Link>
+          </div>
+          
+          <div className="grid md:grid-cols-3 gap-6">
+            {/* Blog Post 1 */}
+            <Link href="/blog/ethiopia-china-trade-2024" className="bg-white rounded-xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-lg transition-all group">
+              <div className="h-48 bg-gradient-to-br from-[#002060] to-[#003080] flex items-center justify-center">
+                <span className="text-6xl">🇪🇹🤝🇨🇳</span>
+              </div>
+              <div className="p-6">
+                <p className="text-xs text-gray-500 mb-2">Trade Insights</p>
+                <h3 className="font-bold text-[#002060] mb-2 group-hover:text-[#F05A28] transition-colors">
+                  Ethiopia-China Trade Relations 2024
+                </h3>
+                <p className="text-gray-600 text-sm">
+                  Understanding the $5B+ trade relationship and opportunities for Ethiopian businesses...
+                </p>
+              </div>
+            </Link>
+
+            {/* Blog Post 2 */}
+            <Link href="/blog/djibouti-port-updates" className="bg-white rounded-xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-lg transition-all group">
+              <div className="h-48 bg-gradient-to-br from-[#002060] to-[#003080] flex items-center justify-center">
+                <span className="text-6xl"></span>
+              </div>
+              <div className="p-6">
+                <p className="text-xs text-gray-500 mb-2">Logistics</p>
+                <h3 className="font-bold text-[#002060] mb-2 group-hover:text-[#F05A28] transition-colors">
+                  Djibouti Port Updates & Delays
+                </h3>
+                <p className="text-gray-600 text-sm">
+                  Latest information on port efficiency, new regulations, and how to avoid delays...
+                </p>
+              </div>
+            </Link>
+
+            {/* Blog Post 3 */}
+            <Link href="/blog/top-import-products-2024" className="bg-white rounded-xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-lg transition-all group">
+              <div className="h-48 bg-gradient-to-br from-[#002060] to-[#003080] flex items-center justify-center">
+                <span className="text-6xl">📦</span>
+              </div>
+              <div className="p-6">
+                <p className="text-xs text-gray-500 mb-2">Market Analysis</p>
+                <h3 className="font-bold text-[#002060] mb-2 group-hover:text-[#F05A28] transition-colors">
+                  Top 10 Products to Import in 2024
+                </h3>
+                <p className="text-gray-600 text-sm">
+                  High-demand products in Ethiopia with the best profit margins from China...
+                </p>
+              </div>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ===== FINAL CTA ===== */}
+      <section className="bg-gradient-to-r from-[#002060] to-[#003080] py-16 text-white">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="text-3xl md:text-4xl font-bold mb-6">
+            Ready to Start Importing?
+          </h2>
+          <p className="text-xl text-gray-300 mb-8">
+            Get a free consultation and quote for your next shipment from China to Ethiopia.
+          </p>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <Link 
+              href="/quote"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#F05A28] text-white px-8 py-4 rounded-lg font-bold text-lg hover:bg-[#d94e1f] transition-all shadow-lg"
+            >
+              Request a Quote
+            </Link>
+            <a 
+              href="https://wa.me/8615258994802"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/10 backdrop-blur-sm border-2 border-white/30 text-white px-8 py-4 rounded-lg font-bold text-lg hover:bg-white/20 transition-all"
+            >
+              Chat on WhatsApp
+            </a>
           </div>
         </div>
       </section>
