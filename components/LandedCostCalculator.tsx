@@ -1,19 +1,13 @@
 'use client';
+
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
+
 import { calculateLandedCost } from '@/app/actions/calculate';
 import type { CalculationResult } from '@/app/actions/calculate';
+
 import specificProducts from '@/data/specificProducts.json';
 
-type HSCodeItem = {
-  itemName: string;
-  hsCode: string;
-  duty: number;
-  excise: number;
-  surtax: number;
-  vat: number;
-  wht: number;
-  keywords?: string[];
-};
+import type { HSCodeItem } from '@/components/HSCodeLookup';
 
 type VehicleRecord = {
   id: string;
@@ -111,7 +105,9 @@ const categories: Category[] = [
 ];
 
 const vehicles = specificProducts.vehicles as VehicleRecord[];
+
 const machinery = specificProducts.machinery as VehicleRecord[];
+
 const constructionMaterials = specificProducts.constructionMaterials as Array<
   VehicleRecord & {
     name: string;
@@ -121,6 +117,7 @@ const constructionMaterials = specificProducts.constructionMaterials as Array<
 
 function getVehicleBrand(vehicle: VehicleRecord) {
   const brand = vehicle.brand ?? vehicle.make ?? vehicle.manufacturer;
+
   return typeof brand === 'string' && brand.trim()
     ? brand
     : 'Other';
@@ -131,6 +128,7 @@ function getVehicleModel(vehicle: VehicleRecord) {
     vehicle.model ??
     vehicle.name ??
     vehicle.modelName;
+
   return typeof model === 'string' && model.trim()
     ? model
     : vehicle.id;
@@ -141,15 +139,21 @@ function getVehicleDisplayName(vehicle: VehicleRecord) {
 }
 
 function getVehicleImagePath(vehicle: VehicleRecord) {
-  const raw = typeof vehicle.image === 'string'
-    ? vehicle.image
-    : '';
+  const raw =
+    typeof vehicle.image === 'string'
+      ? vehicle.image
+      : '';
+
   const sourceName = raw.split('/').pop() || '';
+
   const sourceBase = sourceName
     .replace(/\.(jpg|jpeg|png|webp)$/i, '')
     .replace(/-20\d{2}$/i, '');
+
   const idBase = vehicle.id.replace(/-20\d{2}$/i, '');
+
   const base = sourceBase || idBase;
+
   return `/images/${base}.webp`;
 }
 
@@ -191,9 +195,11 @@ function VehicleImage({
   className?: string;
 }) {
   const [failed, setFailed] = useState(false);
+
   useEffect(() => {
     setFailed(false);
   }, [vehicle.id]);
+
   return (
     <div
       className={`relative overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-blue-950 ${className}`}
@@ -201,6 +207,7 @@ function VehicleImage({
       <div className="absolute inset-0 flex items-center justify-center">
         <span className="text-5xl opacity-40">🚘</span>
       </div>
+
       {!failed && (
         <img
           src={getVehicleImagePath(vehicle)}
@@ -209,6 +216,7 @@ function VehicleImage({
           onError={() => setFailed(true)}
         />
       )}
+
       <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
     </div>
   );
@@ -226,6 +234,7 @@ function Field({
       <span className="mb-2 block text-sm font-medium text-slate-700">
         {label}
       </span>
+
       {children}
     </label>
   );
@@ -263,31 +272,41 @@ export default function LandedCostCalculator({
   onClearHSCode?: () => void;
 }) {
   const [category, setCategory] = useState('vehicles');
+
   const [selectedVehicles, setSelectedVehicles] = useState<
     SelectedVehicle[]
   >([]);
+
   const [vehicleSearch, setVehicleSearch] = useState('');
   const [vehicleBrand, setVehicleBrand] = useState('all');
+
   const [vehicleStep, setVehicleStep] = useState<
     'list' | 'details'
   >('list');
-  const [selectedVehicleId, setSelectedVehicleId] = useState<string | null>(
-    null,
-  );
-  const [details, setDetails] = useState<CalculatorDetails>({
-    fob: 0,
-    quantity: 1,
-    weightKg: 0,
-    cbm: 0,
-    shippingType: 'sea-fcl',
-    freight: 0,
-    destination: 'Addis Ababa',
-    year: 2025,
-    customPrice: 0,
-  });
-  const [shippingType, setShippingType] = useState('sea-fcl');
+
+  const [selectedVehicleId, setSelectedVehicleId] =
+    useState<string | null>(null);
+
+  const [details, setDetails] =
+    useState<CalculatorDetails>({
+      fob: 0,
+      quantity: 1,
+      weightKg: 0,
+      cbm: 0,
+      shippingType: 'sea-fcl',
+      freight: 0,
+      destination: 'Addis Ababa',
+      year: 2025,
+      customPrice: 0,
+    });
+
+  const [shippingType, setShippingType] =
+    useState('sea-fcl');
+
   const [loading, setLoading] = useState(false);
-  const [result, setResult] = useState<CalculationResult | null>(null);
+
+  const [result, setResult] =
+    useState<CalculationResult | null>(null);
 
   const brands = useMemo(() => {
     return Array.from(
@@ -297,16 +316,21 @@ export default function LandedCostCalculator({
 
   const filteredVehicles = useMemo(() => {
     const search = vehicleSearch.trim().toLowerCase();
+
     return vehicles.filter((vehicle) => {
       const brand = getVehicleBrand(vehicle);
       const model = getVehicleModel(vehicle);
+
       const matchesBrand =
-        vehicleBrand === 'all' || brand === vehicleBrand;
+        vehicleBrand === 'all' ||
+        brand === vehicleBrand;
+
       const matchesSearch =
         !search ||
         `${brand} ${model}`
           .toLowerCase()
           .includes(search);
+
       return matchesBrand && matchesSearch;
     });
   }, [vehicleSearch, vehicleBrand]);
@@ -319,15 +343,18 @@ export default function LandedCostCalculator({
 
   const toggleVehicle = (vehicle: VehicleRecord) => {
     setResult(null);
+
     setSelectedVehicles((current) => {
       const exists = current.some(
         (item) => item.vehicle.id === vehicle.id,
       );
+
       if (exists) {
         return current.filter(
           (item) => item.vehicle.id !== vehicle.id,
         );
       }
+
       return [
         ...current,
         {
@@ -363,8 +390,11 @@ export default function LandedCostCalculator({
 
   const continueToVehicleDetails = () => {
     if (!selectedVehicles.length) return;
+
     const first = selectedVehicles[0].vehicle;
+
     setSelectedVehicleId(first.id);
+
     setDetails((current) => ({
       ...current,
       fob: first.basePriceUsd,
@@ -375,7 +405,9 @@ export default function LandedCostCalculator({
       year: getVehicleYear(first),
       shippingType,
     }));
+
     setVehicleStep('details');
+
     window.setTimeout(() => {
       document
         .getElementById('vehicle-details')
@@ -386,12 +418,17 @@ export default function LandedCostCalculator({
     }, 50);
   };
 
-  const chooseVehicleForDetails = (vehicleId: string) => {
+  const chooseVehicleForDetails = (
+    vehicleId: string,
+  ) => {
     const item = selectedVehicles.find(
       (selected) => selected.vehicle.id === vehicleId,
     );
+
     if (!item) return;
+
     setSelectedVehicleId(vehicleId);
+
     setDetails((current) => ({
       ...current,
       fob: item.vehicle.basePriceUsd,
@@ -411,6 +448,7 @@ export default function LandedCostCalculator({
       1,
       Math.floor(Number(quantity) || 1),
     );
+
     setSelectedVehicles((current) =>
       current.map((item) =>
         item.vehicle.id === vehicleId
@@ -421,6 +459,7 @@ export default function LandedCostCalculator({
           : item,
       ),
     );
+
     if (vehicleId === selectedVehicleId) {
       updateDetails({
         quantity: safeQuantity,
@@ -429,37 +468,48 @@ export default function LandedCostCalculator({
   };
 
   const handleCalculate = async () => {
-    if (category === 'vehicles' && !selectedVehicle) {
+    if (
+      category === 'vehicles' &&
+      !selectedVehicle
+    ) {
       return;
     }
+
     setLoading(true);
     setResult(null);
+
     try {
-      const calculation = await calculateLandedCost({
-        category,
-        modelId:
-          category === 'vehicles'
-            ? selectedVehicle?.id
-            : undefined,
-        customPrice:
-          category === 'vehicles'
-            ? details.customPrice || details.fob
-            : details.customPrice || undefined,
-        quantity: details.quantity,
-        weightKg: details.weightKg,
-        cbm: details.cbm,
-        shippingType,
-        freight: details.freight,
-        year: details.year,
-        hsCode: selectedHSCode?.hsCode,
-        hsItemName: selectedHSCode?.itemName,
-      });
+      const calculation =
+        await calculateLandedCost({
+          category,
+          modelId:
+            category === 'vehicles'
+              ? selectedVehicle?.id
+              : undefined,
+          customPrice:
+            category === 'vehicles'
+              ? details.customPrice ||
+                details.fob
+              : details.customPrice ||
+                undefined,
+          quantity: details.quantity,
+          weightKg: details.weightKg,
+          cbm: details.cbm,
+          shippingType,
+          freight: details.freight,
+          year: details.year,
+          hsCode: selectedHSCode?.hsCode,
+          hsItemName: selectedHSCode?.itemName,
+        });
+
       setResult(calculation);
     } catch (error) {
       console.error(error);
+
       setResult({
         success: false,
-        error: 'Unable to calculate landed cost. Please check your inputs.',
+        error:
+          'Unable to calculate landed cost. Please check your inputs.',
       } as CalculationResult);
     } finally {
       setLoading(false);
@@ -469,6 +519,7 @@ export default function LandedCostCalculator({
   const switchCategory = (id: string) => {
     setCategory(id);
     setResult(null);
+
     if (id !== 'vehicles') {
       setVehicleStep('list');
       setSelectedVehicleId(null);
@@ -484,13 +535,17 @@ export default function LandedCostCalculator({
           <h2 className="text-xl font-bold text-slate-900">
             What are you importing?
           </h2>
+
           <p className="mt-1 text-sm text-slate-500">
-            Select a product category to start your landed-cost estimate.
+            Select a product category to start your
+            landed-cost estimate.
           </p>
         </div>
+
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {categories.map((item) => {
             const active = category === item.id;
+
             return (
               <button
                 key={item.id}
@@ -506,10 +561,12 @@ export default function LandedCostCalculator({
                   <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-2xl">
                     {item.icon}
                   </div>
+
                   <div>
                     <div className="font-semibold text-slate-900">
                       {item.name}
                     </div>
+
                     <div className="mt-1 text-xs text-slate-500">
                       {item.description}
                     </div>
@@ -531,15 +588,18 @@ export default function LandedCostCalculator({
                     <h2 className="text-2xl font-bold text-slate-900">
                       Choose vehicles
                     </h2>
+
                     <p className="mt-1 text-sm text-slate-500">
-                      Select one or multiple vehicles to compare or
-                      calculate.
+                      Select one or multiple vehicles to
+                      compare or calculate.
                     </p>
                   </div>
+
                   <div className="text-sm font-medium text-blue-600">
                     {selectedVehicles.length} selected
                   </div>
                 </div>
+
                 <div className="mt-5 grid gap-3 md:grid-cols-[1fr_220px]">
                   <Input
                     value={vehicleSearch}
@@ -548,29 +608,41 @@ export default function LandedCostCalculator({
                     }
                     placeholder="Search vehicle or model..."
                   />
+
                   <Select
                     value={vehicleBrand}
                     onChange={(e) =>
                       setVehicleBrand(e.target.value)
                     }
                   >
-                    <option value="all">All brands</option>
+                    <option value="all">
+                      All brands
+                    </option>
+
                     {brands.map((brand) => (
-                      <option key={brand} value={brand}>
+                      <option
+                        key={brand}
+                        value={brand}
+                      >
                         {brand}
                       </option>
                     ))}
                   </Select>
                 </div>
               </div>
+
               <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
                 {filteredVehicles.map((vehicle) => {
-                  const selected = isVehicleSelected(vehicle.id);
+                  const selected =
+                    isVehicleSelected(vehicle.id);
+
                   return (
                     <button
                       key={vehicle.id}
                       type="button"
-                      onClick={() => toggleVehicle(vehicle)}
+                      onClick={() =>
+                        toggleVehicle(vehicle)
+                      }
                       className={`group overflow-hidden rounded-2xl border bg-white text-left transition ${
                         selected
                           ? 'border-blue-500 ring-2 ring-blue-100'
@@ -582,6 +654,7 @@ export default function LandedCostCalculator({
                           vehicle={vehicle}
                           className="h-48 w-full"
                         />
+
                         <div className="absolute left-3 top-3">
                           <div
                             className={`flex h-7 w-7 items-center justify-center rounded-lg border shadow-sm ${
@@ -594,49 +667,67 @@ export default function LandedCostCalculator({
                           </div>
                         </div>
                       </div>
+
                       <div className="p-4">
                         <div className="text-xs font-semibold uppercase tracking-wide text-blue-600">
                           {getVehicleBrand(vehicle)}
                         </div>
+
                         <div className="mt-1 text-lg font-bold text-slate-900">
                           {getVehicleModel(vehicle)}
                         </div>
+
                         {vehicle.variant && (
                           <div className="mt-1 line-clamp-1 text-xs text-slate-500">
                             {vehicle.variant}
                           </div>
                         )}
+
                         <div className="mt-4 grid grid-cols-2 gap-2 text-xs">
                           <div className="rounded-lg bg-slate-50 p-2">
                             <div className="text-slate-400">
                               FOB estimate
                             </div>
+
                             <div className="mt-1 font-semibold text-slate-800">
-                              {formatUsd(vehicle.basePriceUsd)}
+                              {formatUsd(
+                                vehicle.basePriceUsd,
+                              )}
                             </div>
                           </div>
+
                           <div className="rounded-lg bg-slate-50 p-2">
                             <div className="text-slate-400">
                               Weight
                             </div>
+
                             <div className="mt-1 font-semibold text-slate-800">
-                              {formatNumber(vehicle.weightKg)} kg
+                              {formatNumber(
+                                vehicle.weightKg,
+                              )}{' '}
+                              kg
                             </div>
                           </div>
                         </div>
+
                         <div className="mt-3 flex flex-wrap gap-2">
                           <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs text-slate-600">
-                            {getVehiclePowertrain(vehicle)}
+                            {getVehiclePowertrain(
+                              vehicle,
+                            )}
                           </span>
+
                           <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs text-slate-600">
                             {getVehicleType(vehicle)}
                           </span>
+
                           {vehicle.seats && (
                             <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs text-slate-600">
                               {vehicle.seats} seats
                             </span>
                           )}
                         </div>
+
                         <div
                           className={`mt-4 text-sm font-semibold ${
                             selected
@@ -653,11 +744,13 @@ export default function LandedCostCalculator({
                   );
                 })}
               </div>
+
               {!filteredVehicles.length && (
                 <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-12 text-center">
                   <div className="text-lg font-semibold text-slate-800">
                     No vehicles found
                   </div>
+
                   <p className="mt-1 text-sm text-slate-500">
                     Try another model name or brand.
                   </p>
@@ -682,11 +775,16 @@ export default function LandedCostCalculator({
                 selectedVehicle={selectedVehicle}
                 selectedVehicles={selectedVehicles}
                 selectedVehicleId={selectedVehicleId}
-                onSelectVehicle={chooseVehicleForDetails}
-                onUpdateQuantity={updateVehicleQuantity}
+                onSelectVehicle={
+                  chooseVehicleForDetails
+                }
+                onUpdateQuantity={
+                  updateVehicleQuantity
+                }
                 onBack={() => {
                   setVehicleStep('list');
                   setResult(null);
+
                   window.setTimeout(() => {
                     document
                       .getElementById('vehicle-list')
@@ -707,20 +805,25 @@ export default function LandedCostCalculator({
                 <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between lg:px-8">
                   <div className="min-w-0">
                     <div className="text-sm font-bold text-slate-900">
-                      {selectedVehicles.length} vehicle
+                      {selectedVehicles.length}{' '}
+                      vehicle
                       {selectedVehicles.length !== 1
                         ? 's'
                         : ''}{' '}
                       selected
                     </div>
+
                     <div className="mt-0.5 line-clamp-1 text-xs text-slate-500">
                       {selectedVehicles
                         .map(({ vehicle }) =>
-                          getVehicleDisplayName(vehicle),
+                          getVehicleDisplayName(
+                            vehicle,
+                          ),
                         )
                         .join(' • ')}
                     </div>
                   </div>
+
                   <div className="flex gap-2">
                     <button
                       type="button"
@@ -729,9 +832,12 @@ export default function LandedCostCalculator({
                     >
                       Clear
                     </button>
+
                     <button
                       type="button"
-                      onClick={continueToVehicleDetails}
+                      onClick={
+                        continueToVehicleDetails
+                      }
                       className="rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700"
                     >
                       Continue to details →
@@ -754,7 +860,9 @@ export default function LandedCostCalculator({
           loading={loading}
           result={result}
           machinery={machinery}
-          constructionMaterials={constructionMaterials}
+          constructionMaterials={
+            constructionMaterials
+          }
         />
       )}
     </div>
@@ -806,11 +914,14 @@ function VehicleShipmentDetails({
           >
             ← Select different vehicles
           </button>
+
           <h2 className="text-2xl font-bold text-slate-900">
             Shipment details
           </h2>
+
           <p className="mt-1 text-sm text-slate-500">
-            Adjust the shipment assumptions before calculating your landed cost.
+            Adjust the shipment assumptions before
+            calculating your landed cost.
           </p>
         </div>
       </div>
@@ -820,43 +931,50 @@ function VehicleShipmentDetails({
           <div className="mb-3 text-sm font-bold text-slate-900">
             Selected vehicles
           </div>
+
           <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-            {selectedVehicles.map(({ vehicle, quantity }) => {
-              const active =
-                selectedVehicleId === vehicle.id;
-              return (
-                <button
-                  key={vehicle.id}
-                  type="button"
-                  onClick={() =>
-                    onSelectVehicle(vehicle.id)
-                  }
-                  className={`flex items-center gap-3 rounded-xl border bg-white p-3 text-left ${
-                    active
-                      ? 'border-blue-500 ring-2 ring-blue-100'
-                      : 'border-slate-200'
-                  }`}
-                >
-                  <div className="h-14 w-20 shrink-0 overflow-hidden rounded-lg">
-                    <VehicleImage
-                      vehicle={vehicle}
-                      className="h-full w-full"
-                    />
-                  </div>
-                  <div className="min-w-0">
-                    <div className="truncate text-xs font-semibold text-blue-600">
-                      {getVehicleBrand(vehicle)}
+            {selectedVehicles.map(
+              ({ vehicle, quantity }) => {
+                const active =
+                  selectedVehicleId === vehicle.id;
+
+                return (
+                  <button
+                    key={vehicle.id}
+                    type="button"
+                    onClick={() =>
+                      onSelectVehicle(vehicle.id)
+                    }
+                    className={`flex items-center gap-3 rounded-xl border bg-white p-3 text-left ${
+                      active
+                        ? 'border-blue-500 ring-2 ring-blue-100'
+                        : 'border-slate-200'
+                    }`}
+                  >
+                    <div className="h-14 w-20 shrink-0 overflow-hidden rounded-lg">
+                      <VehicleImage
+                        vehicle={vehicle}
+                        className="h-full w-full"
+                      />
                     </div>
-                    <div className="truncate text-sm font-bold text-slate-900">
-                      {getVehicleModel(vehicle)}
+
+                    <div className="min-w-0">
+                      <div className="truncate text-xs font-semibold text-blue-600">
+                        {getVehicleBrand(vehicle)}
+                      </div>
+
+                      <div className="truncate text-sm font-bold text-slate-900">
+                        {getVehicleModel(vehicle)}
+                      </div>
+
+                      <div className="text-xs text-slate-500">
+                        Qty: {quantity}
+                      </div>
                     </div>
-                    <div className="text-xs text-slate-500">
-                      Qty: {quantity}
-                    </div>
-                  </div>
-                </button>
-              );
-            })}
+                  </button>
+                );
+              },
+            )}
           </div>
         </div>
       )}
@@ -868,49 +986,67 @@ function VehicleShipmentDetails({
               vehicle={selectedVehicle}
               className="h-56 w-full lg:h-full"
             />
+
             <div className="p-5">
               <div className="text-xs font-semibold uppercase tracking-wide text-blue-600">
                 {getVehicleBrand(selectedVehicle)}
               </div>
+
               <h3 className="mt-1 text-2xl font-bold text-slate-900">
                 {getVehicleModel(selectedVehicle)}
               </h3>
+
               {selectedVehicle.variant && (
                 <p className="mt-1 text-sm text-slate-500">
                   {selectedVehicle.variant}
                 </p>
               )}
+
               <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
                 <div>
                   <div className="text-xs text-slate-400">
                     China FOB
                   </div>
+
                   <div className="mt-1 font-semibold text-slate-800">
-                    {formatUsd(selectedVehicle.basePriceUsd)}
+                    {formatUsd(
+                      selectedVehicle.basePriceUsd,
+                    )}
                   </div>
                 </div>
+
                 <div>
                   <div className="text-xs text-slate-400">
                     Weight
                   </div>
+
                   <div className="mt-1 font-semibold text-slate-800">
-                    {formatNumber(selectedVehicle.weightKg)} kg
+                    {formatNumber(
+                      selectedVehicle.weightKg,
+                    )}{' '}
+                    kg
                   </div>
                 </div>
+
                 <div>
                   <div className="text-xs text-slate-400">
                     Volume
                   </div>
+
                   <div className="mt-1 font-semibold text-slate-800">
                     {selectedVehicle.cbm} CBM
                   </div>
                 </div>
+
                 <div>
                   <div className="text-xs text-slate-400">
                     Powertrain
                   </div>
+
                   <div className="mt-1 font-semibold text-slate-800">
-                    {getVehiclePowertrain(selectedVehicle)}
+                    {getVehiclePowertrain(
+                      selectedVehicle,
+                    )}
                   </div>
                 </div>
               </div>
@@ -923,13 +1059,16 @@ function VehicleShipmentDetails({
         <h3 className="text-lg font-bold text-slate-900">
           Shipment assumptions
         </h3>
+
         <div className="mt-5 grid gap-5 md:grid-cols-2">
           <Field label="Shipping method">
             <Select
               value={shippingType}
               onChange={(e) => {
                 const value = e.target.value;
+
                 setShippingType(value);
+
                 updateDetails({
                   shippingType: value,
                 });
@@ -938,9 +1077,11 @@ function VehicleShipmentDetails({
               <option value="sea-fcl">
                 Sea — Full Container
               </option>
+
               <option value="sea-lcl">
                 Sea — LCL / Shared
               </option>
+
               <option value="air">
                 Air Freight
               </option>
@@ -972,9 +1113,11 @@ function VehicleShipmentDetails({
                   1,
                   Number(e.target.value) || 1,
                 );
+
                 updateDetails({
                   quantity,
                 });
+
                 if (selectedVehicle) {
                   onUpdateQuantity(
                     selectedVehicle.id,
@@ -985,13 +1128,13 @@ function VehicleShipmentDetails({
             />
           </Field>
 
-          {/* ✅ FIXED: Vehicle year is now a dropdown */}
           <Field label="Vehicle year">
             <Select
               value={details.year}
               onChange={(e) =>
                 updateDetails({
-                  year: Number(e.target.value) || 2025,
+                  year:
+                    Number(e.target.value) || 2025,
                 })
               }
             >
@@ -1012,8 +1155,10 @@ function VehicleShipmentDetails({
                 })
               }
             />
+
             <p className="mt-1 text-xs text-slate-400">
-              Planning estimate. Replace with your actual supplier quotation.
+              Planning estimate. Replace with your
+              actual supplier quotation.
             </p>
           </Field>
 
@@ -1046,7 +1191,9 @@ function VehicleShipmentDetails({
         </button>
       </div>
 
-      {result && <CalculationResultView result={result} />}
+      {result && (
+        <CalculationResultView result={result} />
+      )}
     </div>
   );
 }
@@ -1087,31 +1234,30 @@ function GenericCategoryCalculator({
 }) {
   const [selectedProductId, setSelectedProductId] =
     useState('');
+
   const products =
     category === 'machinery'
       ? machinery
       : constructionMaterials;
+
   const selectedProduct = products.find(
     (item) => item.id === selectedProductId,
   );
 
   useEffect(() => {
     if (!selectedProduct) return;
+
+    const price =
+      Number(selectedProduct.basePriceUsd) ||
+      Number(
+        (selectedProduct as { defaultFob?: number })
+          .defaultFob,
+      ) ||
+      0;
+
     updateDetails({
-      fob:
-        Number(selectedProduct.basePriceUsd) ||
-        Number(
-          (selectedProduct as { defaultFob?: number })
-            .defaultFob,
-        ) ||
-        0,
-      customPrice:
-        Number(selectedProduct.basePriceUsd) ||
-        Number(
-          (selectedProduct as { defaultFob?: number })
-            .defaultFob,
-        ) ||
-        0,
+      fob: price,
+      customPrice: price,
       weightKg:
         Number(selectedProduct.weightKg) || 0,
       cbm: Number(selectedProduct.cbm) || 0,
@@ -1126,13 +1272,16 @@ function GenericCategoryCalculator({
             <div className="text-xs font-semibold uppercase tracking-wide text-blue-600">
               HS code selected
             </div>
+
             <div className="mt-1 font-bold text-slate-900">
               {selectedHSCode.hsCode}
             </div>
+
             <div className="text-sm text-slate-600">
               {selectedHSCode.itemName}
             </div>
           </div>
+
           {onClearHSCode && (
             <button
               type="button"
@@ -1150,10 +1299,12 @@ function GenericCategoryCalculator({
           <h2 className="text-xl font-bold text-slate-900">
             Choose machinery
           </h2>
+
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
             {machinery.map((item) => {
               const active =
                 selectedProductId === item.id;
+
               return (
                 <button
                   key={item.id}
@@ -1168,14 +1319,24 @@ function GenericCategoryCalculator({
                   }`}
                 >
                   <div className="font-semibold text-slate-900">
-                    {String(item.type || 'Machinery')}
+                    {String(
+                      item.type || 'Machinery',
+                    )}
                   </div>
+
                   <div className="mt-1 text-sm text-slate-500">
-                    {String(item.model || item.name || item.id)}
+                    {String(
+                      item.model ||
+                        item.name ||
+                        item.id,
+                    )}
                   </div>
+
                   <div className="mt-3 font-bold text-slate-800">
                     {formatUsd(
-                      Number(item.basePriceUsd) || 0,
+                      Number(
+                        item.basePriceUsd,
+                      ) || 0,
                     )}
                   </div>
                 </button>
@@ -1190,32 +1351,41 @@ function GenericCategoryCalculator({
           <h2 className="text-xl font-bold text-slate-900">
             Choose construction material
           </h2>
+
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
-            {constructionMaterials.map((item) => {
-              const active =
-                selectedProductId === item.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() =>
-                    setSelectedProductId(item.id)
-                  }
-                  className={`rounded-2xl border p-4 text-left ${
-                    active
-                      ? 'border-blue-500 bg-blue-50'
-                      : 'border-slate-200 bg-white'
-                  }`}
-                >
-                  <div className="font-semibold text-slate-900">
-                    {item.name}
-                  </div>
-                  <div className="mt-2 font-bold text-slate-800">
-                    {formatUsd(item.defaultFob)}
-                  </div>
-                </button>
-              );
-            })}
+            {constructionMaterials.map(
+              (item) => {
+                const active =
+                  selectedProductId === item.id;
+
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() =>
+                      setSelectedProductId(
+                        item.id,
+                      )
+                    }
+                    className={`rounded-2xl border p-4 text-left ${
+                      active
+                        ? 'border-blue-500 bg-blue-50'
+                        : 'border-slate-200 bg-white'
+                    }`}
+                  >
+                    <div className="font-semibold text-slate-900">
+                      {item.name}
+                    </div>
+
+                    <div className="mt-2 font-bold text-slate-800">
+                      {formatUsd(
+                        item.defaultFob,
+                      )}
+                    </div>
+                  </button>
+                );
+              },
+            )}
           </div>
         </section>
       )}
@@ -1224,6 +1394,7 @@ function GenericCategoryCalculator({
         <h3 className="text-lg font-bold text-slate-900">
           Shipment details
         </h3>
+
         <div className="mt-5 grid gap-5 md:grid-cols-2">
           <Field label="FOB value (USD)">
             <Input
@@ -1274,7 +1445,8 @@ function GenericCategoryCalculator({
               value={details.cbm}
               onChange={(e) =>
                 updateDetails({
-                  cbm: Number(e.target.value) || 0,
+                  cbm:
+                    Number(e.target.value) || 0,
                 })
               }
             />
@@ -1285,6 +1457,7 @@ function GenericCategoryCalculator({
               value={shippingType}
               onChange={(e) => {
                 setShippingType(e.target.value);
+
                 updateDetails({
                   shippingType: e.target.value,
                 });
@@ -1293,9 +1466,11 @@ function GenericCategoryCalculator({
               <option value="sea-fcl">
                 Sea — Full Container
               </option>
+
               <option value="sea-lcl">
                 Sea — LCL / Shared
               </option>
+
               <option value="air">
                 Air Freight
               </option>
@@ -1331,7 +1506,9 @@ function GenericCategoryCalculator({
         </button>
       </div>
 
-      {result && <CalculationResultView result={result} />}
+      {result && (
+        <CalculationResultView result={result} />
+      )}
     </div>
   );
 }
@@ -1341,7 +1518,6 @@ function CalculationResultView({
 }: {
   result: CalculationResult;
 }) {
-  // ✅ FIXED: Added !result.breakdown to satisfy TypeScript
   if (!result.success || !result.breakdown) {
     return (
       <div className="rounded-2xl border border-red-200 bg-red-50 p-5 text-red-700">
@@ -1359,9 +1535,11 @@ function CalculationResultView({
         <div className="text-sm text-slate-300">
           Estimated landed cost
         </div>
+
         <div className="mt-2 text-4xl font-bold">
           {formatUsd(breakdown.totalUsd)}
         </div>
+
         <div className="mt-1 text-sm text-slate-400">
           ≈ {formatNumber(breakdown.totalEtb)} ETB
         </div>
@@ -1371,56 +1549,69 @@ function CalculationResultView({
         <h3 className="text-lg font-bold text-slate-900">
           Cost breakdown
         </h3>
+
         <div className="mt-4 divide-y divide-slate-100">
           <ResultRow
             label="Item / FOB"
             value={breakdown.itemCost}
           />
+
           <ResultRow
             label="Freight"
             value={breakdown.freightCost}
           />
+
           <ResultRow
             label="Insurance"
             value={breakdown.insurance}
           />
+
           <ResultRow
             label="Local charges"
             value={breakdown.localCharges}
           />
+
           <ResultRow
             label="CIF"
             value={breakdown.cifTotal}
             strong
           />
+
           <ResultRow
             label={`Customs duty (${breakdown.dutyRate}%)`}
             value={breakdown.customsDuty}
           />
+
           <ResultRow
             label={`Excise (${breakdown.exciseRate}%)`}
             value={breakdown.exciseDuty}
           />
+
           <ResultRow
             label={`VAT (${breakdown.vatRate}%)`}
             value={breakdown.vat}
           />
+
           <ResultRow
             label={`Surtax (${breakdown.surtaxRate}%)`}
             value={breakdown.surtax}
           />
+
           <ResultRow
             label={`WHT (${breakdown.whtRate}%)`}
             value={breakdown.wht}
           />
+
           <ResultRow
             label="License fee"
             value={breakdown.licenseFee}
           />
+
           <div className="flex items-center justify-between pt-4">
             <span className="font-bold text-slate-900">
               Total landed cost
             </span>
+
             <span className="text-xl font-bold text-blue-600">
               {formatUsd(breakdown.totalUsd)}
             </span>
@@ -1428,9 +1619,10 @@ function CalculationResultView({
         </div>
 
         <div className="mt-6 rounded-xl bg-amber-50 p-4 text-xs leading-5 text-amber-800">
-          This is a planning estimate. Actual customs valuation,
-          taxes, freight, port charges, exchange rates and other
-          import costs may differ.
+          This is a planning estimate. Actual customs
+          valuation, taxes, freight, port charges,
+          exchange rates and other import costs may
+          differ.
         </div>
       </div>
     </section>
@@ -1455,6 +1647,7 @@ function ResultRow({
       <span className="text-sm text-slate-600">
         {label}
       </span>
+
       <span
         className={`text-sm ${
           strong
