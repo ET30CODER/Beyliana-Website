@@ -1,0 +1,137 @@
+[
+  {
+    "hsCode": "8703.80.00",
+    "itemName": "Electric Vehicles (EVs)",
+    "keywords": ["ev", "electric car", "byd", "tesla", "zeekr", "leopard"],
+    "duty": 0,
+    "surtax": 0,
+    "vat": 15,
+    "category": "vehicles"
+  },
+  {
+    "hsCode": "8703.23.00",
+    "itemName": "Gasoline Vehicles (Passenger)",
+    "keywords": ["gas car", "petrol car", "toyota", "suv"],
+    "duty": 30,
+    "surtax": 10,
+    "vat": 15,
+    "category": "vehicles"
+  },
+  {
+    "hsCode": "6907.21.00",
+    "itemName": "Ceramic Floor & Wall Tiles",
+    "keywords": ["ceramic", "tiles", "flooring", "bathroom tiles"],
+    "duty": 10,
+    "surtax": 10,
+    "vat": 15,
+    "category": "construction"
+  },
+  {
+    "hsCode": "7214.20.00",
+    "itemName": "Steel Bars and Rods (Rebar)",
+    "keywords": ["steel", "rebar", "iron", "construction metal"],
+    "duty": 5,
+    "surtax": 10,
+    "vat": 15,
+    "category": "construction"
+  },
+  {
+    "hsCode": "8471.30.00",
+    "itemName": "Laptops and Portable Computers",
+    "keywords": ["laptop", "computer", "macbook", "hp", "dell"],
+    "duty": 0,
+    "surtax": 0,
+    "vat": 15,
+    "category": "electronics"
+  },
+  {
+    "hsCode": "8517.12.00",
+    "itemName": "Smartphones and Mobile Phones",
+    "keywords": ["phone", "smartphone", "iphone", "samsung", "tecno"],
+    "duty": 5,
+    "surtax": 10,
+    "vat": 15,
+    "category": "electronics"
+  },
+  {
+    "hsCode": "6109.10.00",
+    "itemName": "Cotton T-Shirts and Apparel",
+    "keywords": ["t-shirt", "clothes", "apparel", "cotton", "textile"],
+    "duty": 30,
+    "surtax": 10,
+    "vat": 15,
+    "category": "textiles"
+  },
+  {
+    "hsCode": "8479.89.00",
+    "itemName": "Industrial Machinery (Excavators, Loaders)",
+    "keywords": ["excavator", "machinery", "loader", "crane", "tractor"],
+    "duty": 5,
+    "surtax": 10,
+    "vat": 15,
+    "category": "machinery"
+  },
+  {
+    "hsCode": "8541.40.00",
+    "itemName": "Solar Panels and Photovoltaic Cells",
+    "keywords": ["solar", "solar panel", "photovoltaic", "renewable energy"],
+    "duty": 0,
+    "surtax": 0,
+    "vat": 15,
+    "category": "electronics"
+  },
+  {
+    "hsCode": "3926.90.00",
+    "itemName": "Plastic Products and Pipes",
+    "keywords": ["plastic", "pvc pipe", "plastic sheets"],
+    "duty": 10,
+    "surtax": 10,
+    "vat": 15,
+    "category": "construction"
+  },
+  {
+    "hsCode": "8708.99.00",
+    "itemName": "Vehicle Spare Parts and Accessories",
+    "keywords": ["spare parts", "car parts", "tires", "brakes", "engine parts"],
+    "duty": 10,
+    "surtax": 10,
+    "vat": 15,
+    "category": "vehicles"
+  },
+  {
+    "hsCode": "9403.60.00",
+    "itemName": "Wooden Furniture",
+    "keywords": ["furniture", "wooden table", "chair", "bed", "cabinet"],
+    "duty": 10,
+    "surtax": 10,
+    "vat": 15,
+    "category": "general"
+  },
+  {
+    "hsCode": "3304.99.00",
+    "itemName": "Cosmetics and Beauty Products",
+    "keywords": ["cosmetics", "makeup", "skincare", "perfume"],
+    "duty": 10,
+    "surtax": 10,
+    "vat": 15,
+    "category": "general"
+  },
+  {
+    "hsCode": "8516.79.00",
+    "itemName": "Home Appliances (Blenders, Heaters, etc.)",
+    "keywords": ["appliance", "blender", "heater", "microwave", "fridge"],
+    "duty": 10,
+    "surtax": 10,
+    "vat": 15,
+    "category": "electronics"
+  },
+  {
+    "hsCode": "3004.90.00",
+    "itemName": "Pharmaceuticals and Medicines",
+    "keywords": ["medicine", "pharmaceutical", "drugs", "supplements"],
+    "duty": 0,
+    "surtax": 0,
+    "vat": 15,
+    "category": "general"
+  }
+]
