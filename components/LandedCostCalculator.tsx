@@ -92,7 +92,7 @@ const categories: Category[] = [
     id: 'textiles',
     name: 'Textiles',
     description: 'Clothing and textile products',
-    icon: '',
+    icon: '👕',
     defaultFob: 3000,
   },
   {
@@ -985,7 +985,7 @@ function VehicleShipmentDetails({
             />
           </Field>
 
-          {/* ✅ FIXED: Clean dropdown with just 2025 and 2026 */}
+          {/* ✅ FIXED: Vehicle year is now a dropdown */}
           <Field label="Vehicle year">
             <Select
               value={details.year}
@@ -1341,7 +1341,8 @@ function CalculationResultView({
 }: {
   result: CalculationResult;
 }) {
-  if (!result.success) {
+  // ✅ FIXED: Added !result.breakdown to satisfy TypeScript
+  if (!result.success || !result.breakdown) {
     return (
       <div className="rounded-2xl border border-red-200 bg-red-50 p-5 text-red-700">
         {result.error ||
