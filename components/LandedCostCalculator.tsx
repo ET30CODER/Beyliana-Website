@@ -1,303 +1,1468 @@
 'use client';
-
-import { useState } from 'react';
-import { calculateLandedCost, CalculationResult } from '@/app/actions/calculate';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { calculateLandedCost } from '@/app/actions/calculate';
+import type { CalculationResult } from '@/app/actions/calculate';
 import specificProducts from '@/data/specificProducts.json';
 
-export default function LandedCostCalculator() {
-  const [step, setStep] = useState(1);
-  const [category, setCategory] = useState<any>(null);
-  const [shippingType, setShippingType] = useState('lcl');
-  const [details, setDetails] = useState<any>({ quantity: 1, year: 2025 });
-  const [selectedBrand, setSelectedBrand] = useState('');
+type HSCodeItem = {
+  itemName: string;
+  hsCode: string;
+  duty: number;
+  excise: number;
+  surtax: number;
+  vat: number;
+  wht: number;
+  keywords?: string[];
+};
+
+type VehicleRecord = {
+  id: string;
+  make?: string;
+  brand?: string;
+  manufacturer?: string;
+  model?: string;
+  name?: string;
+  modelName?: string;
+  variant?: string;
+  powertrain?: string;
+  vehicleType?: string;
+  seats?: number;
+  year?: number;
+  basePriceUsd: number;
+  weightKg: number;
+  cbm: number;
+  priceType?: string;
+  hsCode?: string;
+  customsForm?: string;
+  image?: string;
+  [key: string]: unknown;
+};
+
+type SelectedVehicle = {
+  vehicle: VehicleRecord;
+  quantity: number;
+};
+
+type CalculatorDetails = {
+  fob: number;
+  quantity: number;
+  weightKg: number;
+  cbm: number;
+  shippingType: string;
+  freight: number;
+  destination: string;
+  year: number;
+  customPrice: number;
+};
+
+type Category = {
+  id: string;
+  name: string;
+  description: string;
+  icon: string;
+  defaultFob?: number;
+  duty?: number;
+  excise?: number;
+  surtax?: number;
+  vat?: number;
+  wht?: number;
+};
+
+const categories: Category[] = [
+  {
+    id: 'vehicles',
+    name: 'Vehicles',
+    description: 'Cars, EVs and commercial vehicles',
+    icon: '🚘',
+  },
+  {
+    id: 'machinery',
+    name: 'Machinery',
+    description: 'Construction and industrial machinery',
+    icon: '🏗️',
+  },
+  {
+    id: 'construction',
+    name: 'Construction Materials',
+    description: 'Tiles, doors, sanitary ware and steel',
+    icon: '🧱',
+    defaultFob: 5000,
+  },
+  {
+    id: 'textiles',
+    name: 'Textiles',
+    description: 'Clothing and textile products',
+    icon: '',
+    defaultFob: 3000,
+  },
+  {
+    id: 'electronics',
+    name: 'Electronics',
+    description: 'Phones, electronics and equipment',
+    icon: '📱',
+    defaultFob: 3000,
+  },
+  {
+    id: 'lcl-shared',
+    name: 'LCL / Shared Cargo',
+    description: 'Small shipments and shared containers',
+    icon: '📦',
+  },
+];
+
+const vehicles = specificProducts.vehicles as VehicleRecord[];
+const machinery = specificProducts.machinery as VehicleRecord[];
+const constructionMaterials = specificProducts.constructionMaterials as Array<
+  VehicleRecord & {
+    name: string;
+    defaultFob: number;
+  }
+>;
+
+function getVehicleBrand(vehicle: VehicleRecord) {
+  const brand = vehicle.brand ?? vehicle.make ?? vehicle.manufacturer;
+  return typeof brand === 'string' && brand.trim()
+    ? brand
+    : 'Other';
+}
+
+function getVehicleModel(vehicle: VehicleRecord) {
+  const model =
+    vehicle.model ??
+    vehicle.name ??
+    vehicle.modelName;
+  return typeof model === 'string' && model.trim()
+    ? model
+    : vehicle.id;
+}
+
+function getVehicleDisplayName(vehicle: VehicleRecord) {
+  return `${getVehicleBrand(vehicle)} ${getVehicleModel(vehicle)}`;
+}
+
+function getVehicleImagePath(vehicle: VehicleRecord) {
+  const raw = typeof vehicle.image === 'string'
+    ? vehicle.image
+    : '';
+  const sourceName = raw.split('/').pop() || '';
+  const sourceBase = sourceName
+    .replace(/\.(jpg|jpeg|png|webp)$/i, '')
+    .replace(/-20\d{2}$/i, '');
+  const idBase = vehicle.id.replace(/-20\d{2}$/i, '');
+  const base = sourceBase || idBase;
+  return `/images/${base}.webp`;
+}
+
+function getVehiclePowertrain(vehicle: VehicleRecord) {
+  return typeof vehicle.powertrain === 'string'
+    ? vehicle.powertrain
+    : 'Vehicle';
+}
+
+function getVehicleType(vehicle: VehicleRecord) {
+  return typeof vehicle.vehicleType === 'string'
+    ? vehicle.vehicleType
+    : 'Vehicle';
+}
+
+function getVehicleYear(vehicle: VehicleRecord) {
+  return Number(vehicle.year) || 2025;
+}
+
+function formatUsd(value: number) {
+  return new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: 'USD',
+    maximumFractionDigits: 0,
+  }).format(value);
+}
+
+function formatNumber(value: number) {
+  return new Intl.NumberFormat('en-US', {
+    maximumFractionDigits: 0,
+  }).format(value);
+}
+
+function VehicleImage({
+  vehicle,
+  className = '',
+}: {
+  vehicle: VehicleRecord;
+  className?: string;
+}) {
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    setFailed(false);
+  }, [vehicle.id]);
+  return (
+    <div
+      className={`relative overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-blue-950 ${className}`}
+    >
+      <div className="absolute inset-0 flex items-center justify-center">
+        <span className="text-5xl opacity-40">🚘</span>
+      </div>
+      {!failed && (
+        <img
+          src={getVehicleImagePath(vehicle)}
+          alt={getVehicleDisplayName(vehicle)}
+          className="absolute inset-0 h-full w-full object-cover"
+          onError={() => setFailed(true)}
+        />
+      )}
+      <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
+    </div>
+  );
+}
+
+function Field({
+  label,
+  children,
+}: {
+  label: string;
+  children: ReactNode;
+}) {
+  return (
+    <label className="block">
+      <span className="mb-2 block text-sm font-medium text-slate-700">
+        {label}
+      </span>
+      {children}
+    </label>
+  );
+}
+
+function Input({
+  className = '',
+  ...props
+}: React.InputHTMLAttributes<HTMLInputElement>) {
+  return (
+    <input
+      {...props}
+      className={`w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100 ${className}`}
+    />
+  );
+}
+
+function Select({
+  className = '',
+  ...props
+}: React.SelectHTMLAttributes<HTMLSelectElement>) {
+  return (
+    <select
+      {...props}
+      className={`w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100 ${className}`}
+    />
+  );
+}
+
+export default function LandedCostCalculator({
+  selectedHSCode,
+  onClearHSCode,
+}: {
+  selectedHSCode?: HSCodeItem | null;
+  onClearHSCode?: () => void;
+}) {
+  const [category, setCategory] = useState('vehicles');
+  const [selectedVehicles, setSelectedVehicles] = useState<
+    SelectedVehicle[]
+  >([]);
+  const [vehicleSearch, setVehicleSearch] = useState('');
+  const [vehicleBrand, setVehicleBrand] = useState('all');
+  const [vehicleStep, setVehicleStep] = useState<
+    'list' | 'details'
+  >('list');
+  const [selectedVehicleId, setSelectedVehicleId] = useState<string | null>(
+    null,
+  );
+  const [details, setDetails] = useState<CalculatorDetails>({
+    fob: 0,
+    quantity: 1,
+    weightKg: 0,
+    cbm: 0,
+    shippingType: 'sea-fcl',
+    freight: 0,
+    destination: 'Addis Ababa',
+    year: 2025,
+    customPrice: 0,
+  });
+  const [shippingType, setShippingType] = useState('sea-fcl');
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<CalculationResult | null>(null);
-  const [error, setError] = useState('');
 
-  const availableBrands = Array.from(new Set(specificProducts.vehicles.map(v => v.make)));
+  const brands = useMemo(() => {
+    return Array.from(
+      new Set(vehicles.map(getVehicleBrand)),
+    ).sort();
+  }, []);
 
-  const commonColors = [
-    { name: 'White', hex: '#FFFFFF' }, { name: 'Black', hex: '#000000' },
-    { name: 'Silver', hex: '#C0C0C0' }, { name: 'Grey', hex: '#808080' },
-    { name: 'Red', hex: '#DC143C' }, { name: 'Blue', hex: '#0000FF' },
-    { name: 'Gold', hex: '#FFD700' }, { name: 'Green', hex: '#228B22' },
-  ];
+  const filteredVehicles = useMemo(() => {
+    const search = vehicleSearch.trim().toLowerCase();
+    return vehicles.filter((vehicle) => {
+      const brand = getVehicleBrand(vehicle);
+      const model = getVehicleModel(vehicle);
+      const matchesBrand =
+        vehicleBrand === 'all' || brand === vehicleBrand;
+      const matchesSearch =
+        !search ||
+        `${brand} ${model}`
+          .toLowerCase()
+          .includes(search);
+      return matchesBrand && matchesSearch;
+    });
+  }, [vehicleSearch, vehicleBrand]);
 
-  const categories = [
-    { id: 'vehicles', label: 'Electric Vehicles (EVs)', icon: '⚡', desc: 'BYD, VW, Mercedes, Leopard' },
-    { id: 'machinery', label: 'Construction Machinery', icon: '🏗️', desc: 'Excavators, Loaders, Cranes' },
-    { id: 'construction', label: 'Finishing Materials', icon: '🧱', desc: 'For Developers: Ceramics, doors' },
-    { id: 'textiles', label: 'Textiles & Shoes', icon: '👕', desc: 'Clothing, fabrics, footwear' },
-    { id: 'electronics', label: 'Electronics', icon: '📱', desc: 'Phones, laptops, appliances' },
-    { id: 'lcl-shared', label: 'LCL / Shared Container', icon: '📦', desc: 'Small businesses: Pay by CBM' },
-  ];
+  const isVehicleSelected = (vehicleId: string) => {
+    return selectedVehicles.some(
+      (item) => item.vehicle.id === vehicleId,
+    );
+  };
+
+  const toggleVehicle = (vehicle: VehicleRecord) => {
+    setResult(null);
+    setSelectedVehicles((current) => {
+      const exists = current.some(
+        (item) => item.vehicle.id === vehicle.id,
+      );
+      if (exists) {
+        return current.filter(
+          (item) => item.vehicle.id !== vehicle.id,
+        );
+      }
+      return [
+        ...current,
+        {
+          vehicle,
+          quantity: 1,
+        },
+      ];
+    });
+  };
+
+  const clearVehicleSelection = () => {
+    setSelectedVehicles([]);
+    setSelectedVehicleId(null);
+    setVehicleStep('list');
+    setResult(null);
+  };
+
+  const selectedVehicle =
+    selectedVehicles.find(
+      (item) => item.vehicle.id === selectedVehicleId,
+    )?.vehicle ??
+    selectedVehicles[0]?.vehicle ??
+    null;
+
+  const updateDetails = (
+    updates: Partial<CalculatorDetails>,
+  ) => {
+    setDetails((current) => ({
+      ...current,
+      ...updates,
+    }));
+  };
+
+  const continueToVehicleDetails = () => {
+    if (!selectedVehicles.length) return;
+    const first = selectedVehicles[0].vehicle;
+    setSelectedVehicleId(first.id);
+    setDetails((current) => ({
+      ...current,
+      fob: first.basePriceUsd,
+      customPrice: first.basePriceUsd,
+      quantity: 1,
+      weightKg: first.weightKg,
+      cbm: first.cbm,
+      year: getVehicleYear(first),
+      shippingType,
+    }));
+    setVehicleStep('details');
+    window.setTimeout(() => {
+      document
+        .getElementById('vehicle-details')
+        ?.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start',
+        });
+    }, 50);
+  };
+
+  const chooseVehicleForDetails = (vehicleId: string) => {
+    const item = selectedVehicles.find(
+      (selected) => selected.vehicle.id === vehicleId,
+    );
+    if (!item) return;
+    setSelectedVehicleId(vehicleId);
+    setDetails((current) => ({
+      ...current,
+      fob: item.vehicle.basePriceUsd,
+      customPrice: item.vehicle.basePriceUsd,
+      quantity: item.quantity,
+      weightKg: item.vehicle.weightKg,
+      cbm: item.vehicle.cbm,
+      year: getVehicleYear(item.vehicle),
+    }));
+  };
+
+  const updateVehicleQuantity = (
+    vehicleId: string,
+    quantity: number,
+  ) => {
+    const safeQuantity = Math.max(
+      1,
+      Math.floor(Number(quantity) || 1),
+    );
+    setSelectedVehicles((current) =>
+      current.map((item) =>
+        item.vehicle.id === vehicleId
+          ? {
+              ...item,
+              quantity: safeQuantity,
+            }
+          : item,
+      ),
+    );
+    if (vehicleId === selectedVehicleId) {
+      updateDetails({
+        quantity: safeQuantity,
+      });
+    }
+  };
 
   const handleCalculate = async () => {
+    if (category === 'vehicles' && !selectedVehicle) {
+      return;
+    }
     setLoading(true);
-    setError('');
     setResult(null);
     try {
-      const res = await calculateLandedCost(category.id, shippingType, details);
-      if (res.success && res.breakdown) {
-        setResult(res);
-        setStep(3);
-      } else {
-        setError(res.error || 'Calculation failed. Please check your inputs.');
-      }
-    } catch (err) {
-      console.error('Calculation error:', err);
-      setError('An error occurred. Please try again.');
+      const calculation = await calculateLandedCost({
+        category,
+        modelId:
+          category === 'vehicles'
+            ? selectedVehicle?.id
+            : undefined,
+        customPrice:
+          category === 'vehicles'
+            ? details.customPrice || details.fob
+            : details.customPrice || undefined,
+        quantity: details.quantity,
+        weightKg: details.weightKg,
+        cbm: details.cbm,
+        shippingType,
+        freight: details.freight,
+        year: details.year,
+        hsCode: selectedHSCode?.hsCode,
+        hsItemName: selectedHSCode?.itemName,
+      });
+      setResult(calculation);
+    } catch (error) {
+      console.error(error);
+      setResult({
+        success: false,
+        error: 'Unable to calculate landed cost. Please check your inputs.',
+      } as CalculationResult);
     } finally {
       setLoading(false);
     }
   };
 
-  const formatCurrency = (val: number, isEtb = false) => {
-    return new Intl.NumberFormat('en-US', { style: 'currency', currency: isEtb ? 'ETB' : 'USD', maximumFractionDigits: 0 }).format(val);
+  const switchCategory = (id: string) => {
+    setCategory(id);
+    setResult(null);
+    if (id !== 'vehicles') {
+      setVehicleStep('list');
+      setSelectedVehicleId(null);
+      setSelectedVehicles([]);
+    }
   };
 
   return (
-    <div className="max-w-4xl mx-auto bg-white rounded-2xl shadow-xl border border-gray-100 p-8 md:p-12">
-      {/* Progress Bar */}
-      <div className="flex items-center justify-center gap-2 mb-10">
-        <div className={`h-2 w-16 rounded-full transition-colors ${step >= 1 ? 'bg-[#F05A28]' : 'bg-gray-200'}`}></div>
-        <div className={`h-2 w-16 rounded-full transition-colors ${step >= 2 ? 'bg-[#F05A28]' : 'bg-gray-200'}`}></div>
-        <div className={`h-2 w-16 rounded-full transition-colors ${step >= 3 ? 'bg-[#F05A28]' : 'bg-gray-200'}`}></div>
+    <div className="space-y-8">
+      {/* CATEGORY SELECTOR */}
+      <section>
+        <div className="mb-4">
+          <h2 className="text-xl font-bold text-slate-900">
+            What are you importing?
+          </h2>
+          <p className="mt-1 text-sm text-slate-500">
+            Select a product category to start your landed-cost estimate.
+          </p>
+        </div>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {categories.map((item) => {
+            const active = category === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => switchCategory(item.id)}
+                className={`rounded-2xl border p-4 text-left transition ${
+                  active
+                    ? 'border-blue-500 bg-blue-50 shadow-sm'
+                    : 'border-slate-200 bg-white hover:border-slate-300 hover:shadow-sm'
+                }`}
+              >
+                <div className="flex items-start gap-3">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-2xl">
+                    {item.icon}
+                  </div>
+                  <div>
+                    <div className="font-semibold text-slate-900">
+                      {item.name}
+                    </div>
+                    <div className="mt-1 text-xs text-slate-500">
+                      {item.description}
+                    </div>
+                  </div>
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
+      {category === 'vehicles' ? (
+        <>
+          {vehicleStep === 'list' && (
+            <section id="vehicle-list">
+              <div className="mb-5">
+                <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+                  <div>
+                    <h2 className="text-2xl font-bold text-slate-900">
+                      Choose vehicles
+                    </h2>
+                    <p className="mt-1 text-sm text-slate-500">
+                      Select one or multiple vehicles to compare or
+                      calculate.
+                    </p>
+                  </div>
+                  <div className="text-sm font-medium text-blue-600">
+                    {selectedVehicles.length} selected
+                  </div>
+                </div>
+                <div className="mt-5 grid gap-3 md:grid-cols-[1fr_220px]">
+                  <Input
+                    value={vehicleSearch}
+                    onChange={(e) =>
+                      setVehicleSearch(e.target.value)
+                    }
+                    placeholder="Search vehicle or model..."
+                  />
+                  <Select
+                    value={vehicleBrand}
+                    onChange={(e) =>
+                      setVehicleBrand(e.target.value)
+                    }
+                  >
+                    <option value="all">All brands</option>
+                    {brands.map((brand) => (
+                      <option key={brand} value={brand}>
+                        {brand}
+                      </option>
+                    ))}
+                  </Select>
+                </div>
+              </div>
+              <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+                {filteredVehicles.map((vehicle) => {
+                  const selected = isVehicleSelected(vehicle.id);
+                  return (
+                    <button
+                      key={vehicle.id}
+                      type="button"
+                      onClick={() => toggleVehicle(vehicle)}
+                      className={`group overflow-hidden rounded-2xl border bg-white text-left transition ${
+                        selected
+                          ? 'border-blue-500 ring-2 ring-blue-100'
+                          : 'border-slate-200 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-lg'
+                      }`}
+                    >
+                      <div className="relative">
+                        <VehicleImage
+                          vehicle={vehicle}
+                          className="h-48 w-full"
+                        />
+                        <div className="absolute left-3 top-3">
+                          <div
+                            className={`flex h-7 w-7 items-center justify-center rounded-lg border shadow-sm ${
+                              selected
+                                ? 'border-blue-600 bg-blue-600 text-white'
+                                : 'border-white/80 bg-white/90 text-transparent'
+                            }`}
+                          >
+                            ✓
+                          </div>
+                        </div>
+                      </div>
+                      <div className="p-4">
+                        <div className="text-xs font-semibold uppercase tracking-wide text-blue-600">
+                          {getVehicleBrand(vehicle)}
+                        </div>
+                        <div className="mt-1 text-lg font-bold text-slate-900">
+                          {getVehicleModel(vehicle)}
+                        </div>
+                        {vehicle.variant && (
+                          <div className="mt-1 line-clamp-1 text-xs text-slate-500">
+                            {vehicle.variant}
+                          </div>
+                        )}
+                        <div className="mt-4 grid grid-cols-2 gap-2 text-xs">
+                          <div className="rounded-lg bg-slate-50 p-2">
+                            <div className="text-slate-400">
+                              FOB estimate
+                            </div>
+                            <div className="mt-1 font-semibold text-slate-800">
+                              {formatUsd(vehicle.basePriceUsd)}
+                            </div>
+                          </div>
+                          <div className="rounded-lg bg-slate-50 p-2">
+                            <div className="text-slate-400">
+                              Weight
+                            </div>
+                            <div className="mt-1 font-semibold text-slate-800">
+                              {formatNumber(vehicle.weightKg)} kg
+                            </div>
+                          </div>
+                        </div>
+                        <div className="mt-3 flex flex-wrap gap-2">
+                          <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs text-slate-600">
+                            {getVehiclePowertrain(vehicle)}
+                          </span>
+                          <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs text-slate-600">
+                            {getVehicleType(vehicle)}
+                          </span>
+                          {vehicle.seats && (
+                            <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs text-slate-600">
+                              {vehicle.seats} seats
+                            </span>
+                          )}
+                        </div>
+                        <div
+                          className={`mt-4 text-sm font-semibold ${
+                            selected
+                              ? 'text-blue-600'
+                              : 'text-slate-500 group-hover:text-blue-600'
+                          }`}
+                        >
+                          {selected
+                            ? 'Selected ✓'
+                            : 'Select vehicle'}
+                        </div>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+              {!filteredVehicles.length && (
+                <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-12 text-center">
+                  <div className="text-lg font-semibold text-slate-800">
+                    No vehicles found
+                  </div>
+                  <p className="mt-1 text-sm text-slate-500">
+                    Try another model name or brand.
+                  </p>
+                </div>
+              )}
+            </section>
+          )}
+
+          {vehicleStep === 'details' && (
+            <section
+              id="vehicle-details"
+              className="scroll-mt-6"
+            >
+              <VehicleShipmentDetails
+                details={details}
+                shippingType={shippingType}
+                setShippingType={setShippingType}
+                updateDetails={updateDetails}
+                onCalculate={handleCalculate}
+                loading={loading}
+                result={result}
+                selectedVehicle={selectedVehicle}
+                selectedVehicles={selectedVehicles}
+                selectedVehicleId={selectedVehicleId}
+                onSelectVehicle={chooseVehicleForDetails}
+                onUpdateQuantity={updateVehicleQuantity}
+                onBack={() => {
+                  setVehicleStep('list');
+                  setResult(null);
+                  window.setTimeout(() => {
+                    document
+                      .getElementById('vehicle-list')
+                      ?.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start',
+                      });
+                  }, 50);
+                }}
+              />
+            </section>
+          )}
+
+          {/* STICKY VEHICLE SELECTION BAR */}
+          {vehicleStep === 'list' &&
+            selectedVehicles.length > 0 && (
+              <div className="fixed inset-x-0 bottom-0 z-50 border-t border-slate-200 bg-white/95 shadow-[0_-10px_30px_rgba(0,0,0,0.08)] backdrop-blur">
+                <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between lg:px-8">
+                  <div className="min-w-0">
+                    <div className="text-sm font-bold text-slate-900">
+                      {selectedVehicles.length} vehicle
+                      {selectedVehicles.length !== 1
+                        ? 's'
+                        : ''}{' '}
+                      selected
+                    </div>
+                    <div className="mt-0.5 line-clamp-1 text-xs text-slate-500">
+                      {selectedVehicles
+                        .map(({ vehicle }) =>
+                          getVehicleDisplayName(vehicle),
+                        )
+                        .join(' • ')}
+                    </div>
+                  </div>
+                  <div className="flex gap-2">
+                    <button
+                      type="button"
+                      onClick={clearVehicleSelection}
+                      className="rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+                    >
+                      Clear
+                    </button>
+                    <button
+                      type="button"
+                      onClick={continueToVehicleDetails}
+                      className="rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700"
+                    >
+                      Continue to details →
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
+        </>
+      ) : (
+        <GenericCategoryCalculator
+          category={category}
+          details={details}
+          updateDetails={updateDetails}
+          shippingType={shippingType}
+          setShippingType={setShippingType}
+          selectedHSCode={selectedHSCode}
+          onClearHSCode={onClearHSCode}
+          onCalculate={handleCalculate}
+          loading={loading}
+          result={result}
+          machinery={machinery}
+          constructionMaterials={constructionMaterials}
+        />
+      )}
+    </div>
+  );
+}
+
+function VehicleShipmentDetails({
+  details,
+  shippingType,
+  setShippingType,
+  updateDetails,
+  onCalculate,
+  loading,
+  result,
+  selectedVehicle,
+  selectedVehicles,
+  selectedVehicleId,
+  onSelectVehicle,
+  onUpdateQuantity,
+  onBack,
+}: {
+  details: CalculatorDetails;
+  shippingType: string;
+  setShippingType: (value: string) => void;
+  updateDetails: (
+    updates: Partial<CalculatorDetails>,
+  ) => void;
+  onCalculate: () => void;
+  loading: boolean;
+  result: CalculationResult | null;
+  selectedVehicle: VehicleRecord | null;
+  selectedVehicles: SelectedVehicle[];
+  selectedVehicleId: string | null;
+  onSelectVehicle: (vehicleId: string) => void;
+  onUpdateQuantity: (
+    vehicleId: string,
+    quantity: number,
+  ) => void;
+  onBack: () => void;
+}) {
+  return (
+    <div className="space-y-6">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <button
+            type="button"
+            onClick={onBack}
+            className="mb-3 text-sm font-semibold text-blue-600 hover:text-blue-700"
+          >
+            ← Select different vehicles
+          </button>
+          <h2 className="text-2xl font-bold text-slate-900">
+            Shipment details
+          </h2>
+          <p className="mt-1 text-sm text-slate-500">
+            Adjust the shipment assumptions before calculating your landed cost.
+          </p>
+        </div>
       </div>
 
-      {/* STEP 1: Category */}
-      {step === 1 && (
-        <div className="text-center">
-          <h2 className="text-3xl font-bold text-[#002060] mb-2">What are you importing?</h2>
-          <p className="text-gray-600 mb-8">Select a category to see the specific requirements.</p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {categories.map((cat) => (
-              <button key={cat.id} onClick={() => { setCategory(cat); setStep(2); }}
-                className="flex flex-col items-center p-6 bg-gray-50 border-2 border-gray-100 rounded-xl hover:border-[#F05A28] hover:bg-orange-50 transition-all cursor-pointer">
-                <span className="text-4xl mb-2">{cat.icon}</span>
-                <span className="font-bold text-[#002060]">{cat.label}</span>
-                <span className="text-xs text-[#F05A28] font-semibold mt-1">{cat.desc}</span>
-              </button>
-            ))}
+      {selectedVehicles.length > 1 && (
+        <div className="rounded-2xl border border-blue-100 bg-blue-50 p-4">
+          <div className="mb-3 text-sm font-bold text-slate-900">
+            Selected vehicles
+          </div>
+          <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            {selectedVehicles.map(({ vehicle, quantity }) => {
+              const active =
+                selectedVehicleId === vehicle.id;
+              return (
+                <button
+                  key={vehicle.id}
+                  type="button"
+                  onClick={() =>
+                    onSelectVehicle(vehicle.id)
+                  }
+                  className={`flex items-center gap-3 rounded-xl border bg-white p-3 text-left ${
+                    active
+                      ? 'border-blue-500 ring-2 ring-blue-100'
+                      : 'border-slate-200'
+                  }`}
+                >
+                  <div className="h-14 w-20 shrink-0 overflow-hidden rounded-lg">
+                    <VehicleImage
+                      vehicle={vehicle}
+                      className="h-full w-full"
+                    />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="truncate text-xs font-semibold text-blue-600">
+                      {getVehicleBrand(vehicle)}
+                    </div>
+                    <div className="truncate text-sm font-bold text-slate-900">
+                      {getVehicleModel(vehicle)}
+                    </div>
+                    <div className="text-xs text-slate-500">
+                      Qty: {quantity}
+                    </div>
+                  </div>
+                </button>
+              );
+            })}
           </div>
         </div>
       )}
 
-      {/* STEP 2: Dynamic Details Form */}
-      {step === 2 && category && (
-        <div className="text-center">
-          <h2 className="text-3xl font-bold text-[#002060] mb-2">Shipment Details</h2>
-          <p className="text-gray-600 mb-8">Configuring for: <span className="font-bold text-[#F05A28]">{category.label}</span></p>
-          
-          <div className="max-w-lg mx-auto text-left space-y-6 bg-gray-50 p-6 rounded-xl border border-gray-200">
-            
-            {/* VEHICLES */}
-            {category.id === 'vehicles' && (
-              <>
+      {selectedVehicle && (
+        <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
+          <div className="grid lg:grid-cols-[300px_1fr]">
+            <VehicleImage
+              vehicle={selectedVehicle}
+              className="h-56 w-full lg:h-full"
+            />
+            <div className="p-5">
+              <div className="text-xs font-semibold uppercase tracking-wide text-blue-600">
+                {getVehicleBrand(selectedVehicle)}
+              </div>
+              <h3 className="mt-1 text-2xl font-bold text-slate-900">
+                {getVehicleModel(selectedVehicle)}
+              </h3>
+              {selectedVehicle.variant && (
+                <p className="mt-1 text-sm text-slate-500">
+                  {selectedVehicle.variant}
+                </p>
+              )}
+              <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
                 <div>
-                  <label className="block text-sm font-bold text-gray-700 mb-3">1. Select Brand</label>
-                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                    {availableBrands.map((brand) => (
-                      <button key={brand} type="button" onClick={() => { setSelectedBrand(brand); setDetails({...details, modelId: ''}); }}
-                        className={`p-3 rounded-lg border-2 text-sm font-bold transition-all cursor-pointer ${selectedBrand === brand ? 'border-[#F05A28] bg-orange-50 text-[#F05A28]' : 'border-gray-200 bg-white text-gray-600 hover:border-gray-400'}`}>
-                        {brand}
-                      </button>
-                    ))}
+                  <div className="text-xs text-slate-400">
+                    China FOB
+                  </div>
+                  <div className="mt-1 font-semibold text-slate-800">
+                    {formatUsd(selectedVehicle.basePriceUsd)}
                   </div>
                 </div>
-                {selectedBrand && (
-                  <div>
-                    <label className="block text-sm font-bold text-gray-700 mb-2">2. Select {selectedBrand} Model</label>
-                    <select value={details.modelId || ''} onChange={(e) => setDetails({...details, modelId: e.target.value})} className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#F05A28] bg-white text-gray-900 font-medium">
-                      <option value="">-- Choose a Model --</option>
-                      {specificProducts.vehicles.filter(v => v.make === selectedBrand).map((v) => (
-                        <option key={v.id} value={v.id}>{v.model} (Est. ${v.basePriceUsd.toLocaleString()})</option>
-                      ))}
-                    </select>
-                  </div>
-                )}
                 <div>
-                  <label className="block text-sm font-bold text-gray-700 mb-2">3. Model Year</label>
-                  <div className="grid grid-cols-2 gap-3">
-                    <button type="button" onClick={() => setDetails({...details, year: 2025})} className={`p-3 rounded-lg border-2 text-sm font-bold transition-all cursor-pointer ${details.year === 2025 ? 'border-[#F05A28] bg-orange-50 text-[#F05A28]' : 'border-gray-200 bg-white text-gray-600 hover:border-gray-400'}`}>2025 Model</button>
-                    <button type="button" onClick={() => setDetails({...details, year: 2026})} className={`p-3 rounded-lg border-2 text-sm font-bold transition-all cursor-pointer ${details.year === 2026 ? 'border-[#F05A28] bg-orange-50 text-[#F05A28]' : 'border-gray-200 bg-white text-gray-600 hover:border-gray-400'}`}>2026 Model</button>
+                  <div className="text-xs text-slate-400">
+                    Weight
+                  </div>
+                  <div className="mt-1 font-semibold text-slate-800">
+                    {formatNumber(selectedVehicle.weightKg)} kg
                   </div>
                 </div>
-                <div className="grid grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-sm font-bold text-gray-700 mb-2">4. Quantity (Cars)</label>
-                    <input type="number" value={details.quantity || 1} onChange={(e) => setDetails({...details, quantity: parseInt(e.target.value)})} className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#F05A28] text-gray-900" />
+                <div>
+                  <div className="text-xs text-slate-400">
+                    Volume
                   </div>
-                  <div>
-                    <label className="block text-sm font-bold text-gray-700 mb-2">5. Color</label>
-                    <select value={details.color || ''} onChange={(e) => setDetails({...details, color: e.target.value})} className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#F05A28] bg-white text-gray-900 font-medium">
-                      <option value="">-- Choose Color --</option>
-                      {commonColors.map((c) => <option key={c.name} value={c.name}>{c.name}</option>)}
-                    </select>
+                  <div className="mt-1 font-semibold text-slate-800">
+                    {selectedVehicle.cbm} CBM
                   </div>
                 </div>
-                <div className="p-4 bg-gradient-to-r from-[#002060] to-[#003080] rounded-lg text-white text-center">
-                  <p className="font-bold text-sm mb-2">Can't find the vehicle you're looking for?</p>
-                  <p className="text-xs text-gray-200 mb-3">We can source ANY electric vehicle from China - including custom orders and exclusive models.</p>
-                  <a href="https://wa.me/8615258994802?text=Hi Beyliana, I'm looking for a specific EV that wasn't listed in your calculator. Can you help me source it?" target="_blank" rel="noopener noreferrer" className="inline-block bg-[#F05A28] text-white px-4 py-2 rounded-lg text-sm font-bold hover:bg-[#d94e1f] transition-all">Message Us - We'll Find It! 💬</a>
-                </div>
-                <div className="p-3 bg-blue-50 border border-blue-200 rounded-lg text-sm text-blue-800">
-                  <strong>📋 Note:</strong> Importing vehicles requires a valid Import License. We have included an estimated license processing fee in your final quote.
-                </div>
-              </>
-            )}
-
-            {/* MACHINERY */}
-            {category.id === 'machinery' && (
-              <>
                 <div>
-                  <label className="block text-sm font-bold text-gray-700 mb-2">1. Select Equipment Type</label>
-                  <select value={details.modelId || ''} onChange={(e) => setDetails({...details, modelId: e.target.value})} className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#F05A28] bg-white text-gray-900 font-medium">
-                    <option value="">-- Choose Equipment --</option>
-                    {specificProducts.machinery.map((m) => <option key={m.id} value={m.id}>{m.type} - {m.model} (Est. ${m.basePriceUsd.toLocaleString()})</option>)}
-                  </select>
-                </div>
-                <div>
-                  <label className="block text-sm font-bold text-gray-700 mb-2">2. Quantity (Units)</label>
-                  <input type="number" value={details.quantity || 1} onChange={(e) => setDetails({...details, quantity: parseInt(e.target.value)})} className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#F05A28] text-gray-900" />
-                </div>
-              </>
-            )}
-
-            {/* CONSTRUCTION MATERIALS */}
-            {category.id === 'construction' && (
-              <>
-                <div>
-                  <label className="block text-sm font-bold text-gray-700 mb-2">1. Select Material Type</label>
-                  <select value={details.materialId || ''} onChange={(e) => setDetails({...details, materialId: e.target.value})} className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#F05A28] bg-white text-gray-900 font-medium">
-                    <option value="">-- Choose Material --</option>
-                    {specificProducts.constructionMaterials.map((m) => <option key={m.id} value={m.id}>{m.name} (Avg. ${m.defaultFob} / {m.cbm} CBM)</option>)}
-                  </select>
-                </div>
-                <div>
-                  <label className="block text-sm font-bold text-gray-700 mb-2">2. Number of Batches/Loads</label>
-                  <input type="number" value={details.quantity || 1} onChange={(e) => setDetails({...details, quantity: parseInt(e.target.value)})} className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#F05A28] text-gray-900" />
-                </div>
-                <div className="p-3 bg-blue-50 border border-blue-200 rounded-lg text-sm text-blue-800">
-                  <strong>💡 Tip for Developers:</strong> Select your material type above, and we will auto-estimate the average CBM and weight for a standard shipment. You can override this in the "Custom Price" field if you have exact supplier quotes.
-                </div>
-              </>
-            )}
-
-            {/* LCL / SHARED CONTAINER */}
-            {category.id === 'lcl-shared' && (
-              <>
-                <div>
-                  <label className="block text-sm font-bold text-gray-700 mb-2">1. What are you shipping? (Optional Helper)</label>
-                  <select value={details.lclItemId || ''} onChange={(e) => {
-                    const item = specificProducts.lclCommonItems.find(i => i.id === e.target.value);
-                    if (item) {
-                      setDetails({...details, lclItemId: e.target.value, quantity: 10}); // Default to 10 units
-                    } else {
-                      setDetails({...details, lclItemId: e.target.value});
-                    }
-                  }} className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#F05A28] bg-white text-gray-900 font-medium">
-                    <option value="">-- Select to auto-estimate CBM --</option>
-                    {specificProducts.lclCommonItems.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
-                  </select>
-                </div>
-                <div className="grid grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-sm font-bold text-gray-700 mb-2">2. Total Volume (CBM)</label>
-                    <input type="number" value={details.quantity || ''} onChange={(e) => setDetails({...details, quantity: parseFloat(e.target.value)})} placeholder="e.g., 5" className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#F05A28] text-gray-900" />
+                  <div className="text-xs text-slate-400">
+                    Powertrain
                   </div>
-                  <div>
-                    <label className="block text-sm font-bold text-gray-700 mb-2">3. Supplier Price (USD)</label>
-                    <input type="number" value={details.customPrice || ''} onChange={(e) => setDetails({...details, customPrice: parseFloat(e.target.value)})} placeholder="Total USD value" className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#F05A28] text-gray-900" />
+                  <div className="mt-1 font-semibold text-slate-800">
+                    {getVehiclePowertrain(selectedVehicle)}
                   </div>
-                </div>
-                <div className="p-3 bg-green-50 border border-green-200 rounded-lg text-sm text-green-800">
-                  <strong>🤝 Shared Container (LCL):</strong> Perfect for small businesses! You only pay for the space (CBM) you use. We combine your goods with others to save you money.
-                </div>
-              </>
-            )}
-
-            {/* GENERIC FALLBACK (Textiles, Electronics) */}
-            {!['vehicles', 'machinery', 'construction', 'lcl-shared'].includes(category.id) && (
-              <>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                  {['lcl', 'fcl20', 'fcl40', 'air'].map((type) => (
-                    <button key={type} onClick={() => setShippingType(type)} className={`p-3 border-2 rounded-xl transition-all cursor-pointer text-center ${shippingType === type ? 'border-[#F05A28] bg-orange-50' : 'border-gray-200 bg-white'}`}>
-                      <span className="text-xl block mb-1">{type === 'lcl' ? '📦' : type === 'air' ? '✈️' : '🚢'}</span>
-                      <span className="font-bold text-[#002060] text-xs block uppercase">{type}</span>
-                    </button>
-                  ))}
-                </div>
-                <div>
-                  <label className="block text-sm font-bold text-gray-700 mb-2">{shippingType === 'lcl' ? 'Volume (CBM)' : shippingType === 'air' ? 'Weight (KG)' : 'Containers'}</label>
-                  <input type="number" value={details.quantity || ''} onChange={(e) => setDetails({...details, quantity: parseFloat(e.target.value)})} placeholder={shippingType === 'lcl' ? 'e.g., 5' : '1'} className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#F05A28] text-gray-900" />
-                </div>
-                <div>
-                  <label className="block text-sm font-bold text-gray-700 mb-2">Supplier Price (USD) - Optional</label>
-                  <input type="number" value={details.customPrice || ''} onChange={(e) => setDetails({...details, customPrice: parseFloat(e.target.value)})} placeholder={`Market avg: ~$${category.defaultFob}`} className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#F05A28] text-gray-900" />
-                </div>
-              </>
-            )}
-          </div>
-
-          {error && <div className="mt-6 p-4 bg-red-50 border border-red-200 rounded-lg text-red-800 text-sm"><strong>Error:</strong> {error}</div>}
-
-          <button onClick={handleCalculate} disabled={loading || (category.id === 'vehicles' && !details.modelId) || (category.id === 'machinery' && !details.modelId) || (category.id === 'construction' && !details.materialId)}
-            className="mt-8 bg-[#F05A28] text-white px-10 py-4 rounded-lg font-bold text-lg hover:bg-[#d94e1f] transition-all shadow-lg disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer">
-            {loading ? 'Calculating...' : 'Calculate Landed Cost'}
-          </button>
-          <button onClick={() => setStep(1)} className="block mx-auto mt-4 text-gray-500 hover:text-[#F05A28] underline cursor-pointer">← Go back</button>
-        </div>
-      )}
-
-      {/* STEP 3: The Receipt */}
-      {step === 3 && result?.breakdown && (
-        <div className="text-left">
-          <div className="text-center mb-8">
-            <h2 className="text-3xl font-bold text-[#002060] mb-2">Your Landed Cost Estimate</h2>
-            <p className="text-gray-600">For {category.label} {details.modelId ? `(${details.modelId})` : ''} {details.materialId ? `(${details.materialId})` : ''} {details.year ? `- ${details.year}` : ''} {details.color ? `- ${details.color}` : ''}</p>
-          </div>
-
-          <div className="bg-gray-50 rounded-xl p-6 border border-gray-200 space-y-3">
-            <div className="flex justify-between text-gray-600"><span>Item Cost (FOB)</span><span className="font-semibold">{formatCurrency(result.breakdown.itemCost)}</span></div>
-            <div className="flex justify-between text-gray-600"><span>Sea/Air Freight</span><span className="font-semibold">{formatCurrency(result.breakdown.freightCost)}</span></div>
-            <div className="flex justify-between text-gray-600"><span>Local/Port Charges</span><span className="font-semibold">{formatCurrency(result.breakdown.localCharges)}</span></div>
-            <div className="flex justify-between text-gray-600"><span>Insurance (1%)</span><span className="font-semibold">{formatCurrency(result.breakdown.insurance)}</span></div>
-            {result.breakdown.licenseFee > 0 && <div className="flex justify-between text-gray-600 bg-yellow-50 p-2 rounded"><span>📋 Import License Fee</span><span className="font-semibold">{formatCurrency(result.breakdown.licenseFee)}</span></div>}
-            <div className="border-t border-gray-300 my-2"></div>
-            <div className="flex justify-between text-gray-800 font-bold"><span>CIF Value (Tax Base)</span><span>{formatCurrency(result.breakdown.cifTotal)}</span></div>
-            <div className="border-t border-dashed border-gray-300 my-2 pt-2 space-y-2">
-              <div className="flex justify-between text-sm text-gray-600"><span>Customs Duty ({category.duty}%)</span><span>{formatCurrency(result.breakdown.customsDuty)}</span></div>
-              <div className="flex justify-between text-sm text-gray-600"><span>Surtax ({category.surtax}%)</span><span>{formatCurrency(result.breakdown.surtax)}</span></div>
-              <div className="flex justify-between text-sm text-gray-600"><span>VAT (15%)</span><span>{formatCurrency(result.breakdown.vat)}</span></div>
-              <div className="flex justify-between text-sm text-gray-600"><span>Withholding Tax (2%)</span><span>{formatCurrency(result.breakdown.wht)}</span></div>
-            </div>
-            <div className="border-t-2 border-[#002060] my-4 pt-4">
-              <div className="flex justify-between items-center">
-                <span className="text-xl font-bold text-[#002060]">Total Landed Cost</span>
-                <div className="text-right">
-                  <div className="text-2xl font-bold text-[#F05A28]">{formatCurrency(result.breakdown.totalUsd)}</div>
-                  <div className="text-sm font-semibold text-gray-600">{formatCurrency(result.breakdown.totalEtb, true)}</div>
                 </div>
               </div>
             </div>
           </div>
-
-          <div className="mt-6 p-4 bg-amber-50 border border-amber-200 rounded-lg text-sm text-amber-800">
-            <strong>💡 Important:</strong> This estimate is based on our regularly updated market data. For real-time, exact pricing (including current exchange rates and freight fluctuations), our team will provide a precise quote when you contact us.
-          </div>
-
-          <div className="flex flex-col sm:flex-row gap-4 mt-8">
-            <a href={`https://wa.me/8615258994802?text=Hi Beyliana, I calculated a landed cost for ${category.label} ${details.modelId || details.materialId || ''} ${details.year ? `(${details.year})` : ''} ${details.color || ''}. Total est: ${formatCurrency(result.breakdown.totalUsd)}. Let's discuss next steps.`}
-              target="_blank" rel="noopener noreferrer" className="flex-1 bg-[#25D366] text-white text-center px-6 py-4 rounded-lg font-bold hover:bg-[#128C7E] transition-all">
-              Start Importing via WhatsApp
-            </a>
-            <button onClick={() => { setStep(1); setDetails({ quantity: 1, year: 2025 }); setSelectedBrand(''); setResult(null); setError(''); }} className="flex-1 bg-gray-100 text-gray-700 px-6 py-4 rounded-lg font-bold hover:bg-gray-200 transition-all cursor-pointer">
-              Calculate Another Item
-            </button>
-          </div>
         </div>
       )}
+
+      <div className="rounded-2xl border border-slate-200 bg-white p-5">
+        <h3 className="text-lg font-bold text-slate-900">
+          Shipment assumptions
+        </h3>
+        <div className="mt-5 grid gap-5 md:grid-cols-2">
+          <Field label="Shipping method">
+            <Select
+              value={shippingType}
+              onChange={(e) => {
+                const value = e.target.value;
+                setShippingType(value);
+                updateDetails({
+                  shippingType: value,
+                });
+              }}
+            >
+              <option value="sea-fcl">
+                Sea — Full Container
+              </option>
+              <option value="sea-lcl">
+                Sea — LCL / Shared
+              </option>
+              <option value="air">
+                Air Freight
+              </option>
+            </Select>
+          </Field>
+
+          <Field label="Destination">
+            <Select
+              value={details.destination}
+              onChange={(e) =>
+                updateDetails({
+                  destination: e.target.value,
+                })
+              }
+            >
+              <option>Addis Ababa</option>
+              <option>Djibouti Port</option>
+              <option>Other Ethiopia</option>
+            </Select>
+          </Field>
+
+          <Field label="Quantity">
+            <Input
+              type="number"
+              min={1}
+              value={details.quantity}
+              onChange={(e) => {
+                const quantity = Math.max(
+                  1,
+                  Number(e.target.value) || 1,
+                );
+                updateDetails({
+                  quantity,
+                });
+                if (selectedVehicle) {
+                  onUpdateQuantity(
+                    selectedVehicle.id,
+                    quantity,
+                  );
+                }
+              }}
+            />
+          </Field>
+
+          {/* ✅ FIXED: Clean dropdown with just 2025 and 2026 */}
+          <Field label="Vehicle year">
+            <Select
+              value={details.year}
+              onChange={(e) =>
+                updateDetails({
+                  year: Number(e.target.value) || 2025,
+                })
+              }
+            >
+              <option value={2025}>2025</option>
+              <option value={2026}>2026</option>
+            </Select>
+          </Field>
+
+          <Field label="China FOB estimate (USD)">
+            <Input
+              type="number"
+              min={0}
+              value={details.customPrice}
+              onChange={(e) =>
+                updateDetails({
+                  customPrice:
+                    Number(e.target.value) || 0,
+                })
+              }
+            />
+            <p className="mt-1 text-xs text-slate-400">
+              Planning estimate. Replace with your actual supplier quotation.
+            </p>
+          </Field>
+
+          <Field label="Additional freight (USD)">
+            <Input
+              type="number"
+              min={0}
+              value={details.freight}
+              onChange={(e) =>
+                updateDetails({
+                  freight:
+                    Number(e.target.value) || 0,
+                })
+              }
+            />
+          </Field>
+        </div>
+      </div>
+
+      <div className="flex justify-end">
+        <button
+          type="button"
+          disabled={loading || !selectedVehicle}
+          onClick={onCalculate}
+          className="rounded-xl bg-blue-600 px-6 py-3 font-semibold text-white shadow-sm transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          {loading
+            ? 'Calculating...'
+            : 'Calculate landed cost'}
+        </button>
+      </div>
+
+      {result && <CalculationResultView result={result} />}
+    </div>
+  );
+}
+
+function GenericCategoryCalculator({
+  category,
+  details,
+  updateDetails,
+  shippingType,
+  setShippingType,
+  selectedHSCode,
+  onClearHSCode,
+  onCalculate,
+  loading,
+  result,
+  machinery,
+  constructionMaterials,
+}: {
+  category: string;
+  details: CalculatorDetails;
+  updateDetails: (
+    updates: Partial<CalculatorDetails>,
+  ) => void;
+  shippingType: string;
+  setShippingType: (value: string) => void;
+  selectedHSCode?: HSCodeItem | null;
+  onClearHSCode?: () => void;
+  onCalculate: () => void;
+  loading: boolean;
+  result: CalculationResult | null;
+  machinery: VehicleRecord[];
+  constructionMaterials: Array<
+    VehicleRecord & {
+      name: string;
+      defaultFob: number;
+    }
+  >;
+}) {
+  const [selectedProductId, setSelectedProductId] =
+    useState('');
+  const products =
+    category === 'machinery'
+      ? machinery
+      : constructionMaterials;
+  const selectedProduct = products.find(
+    (item) => item.id === selectedProductId,
+  );
+
+  useEffect(() => {
+    if (!selectedProduct) return;
+    updateDetails({
+      fob:
+        Number(selectedProduct.basePriceUsd) ||
+        Number(
+          (selectedProduct as { defaultFob?: number })
+            .defaultFob,
+        ) ||
+        0,
+      customPrice:
+        Number(selectedProduct.basePriceUsd) ||
+        Number(
+          (selectedProduct as { defaultFob?: number })
+            .defaultFob,
+        ) ||
+        0,
+      weightKg:
+        Number(selectedProduct.weightKg) || 0,
+      cbm: Number(selectedProduct.cbm) || 0,
+    });
+  }, [selectedProductId]);
+
+  return (
+    <div className="space-y-6">
+      {selectedHSCode && (
+        <div className="flex items-center justify-between rounded-2xl border border-blue-200 bg-blue-50 p-4">
+          <div>
+            <div className="text-xs font-semibold uppercase tracking-wide text-blue-600">
+              HS code selected
+            </div>
+            <div className="mt-1 font-bold text-slate-900">
+              {selectedHSCode.hsCode}
+            </div>
+            <div className="text-sm text-slate-600">
+              {selectedHSCode.itemName}
+            </div>
+          </div>
+          {onClearHSCode && (
+            <button
+              type="button"
+              onClick={onClearHSCode}
+              className="text-sm font-semibold text-blue-600"
+            >
+              Clear
+            </button>
+          )}
+        </div>
+      )}
+
+      {category === 'machinery' && (
+        <section>
+          <h2 className="text-xl font-bold text-slate-900">
+            Choose machinery
+          </h2>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            {machinery.map((item) => {
+              const active =
+                selectedProductId === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() =>
+                    setSelectedProductId(item.id)
+                  }
+                  className={`rounded-2xl border p-4 text-left ${
+                    active
+                      ? 'border-blue-500 bg-blue-50'
+                      : 'border-slate-200 bg-white'
+                  }`}
+                >
+                  <div className="font-semibold text-slate-900">
+                    {String(item.type || 'Machinery')}
+                  </div>
+                  <div className="mt-1 text-sm text-slate-500">
+                    {String(item.model || item.name || item.id)}
+                  </div>
+                  <div className="mt-3 font-bold text-slate-800">
+                    {formatUsd(
+                      Number(item.basePriceUsd) || 0,
+                    )}
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
+      {category === 'construction' && (
+        <section>
+          <h2 className="text-xl font-bold text-slate-900">
+            Choose construction material
+          </h2>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            {constructionMaterials.map((item) => {
+              const active =
+                selectedProductId === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() =>
+                    setSelectedProductId(item.id)
+                  }
+                  className={`rounded-2xl border p-4 text-left ${
+                    active
+                      ? 'border-blue-500 bg-blue-50'
+                      : 'border-slate-200 bg-white'
+                  }`}
+                >
+                  <div className="font-semibold text-slate-900">
+                    {item.name}
+                  </div>
+                  <div className="mt-2 font-bold text-slate-800">
+                    {formatUsd(item.defaultFob)}
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
+      <section className="rounded-2xl border border-slate-200 bg-white p-5">
+        <h3 className="text-lg font-bold text-slate-900">
+          Shipment details
+        </h3>
+        <div className="mt-5 grid gap-5 md:grid-cols-2">
+          <Field label="FOB value (USD)">
+            <Input
+              type="number"
+              min={0}
+              value={details.customPrice}
+              onChange={(e) =>
+                updateDetails({
+                  customPrice:
+                    Number(e.target.value) || 0,
+                })
+              }
+            />
+          </Field>
+
+          <Field label="Quantity">
+            <Input
+              type="number"
+              min={1}
+              value={details.quantity}
+              onChange={(e) =>
+                updateDetails({
+                  quantity:
+                    Number(e.target.value) || 1,
+                })
+              }
+            />
+          </Field>
+
+          <Field label="Weight (kg)">
+            <Input
+              type="number"
+              min={0}
+              value={details.weightKg}
+              onChange={(e) =>
+                updateDetails({
+                  weightKg:
+                    Number(e.target.value) || 0,
+                })
+              }
+            />
+          </Field>
+
+          <Field label="Volume (CBM)">
+            <Input
+              type="number"
+              min={0}
+              value={details.cbm}
+              onChange={(e) =>
+                updateDetails({
+                  cbm: Number(e.target.value) || 0,
+                })
+              }
+            />
+          </Field>
+
+          <Field label="Shipping method">
+            <Select
+              value={shippingType}
+              onChange={(e) => {
+                setShippingType(e.target.value);
+                updateDetails({
+                  shippingType: e.target.value,
+                });
+              }}
+            >
+              <option value="sea-fcl">
+                Sea — Full Container
+              </option>
+              <option value="sea-lcl">
+                Sea — LCL / Shared
+              </option>
+              <option value="air">
+                Air Freight
+              </option>
+            </Select>
+          </Field>
+
+          <Field label="Additional freight (USD)">
+            <Input
+              type="number"
+              min={0}
+              value={details.freight}
+              onChange={(e) =>
+                updateDetails({
+                  freight:
+                    Number(e.target.value) || 0,
+                })
+              }
+            />
+          </Field>
+        </div>
+      </section>
+
+      <div className="flex justify-end">
+        <button
+          type="button"
+          disabled={loading}
+          onClick={onCalculate}
+          className="rounded-xl bg-blue-600 px-6 py-3 font-semibold text-white shadow-sm transition hover:bg-blue-700 disabled:opacity-50"
+        >
+          {loading
+            ? 'Calculating...'
+            : 'Calculate landed cost'}
+        </button>
+      </div>
+
+      {result && <CalculationResultView result={result} />}
+    </div>
+  );
+}
+
+function CalculationResultView({
+  result,
+}: {
+  result: CalculationResult;
+}) {
+  if (!result.success) {
+    return (
+      <div className="rounded-2xl border border-red-200 bg-red-50 p-5 text-red-700">
+        {result.error ||
+          'Unable to calculate landed cost.'}
+      </div>
+    );
+  }
+
+  const breakdown = result.breakdown;
+
+  return (
+    <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+      <div className="bg-slate-900 p-6 text-white">
+        <div className="text-sm text-slate-300">
+          Estimated landed cost
+        </div>
+        <div className="mt-2 text-4xl font-bold">
+          {formatUsd(breakdown.totalUsd)}
+        </div>
+        <div className="mt-1 text-sm text-slate-400">
+          ≈ {formatNumber(breakdown.totalEtb)} ETB
+        </div>
+      </div>
+
+      <div className="p-6">
+        <h3 className="text-lg font-bold text-slate-900">
+          Cost breakdown
+        </h3>
+        <div className="mt-4 divide-y divide-slate-100">
+          <ResultRow
+            label="Item / FOB"
+            value={breakdown.itemCost}
+          />
+          <ResultRow
+            label="Freight"
+            value={breakdown.freightCost}
+          />
+          <ResultRow
+            label="Insurance"
+            value={breakdown.insurance}
+          />
+          <ResultRow
+            label="Local charges"
+            value={breakdown.localCharges}
+          />
+          <ResultRow
+            label="CIF"
+            value={breakdown.cifTotal}
+            strong
+          />
+          <ResultRow
+            label={`Customs duty (${breakdown.dutyRate}%)`}
+            value={breakdown.customsDuty}
+          />
+          <ResultRow
+            label={`Excise (${breakdown.exciseRate}%)`}
+            value={breakdown.exciseDuty}
+          />
+          <ResultRow
+            label={`VAT (${breakdown.vatRate}%)`}
+            value={breakdown.vat}
+          />
+          <ResultRow
+            label={`Surtax (${breakdown.surtaxRate}%)`}
+            value={breakdown.surtax}
+          />
+          <ResultRow
+            label={`WHT (${breakdown.whtRate}%)`}
+            value={breakdown.wht}
+          />
+          <ResultRow
+            label="License fee"
+            value={breakdown.licenseFee}
+          />
+          <div className="flex items-center justify-between pt-4">
+            <span className="font-bold text-slate-900">
+              Total landed cost
+            </span>
+            <span className="text-xl font-bold text-blue-600">
+              {formatUsd(breakdown.totalUsd)}
+            </span>
+          </div>
+        </div>
+
+        <div className="mt-6 rounded-xl bg-amber-50 p-4 text-xs leading-5 text-amber-800">
+          This is a planning estimate. Actual customs valuation,
+          taxes, freight, port charges, exchange rates and other
+          import costs may differ.
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ResultRow({
+  label,
+  value,
+  strong = false,
+}: {
+  label: string;
+  value: number;
+  strong?: boolean;
+}) {
+  return (
+    <div
+      className={`flex items-center justify-between gap-4 py-3 ${
+        strong ? 'font-semibold' : ''
+      }`}
+    >
+      <span className="text-sm text-slate-600">
+        {label}
+      </span>
+      <span
+        className={`text-sm ${
+          strong
+            ? 'text-slate-900'
+            : 'text-slate-700'
+        }`}
+      >
+        {formatUsd(value)}
+      </span>
     </div>
   );
 }
