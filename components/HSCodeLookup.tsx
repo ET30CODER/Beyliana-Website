@@ -2,7 +2,18 @@
 
 import { useMemo, useState } from 'react';
 import hsCodesData from '@/data/hsCodes.json';
-import type { HSCodeItem } from './page';
+
+// ✅ FIXED: Defined locally instead of importing from a non-existent './page'
+export type HSCodeItem = {
+  itemName: string;
+  hsCode: string;
+  duty: number;
+  excise: number;
+  surtax: number;
+  vat: number;
+  wht: number;
+  keywords?: string[];
+};
 
 type HSCodeLookupProps = {
   onUseCalculator: (item: HSCodeItem) => void;
