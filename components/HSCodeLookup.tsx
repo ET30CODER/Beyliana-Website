@@ -3,16 +3,17 @@
 import { useMemo, useState } from 'react';
 import hsCodesData from '@/data/hsCodes.json';
 
-// ✅ FIXED: Defined locally instead of importing from a non-existent './page'
+// ✅ FIXED: Made excise, wht, and category optional to match the actual JSON data
 export type HSCodeItem = {
   itemName: string;
   hsCode: string;
   duty: number;
-  excise: number;
+  excise?: number;
   surtax: number;
   vat: number;
-  wht: number;
+  wht?: number;
   keywords?: string[];
+  category?: string;
 };
 
 type HSCodeLookupProps = {
@@ -135,7 +136,7 @@ export default function HSCodeLookup({
 
                         <Rate
                           label="Excise"
-                          value={item.excise}
+                          value={item.excise ?? 0}
                         />
 
                         <Rate
@@ -150,7 +151,7 @@ export default function HSCodeLookup({
 
                         <Rate
                           label="WHT"
-                          value={item.wht}
+                          value={item.wht ?? 0}
                         />
                       </div>
                     </div>
