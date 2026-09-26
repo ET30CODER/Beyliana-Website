@@ -1,0 +1,79 @@
+{
+  "exchangeRate": {
+    "usdToEtb": 118.50,
+    "lastUpdated": "2026-09-26"
+  },
+  "freightRates": {
+    "seaPerCbm": 120,
+    "airPerKg": 8.50,
+    "localDeliveryAddis": 300
+  },
+  "categories": [
+    {
+      "id": "vehicles",
+      "name": "Electric Vehicles",
+      "hsCode": "8703.80",
+      "duty": 0,
+      "surtax": 0,
+      "vat": 15,
+      "wht": 2,
+      "defaultFob": 25000,
+      "weightKg": 1700
+    },
+    {
+      "id": "machinery",
+      "name": "Construction Machinery",
+      "hsCode": "8479.89",
+      "duty": 5,
+      "surtax": 10,
+      "vat": 15,
+      "wht": 2,
+      "defaultFob": 50000,
+      "weightKg": 17000
+    },
+    {
+      "id": "construction",
+      "name": "Construction & Finishing",
+      "hsCode": "6907.21",
+      "duty": 10,
+      "surtax": 10,
+      "vat": 15,
+      "wht": 2,
+      "defaultFob": 15000,
+      "weightKg": 15000
+    },
+    {
+      "id": "textiles",
+      "name": "Textiles, Shoes & Apparel",
+      "hsCode": "6109.10",
+      "duty": 30,
+      "surtax": 10,
+      "vat": 15,
+      "wht": 2,
+      "defaultFob": 8000,
+      "weightKg": 1000
+    },
+    {
+      "id": "electronics",
+      "name": "Electronics & Appliances",
+      "hsCode": "8517.12",
+      "duty": 5,
+      "surtax": 10,
+      "vat": 15,
+      "wht": 2,
+      "defaultFob": 10000,
+      "weightKg": 500
+    },
+    {
+      "id": "lcl-shared",
+      "name": "LCL / Shared Container",
+      "hsCode": "9999.99",
+      "duty": 15,
+      "surtax": 10,
+      "vat": 15,
+      "wht": 2,
+      "defaultFob": 3000,
+      "weightKg": 1000
+    }
+  ]
+}

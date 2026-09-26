@@ -1,0 +1,14 @@
+{
+  "seaFreight": {
+    "lclPerCbm": 110,
+    "localHandlingPerCbm": 45,
+    "fcl20ft": 3200,
+    "fcl20ftLocal": 1800,
+    "fcl40ft": 5500,
+    "fcl40ftLocal": 2200
+  },
+  "airFreight": {
+    "perKg": 7.50,
+    "minCharge": 150
+  }
+}
