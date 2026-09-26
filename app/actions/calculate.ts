@@ -394,15 +394,15 @@ export async function calculateLandedCost(
       );
 
     const yearMultiplier =
-      safeNumber(
-        specificProducts
-          .yearMultipliers?.[
-          String(selectedYear)
-        ],
-        selectedYear === 2026
-          ? 1.04
-          : 1
-      );
+  safeNumber(
+    (specificProducts
+      .yearMultipliers as Record<string, number> | undefined)?.[
+      String(selectedYear)
+    ],
+    selectedYear === 2026
+      ? 1.04
+      : 1
+  );
 
     /*
      * ---------------------------------------------------
@@ -850,15 +850,15 @@ export async function calculateLandedCost(
           );
 
     const exciseRate =
-      hasHSCode
-        ? safeNumber(
-            details.hsExcise,
-            0
-          )
-        : safeNumber(
-            category.excise,
-            0
-          );
+  hasHSCode
+    ? safeNumber(
+        details.hsExcise,
+        0
+      )
+    : safeNumber(
+        (category as any).excise,
+        0
+      );
 
     const surtaxRate =
       hasHSCode
