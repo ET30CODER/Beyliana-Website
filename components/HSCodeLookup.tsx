@@ -3,7 +3,6 @@
 import { useMemo, useState } from 'react';
 import hsCodesData from '@/data/hsCodes.json';
 
-// ✅ FIXED: Made excise, wht, and category optional to match the actual JSON data
 export type HSCodeItem = {
   itemName: string;
   hsCode: string;
@@ -34,19 +33,28 @@ export default function HSCodeLookup({
 
     return hsCodesData
       .filter((item) => {
-        const itemName = String(item.itemName || '').toLowerCase();
-        const hsCode = String(item.hsCode || '').toLowerCase();
+        const itemName = String(
+          item.itemName || ''
+        ).toLowerCase();
+
+        const hsCode = String(
+          item.hsCode || ''
+        ).toLowerCase();
 
         const keywords = Array.isArray(item.keywords)
           ? item.keywords
               .filter(Boolean)
-              .map((keyword) => String(keyword).toLowerCase())
+              .map((keyword) =>
+                String(keyword).toLowerCase()
+              )
           : [];
 
         return (
           itemName.includes(term) ||
           hsCode.includes(term) ||
-          keywords.some((keyword) => keyword.includes(term))
+          keywords.some((keyword) =>
+            keyword.includes(term)
+          )
         );
       })
       .slice(0, 30) as HSCodeItem[];
@@ -70,7 +78,9 @@ export default function HSCodeLookup({
           <input
             type="text"
             value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
+            onChange={(e) =>
+              setSearchTerm(e.target.value)
+            }
             placeholder="e.g. office chair, laptop, cement, 9403..."
             className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
           />
@@ -78,8 +88,8 @@ export default function HSCodeLookup({
 
         {!searchTerm.trim() && (
           <div className="mt-5 rounded-xl bg-slate-50 p-4 text-sm text-slate-600">
-            Start typing a product name or HS code to search the tariff
-            database.
+            Start typing a product name or HS code to
+            search the tariff database.
           </div>
         )}
       </section>
@@ -93,7 +103,8 @@ export default function HSCodeLookup({
             </h3>
 
             <span className="text-sm text-slate-500">
-              {results.length} result{results.length === 1 ? '' : 's'}
+              {results.length} result
+              {results.length === 1 ? '' : 's'}
             </span>
           </div>
 
@@ -106,7 +117,8 @@ export default function HSCodeLookup({
               </h3>
 
               <p className="mt-1 text-sm text-slate-500">
-                Try a different product name, keyword, or HS code.
+                Try a different product name, keyword, or
+                HS code.
               </p>
             </div>
           ) : (
@@ -159,7 +171,9 @@ export default function HSCodeLookup({
                     <div className="flex shrink-0 flex-col gap-2 lg:w-48">
                       <button
                         type="button"
-                        onClick={() => onUseCalculator(item)}
+                        onClick={() =>
+                          onUseCalculator(item)
+                        }
                         className="rounded-xl bg-blue-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-blue-700 active:scale-[0.99]"
                       >
                         Use in Calculator
@@ -189,11 +203,12 @@ export default function HSCodeLookup({
         </h3>
 
         <p className="mt-2 text-sm leading-6 text-amber-800">
-          HS classification and applicable tax rates can depend on the exact
-          product specifications, customs assessment and applicable Ethiopian
-          regulations. Use this tool as an estimate and verify the final
-          classification with Ethiopian Customs before making an import
-          decision.
+          HS classification and applicable tax rates can
+          depend on the exact product specifications,
+          customs assessment and applicable Ethiopian
+          regulations. Use this tool as an estimate and
+          verify the final classification with Ethiopian
+          Customs before making an import decision.
         </p>
       </section>
     </div>

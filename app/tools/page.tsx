@@ -1,27 +1,19 @@
 'use client';
 
 import { useState } from 'react';
-import HSCodeLookup from '@/components/HSCodeLookup';
+import HSCodeLookup, {
+  type HSCodeItem,
+} from '@/components/HSCodeLookup';
 import LandedCostCalculator from '@/components/LandedCostCalculator';
-
-export type HSCodeItem = {
-  itemName: string;
-  hsCode: string;
-  duty: number;
-  excise: number;
-  surtax: number;
-  vat: number;
-  wht: number;
-  keywords?: string[];
-};
 
 type ActiveTab = 'calculator' | 'hscode';
 
 export default function ToolsPage() {
-  const [activeTab, setActiveTab] = useState<ActiveTab>('calculator');
-  const [selectedHSCode, setSelectedHSCode] = useState<HSCodeItem | null>(
-    null
-  );
+  const [activeTab, setActiveTab] =
+    useState<ActiveTab>('calculator');
+
+  const [selectedHSCode, setSelectedHSCode] =
+    useState<HSCodeItem | null>(null);
 
   const handleUseInCalculator = (item: HSCodeItem) => {
     setSelectedHSCode(item);
@@ -47,8 +39,8 @@ export default function ToolsPage() {
           </h1>
 
           <p className="mt-3 max-w-3xl text-base leading-7 text-slate-600">
-            Find the correct HS code and estimate the landed cost of importing
-            goods into Ethiopia.
+            Find the correct HS code and estimate the landed cost of
+            importing goods into Ethiopia.
           </p>
         </div>
 
@@ -88,7 +80,9 @@ export default function ToolsPage() {
             onClearHSCode={handleChangeHSCode}
           />
         ) : (
-          <HSCodeLookup onUseCalculator={handleUseInCalculator} />
+          <HSCodeLookup
+            onUseCalculator={handleUseInCalculator}
+          />
         )}
       </div>
     </main>
