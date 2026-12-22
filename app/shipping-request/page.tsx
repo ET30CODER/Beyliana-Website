@@ -4,8 +4,8 @@ import RequestForm, { type RequestField } from '@/components/RequestForm';
 import { site } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'Submit a Shipping Request | Beyliana',
-  description: 'Already have a supplier in China? Send your cargo details to Beyliana for freight, customs clearance and delivery to Ethiopia.',
+  title: 'Delivery From Your Supplier in China | Beyliana',
+  description: 'Already have a supplier in China? Beyliana can arrange delivery to Ethiopia.',
 };
 
 const fields: RequestField[] = [
@@ -15,11 +15,11 @@ const fields: RequestField[] = [
     { name: 'company', label: 'Company', half: true, placeholder: 'Company name' },
     { name: 'method', label: 'Shipping method', type: 'select', required: true, half: true, options: ['Not sure, please advise', 'Sea: shared container (LCL)', 'Sea: 20ft container', 'Sea: 40ft container', 'Air freight'] },
     { name: 'pickup', label: 'Supplier city in China', required: true, half: true, placeholder: 'e.g. Yiwu, Guangzhou, Foshan' },
-    { name: 'goods', label: 'What are you shipping?', type: 'textarea', required: true, placeholder: 'Product type, number of cartons, HS code if you know it' },
+    { name: 'goods', label: 'What did you buy?', type: 'textarea', required: true, placeholder: 'Product type, number of cartons, HS code if you know it' },
     { name: 'weight', label: 'Total weight (kg)', type: 'number', half: true },
     { name: 'volume', label: 'Total volume (CBM)', type: 'number', half: true },
     { name: 'value', label: 'Goods value (USD)', type: 'number', half: true },
-    { name: 'ready', label: 'Cargo ready date', type: 'date', half: true },
+    { name: 'ready', label: 'Ready date', type: 'date', half: true },
     { name: 'terms', label: 'Supplier price terms', type: 'select', required: true, half: true, options: ['Not sure', 'EXW', 'FOB', 'CIF', 'Other'] },
     { name: 'destination', label: 'Delivery city', required: true, half: true, placeholder: 'e.g. Addis Ababa' },
 ];
@@ -28,17 +28,17 @@ const steps = [
   { title: 'Commercial invoice or proforma', text: 'It shows the goods, the value and the price terms.' },
   { title: 'Packing list', text: 'Carton count, weight and volume decide the freight cost.' },
   { title: 'Supplier contact', text: 'We can speak with your supplier directly in Mandarin.' },
-  { title: 'Import licence and bank details for the LC', text: 'Tell us if you already have these arranged. Do not send account numbers through the form.' },
+  { title: 'Import licence and bank details for the LC', text: 'Tell us if you already have these arranged.' },
 ];
 
 export default function Page() {
   return (
     <>
-      <PageHero title="Submit a Shipping Request" subtitle="Already have a supplier? Send us the cargo details and we will handle the journey to Ethiopia." breadcrumb="Shipping Request" />
+      <PageHero title="Delivery for Your Own Supplier" subtitle="Already have a supplier? Send us the order details and we will arrange delivery to Ethiopia." breadcrumb="Shipping Request" />
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-5 gap-12">
           <div className="lg:col-span-3">
-            <RequestForm heading="Your cargo details" intro="Hi Beyliana, I would like a shipping quote." fields={fields} />
+            <RequestForm heading="Your order details" intro="Hi Beyliana, I would like a shipping quote." fields={fields} />
           </div>
           <aside className="lg:col-span-2">
             <h2 className="text-2xl font-bold text-[#002060] mb-6">Have these ready if you can</h2>

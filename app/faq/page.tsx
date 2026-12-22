@@ -3,10 +3,36 @@ import Link from 'next/link';
 
 export const metadata = {
   title: 'FAQ: Importing from China to Ethiopia | Beyliana',
-  description: 'Frequently asked questions about importing from China to Ethiopia. Learn about shipping costs, customs duties, supplier verification, and logistics from our 12-year experts.',
+  description: 'Frequently asked questions about importing from China to Ethiopia. Learn how to find suppliers, check quality, work out costs and get products delivered.',
 };
 
 const faqCategories = [
+  {
+    title: 'Finding Suppliers & Checking Quality',
+    icon: '🛡️',
+    questions: [
+      {
+        q: 'How do I find a reliable supplier in China?',
+        a: 'Supplier verification is critical. Before placing a large order, check the supplier\'s business license, confirm they actually manufacture the product, request detailed specifications, ask for samples, and consider a video factory inspection or independent audit. A low product price is not a bargain if the quality is poor. Beyliana does these checks for you in China.'
+      },
+      {
+        q: 'Can I buy products from Alibaba and import them to Ethiopia?',
+        a: 'Yes, but buying online is only one part of the process. Do not assume an Alibaba supplier\'s quoted price includes transportation, Ethiopian customs clearance, taxes, or delivery to Addis Ababa. Always verify the supplier, confirm Incoterms, and calculate your complete landed cost before making any payment.'
+      },
+      {
+        q: 'What is the difference between FOB, CIF, EXW, and DDP?',
+        a: 'These are Incoterms defining buyer/seller responsibilities. EXW means you handle everything from the factory door. FOB means the seller loads it onto the ship, and you handle the rest. CIF means the seller pays for freight and insurance to the destination port, but you handle import clearance. DDP means the seller handles everything, including delivery and duties (rare for Ethiopia). Understanding these is vital for comparing quotes.'
+      },
+      {
+        q: 'Should I inspect products in China before shipping them to Ethiopia?',
+        a: 'For any significant commercial order, yes. Pre-shipment inspection checks quantity, dimensions, materials, functionality, and packaging. Returning defective products from Ethiopia to China is expensive and complicated. Catching issues in China saves time, money, and stress.'
+      },
+      {
+        q: 'What are the biggest mistakes first-time importers make?',
+        a: 'Common mistakes include: looking only at the supplier\'s product price, ignoring Ethiopian customs taxes, using the wrong HS code, failing to check import restrictions, choosing unverified suppliers, and underestimating inland transportation from Djibouti. The golden rule is: Know your landed cost before you place the order.'
+      }
+    ]
+  },
   {
     title: 'The Import Process & Regulations',
     icon: '📋',
@@ -26,28 +52,6 @@ const faqCategories = [
       {
         q: 'What products can I import from China to Ethiopia?',
         a: 'China is a major source for Ethiopian businesses, supplying machinery, electronics, furniture, construction materials, vehicle parts, and textiles. However, not every product can be imported under the same conditions. Some items are restricted or require specific conformity certificates. Always verify the product\'s HS code and regulatory status before ordering.'
-      }
-    ]
-  },
-  {
-    title: 'Shipping & Logistics',
-    icon: '🚢',
-    questions: [
-      {
-        q: 'How long does shipping from China to Ethiopia take?',
-        a: 'Transit time depends on the method. For sea freight, cargo travels from China to the Port of Djibouti, then overland to Ethiopia. This sea leg typically takes 20–35 days, with total door-to-door time being longer once production and customs clearance are included. Air freight is much faster, typically taking 3–8 days from departure to Bole International Airport.'
-      },
-      {
-        q: 'Is it cheaper to ship from China to Ethiopia by air or sea?',
-        a: 'For most large and heavy commercial shipments, sea freight is significantly cheaper per unit of cargo. Air freight is faster but more expensive, making it suitable for smaller, lightweight, high-value, or urgently required shipments. Always compare the total landed cost, not just the freight rate.'
-      },
-      {
-        q: 'Does all sea freight from China to Ethiopia go through Djibouti?',
-        a: 'Yes. Because Ethiopia is landlocked, sea cargo destined for Ethiopia must enter through an external port. Djibouti is the principal maritime gateway for Ethiopian trade, with cargo then transported inland by road or rail to Modjo Dry Port and finally to Addis Ababa or your specific location.'
-      },
-      {
-        q: 'Can I ship small quantities (LCL) from China to Ethiopia?',
-        a: 'Absolutely. You do not need a full container to import. Less than Container Load (LCL) sea freight allows you to share container space with other cargo, making it highly economical for smaller shipments. Air freight and express courier are also viable options for samples or very small, urgent orders.'
       }
     ]
   },
@@ -74,28 +78,24 @@ const faqCategories = [
     ]
   },
   {
-    title: 'Supplier Verification & Risk Management',
-    icon: '🛡️',
+    title: 'Shipping & Logistics',
+    icon: '🚢',
     questions: [
       {
-        q: 'How do I find a reliable supplier in China?',
-        a: 'Supplier verification is critical. Before placing a large order, check the supplier\'s business license, confirm they actually manufacture the product, request detailed specifications, ask for samples, and consider a video factory inspection or independent audit. A low product price is not a bargain if the quality is poor or the supplier is fraudulent.'
+        q: 'How long does shipping from China to Ethiopia take?',
+        a: 'Transit time depends on the method. For sea freight, cargo travels from China to the Port of Djibouti, then overland to Ethiopia. This sea leg typically takes 20–35 days, with total door-to-door time being longer once production and customs clearance are included. Air freight is much faster, typically taking 3–8 days from departure to Bole International Airport.'
       },
       {
-        q: 'Can I buy products from Alibaba and import them to Ethiopia?',
-        a: 'Yes, but buying online is only one part of the process. Do not assume an Alibaba supplier\'s quoted price includes transportation, Ethiopian customs clearance, taxes, or delivery to Addis Ababa. Always verify the supplier, confirm Incoterms, and calculate your complete landed cost before making any payment.'
+        q: 'Is it cheaper to ship from China to Ethiopia by air or sea?',
+        a: 'For most large and heavy commercial shipments, sea freight is significantly cheaper per unit of cargo. Air freight is faster but more expensive, making it suitable for smaller, lightweight, high-value, or urgently required shipments. Always compare the total landed cost, not just the freight rate.'
       },
       {
-        q: 'What is the difference between FOB, CIF, EXW, and DDP?',
-        a: 'These are Incoterms defining buyer/seller responsibilities. EXW means you handle everything from the factory door. FOB means the seller loads it onto the ship, and you handle the rest. CIF means the seller pays for freight and insurance to the destination port, but you handle import clearance. DDP means the seller handles everything, including delivery and duties (rare for Ethiopia). Understanding these is vital for comparing quotes.'
+        q: 'Does all sea freight from China to Ethiopia go through Djibouti?',
+        a: 'Yes. Because Ethiopia is landlocked, sea cargo destined for Ethiopia must enter through an external port. Djibouti is the principal maritime gateway for Ethiopian trade, with cargo then transported inland by road or rail to Modjo Dry Port and finally to Addis Ababa or your specific location.'
       },
       {
-        q: 'Should I inspect products in China before shipping them to Ethiopia?',
-        a: 'For any significant commercial order, yes. Pre-shipment inspection checks quantity, dimensions, materials, functionality, and packaging. Returning defective products from Ethiopia to China is expensive and complicated. Catching issues in China saves time, money, and stress.'
-      },
-      {
-        q: 'What are the biggest mistakes first-time importers make?',
-        a: 'Common mistakes include: looking only at the supplier\'s product price, ignoring Ethiopian customs taxes, using the wrong HS code, failing to check import restrictions, choosing unverified suppliers, and underestimating inland transportation from Djibouti. The golden rule is: Know your landed cost before you place the order.'
+        q: 'Can I ship small quantities (LCL) from China to Ethiopia?',
+        a: 'Absolutely. You do not need a full container to import. Less than Container Load (LCL) sea freight allows you to share container space with other cargo, making it highly economical for smaller shipments. Air freight and express courier are also viable options for samples or very small, urgent orders.'
       }
     ]
   }
@@ -106,16 +106,16 @@ export default function FAQPage() {
     <div>
       <PageHero 
         title="Frequently Asked Questions"
-        subtitle="Expert answers to the most common questions about importing from China to Ethiopia. Save time, avoid costly mistakes, and import with confidence."
+        subtitle="Expert answers to the most common questions about importing from China to Ethiopia. Clear answers on suppliers, quality, prices and delivery."
         breadcrumb="FAQ"
       />
 
       {/* CTA BANNER FOR CALCULATOR */}
       <section className="py-12 bg-[#002060] text-white">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-2xl md:text-3xl font-bold mb-4">Stop Guessing Your Import Costs</h2>
+          <h2 className="text-2xl md:text-3xl font-bold mb-4">Know Your Cost Before You Order</h2>
           <p className="text-gray-300 mb-6 max-w-2xl mx-auto">
-            Don't rely on generic estimates. Use our free, interactive Landed Cost Calculator to get an instant, accurate breakdown of customs duties, freight, and total costs for your specific product.
+            Use our free calculator to estimate what a product will cost you in Ethiopia.
           </p>
           <Link 
             href="/tools" 

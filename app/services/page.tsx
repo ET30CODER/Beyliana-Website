@@ -2,61 +2,25 @@ import PageHero from '@/components/PageHero';
 import Link from 'next/link';
 
 export const metadata = {
-  title: 'Our Import & Logistics Services | Beyliana',
-  description: 'End-to-end import services from China to Ethiopia. Product sourcing, sea & air freight, customs clearance, and quality control.',
+  title: 'China Product Sourcing Services | Beyliana',
+  description: 'Product sourcing in China for Ethiopian businesses: factory search, supplier checks, price negotiation, samples, quality control and delivery.',
 };
 
 const services = [
-  {
-    id: 'sourcing',
-    title: 'Product Sourcing & Verification',
-    description: 'We find the right factories on platforms like 1688 and Pinduoduo, negotiate in Mandarin, and verify supplier legitimacy to protect your capital.',
-    icon: '🔍',
-    features: ['Factory Audits', 'Price Negotiation', 'Sample Collection'],
-  },
-  {
-    id: 'freight',
-    title: 'Sea & Air Freight Logistics',
-    description: 'Reliable shipping via the Djibouti corridor for sea freight, or direct air cargo to Bole International Airport. We handle all transit documentation.',
-    icon: '🚢',
-    features: ['FCL & LCL Sea Freight', 'Air Cargo to Addis', 'Djibouti Port Handling'],
-  },
-  {
-    id: 'customs',
-    title: 'Ethiopian Customs Clearance',
-    description: 'Navigating the Ethiopian Customs Commission can be complex. We handle all documentation, duty calculations, and clearance procedures seamlessly.',
-    icon: '📋',
-    features: ['HS Code Classification', 'Duty & VAT Payment', 'Document Preparation'],
-  },
-  {
-    id: 'qc',
-    title: 'Quality Control & Inspection',
-    description: 'Our on-ground team in China inspects your goods before they are loaded. We ensure what you ordered is exactly what gets shipped.',
-    icon: '✅',
-    features: ['Pre-shipment Inspection', 'Loading Supervision', 'Quality Reports'],
-  },
-  {
-    id: 'forex',
-    title: 'Forex & Banking Guidance',
-    description: 'We guide you through Ethiopia’s forex allocation process, Letter of Credit (LC) requirements, and Commercial Bank of Ethiopia procedures.',
-    icon: '💱',
-    features: ['LC Documentation', 'CBE Procedures', 'Forex Allocation Support'],
-  },
-  {
-    id: 'delivery',
-    title: 'Door-to-Door Delivery',
-    description: 'From the port of Djibouti or Bole Airport, we truck your goods safely to your warehouse in Addis Ababa or any regional industrial zone.',
-    icon: '🚚',
-    features: ['Addis Ababa Delivery', 'Regional Transport', 'Warehousing Options'],
-  },
+  { id: 'sourcing', title: 'Product Sourcing', description: 'Send us a photo, link or specification. We find factories and market suppliers that match your quality, quantity and price.', icon: '🔍', features: ['Factory and market search', 'Supplier comparison', 'Yiwu, Guangzhou, Foshan and Shenzhen'] },
+  { id: 'verification', title: 'Supplier Checks', description: 'We look into the company, confirm what it makes and visit when the order calls for it.', icon: '🏭', features: ['Business licence check', 'Factory visits', 'Production capability'] },
+  { id: 'negotiation', title: 'Price and Samples', description: 'We negotiate in Mandarin and arrange samples, so you know what you are buying before production starts.', icon: '🤝', features: ['Price negotiation', 'Sample collection', 'Clear product specification'] },
+  { id: 'qc', title: 'Quality Control', description: 'Our team in China inspects your goods before they are loaded, so you receive what you ordered.', icon: '✅', features: ['Pre-shipment inspection', 'Quality reports', 'Loading supervision'] },
+  { id: 'consolidation', title: 'Order Consolidation', description: 'Buying from several suppliers? We bring everything together, check it and pack it as one order.', icon: '📦', features: ['Several suppliers, one order', 'Carton count', 'One combined shipment'] },
+  { id: 'delivery', title: 'Delivery to Ethiopia', description: 'When your order is ready, we arrange transport, customs documents and delivery, and guide you on bank and LC paperwork.', icon: '🚚', features: ['Sea and air transport', 'Customs clearance', 'Delivery in Ethiopia'] },
 ];
 
 export default function ServicesPage() {
   return (
     <div>
       <PageHero 
-        title="Our Import Services"
-        subtitle="Comprehensive, end-to-end solutions for importing from China to Ethiopia. Transparent pricing, zero hidden fees."
+        title="Our Sourcing Services"
+        subtitle="We find, check and buy products in China for Ethiopian businesses."
         breadcrumb="Services"
       />
 
@@ -97,13 +61,13 @@ export default function ServicesPage() {
       <section className="py-20 bg-gray-50 border-t border-gray-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl md:text-4xl font-bold text-[#002060] mb-4">How We Work</h2>
-          <p className="text-gray-600 max-w-2xl mx-auto mb-12">A simple, transparent 4-step process to get your goods from China to Ethiopia.</p>
+          <p className="text-gray-600 max-w-2xl mx-auto mb-12">Four simple steps from your idea to your product.</p>
           
           <div className="grid md:grid-cols-4 gap-8">
             {[
-              { step: '01', title: 'Consultation', desc: 'Tell us what you need to import.' },
-              { step: '02', title: 'Sourcing & Quote', desc: 'We find suppliers and give you a landed cost.' },
-              { step: '03', title: 'Shipping & Customs', desc: 'We handle freight and Ethiopian clearance.' },
+              { step: '01', title: 'Consultation', desc: 'Tell us what product you need.' },
+              { step: '02', title: 'Sourcing & Quote', desc: 'We find suppliers, compare prices and send you a quote.' },
+              { step: '03', title: 'Order & Inspection', desc: 'We place the order and check the goods in China.' },
               { step: '04', title: 'Delivery', desc: 'Goods arrive at your door in Addis.' },
             ].map((item, index) => (
               <div key={index} className="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
@@ -119,11 +83,11 @@ export default function ServicesPage() {
       {/* CTA Section */}
       <section className="bg-[#002060] py-16 text-white text-center">
         <div className="max-w-4xl mx-auto px-4">
-          <h2 className="text-3xl md:text-4xl font-bold mb-6">Ready to start your next import?</h2>
-          <p className="text-xl text-gray-300 mb-8">Get a free, no-obligation quote for your sourcing or shipping needs.</p>
+          <h2 className="text-3xl md:text-4xl font-bold mb-6">What product do you need?</h2>
+          <p className="text-xl text-gray-300 mb-8">Tell us the product and we will start looking.</p>
           <div className="flex flex-col sm:flex-row justify-center gap-4">
             <Link href="/quote" className="bg-[#F05A28] text-white px-8 py-4 rounded-lg font-bold text-lg hover:bg-[#d94e1f] transition-all shadow-lg">
-              Request a Quote
+              Request a Product
             </Link>
             <a href="https://wa.me/8615258994802" target="_blank" rel="noopener noreferrer" className="bg-white/10 border-2 border-white/30 text-white px-8 py-4 rounded-lg font-bold text-lg hover:bg-white/20 transition-all">
               Chat on WhatsApp

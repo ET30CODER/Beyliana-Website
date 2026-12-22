@@ -15,7 +15,7 @@ export default function BlogGrid({ posts }: { posts: Post[] }) {
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-12">
             <div>
               <h2 className="text-3xl font-bold text-[#002060]">Latest Insights</h2>
-              <p className="text-gray-600 mt-2">Stay ahead of Ethiopia's import landscape</p>
+              <p className="text-gray-600 mt-2">Guides for buying from China</p>
             </div>
             <div className="flex flex-wrap gap-2">
               {tags.map((tag) => (

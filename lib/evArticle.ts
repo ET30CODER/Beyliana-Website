@@ -164,9 +164,9 @@ export const evArticle = {
       </div>
     </div>
 
-    <h2 class="text-2xl font-bold text-[#002060] mt-10 mb-4">The Hidden Challenge: Sourcing and Logistics</h2>
+    <h2 class="text-2xl font-bold text-[#002060] mt-10 mb-4">Sourcing the Right Car</h2>
     <p class="text-gray-700 leading-relaxed mb-6">
-      While the demand is high, importing vehicles to Ethiopia is not as simple as clicking "buy." Importers face several hurdles that can turn a promising deal into a costly mistake:
+      While the demand is high, importing vehicles to Ethiopia is not as simple as clicking "buy." These are the points we take care of for our customers:
     </p>
     <ul class="list-disc pl-6 space-y-4 text-gray-700 mb-8">
       <li><strong>Supplier Verification:</strong> The Chinese market is vast and unregulated. Finding a legitimate, authorized dealer rather than a middleman is critical. We've seen cases where importers paid for "new" vehicles only to receive refurbished units with rolled-back odometers.</li>

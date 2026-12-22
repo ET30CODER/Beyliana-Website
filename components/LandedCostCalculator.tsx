@@ -959,22 +959,17 @@ function VehicleShipmentDetails({
       </div>
 
       {selectedVehicle?.note && (
-        <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-900">
-          <strong>Check before you order:</strong>{' '}
+        <p className="text-sm text-slate-600">
           {selectedVehicle.note}
-        </div>
+        </p>
       )}
 
       {selectedVehicle &&
         getVehiclePowertrain(selectedVehicle) !== 'BEV' && (
-          <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-900">
-            <strong>Check before you order:</strong> this
-            is a plug-in hybrid with a petrol engine.
-            Ethiopia bans petrol and diesel car imports, so
-            a hybrid may not be accepted. Tax rates here
-            are for battery-electric cars. Confirm with
-            customs first.
-          </div>
+          <p className="text-sm text-slate-600">
+            Plug-in hybrid. Ask us about the current import
+            rules for this model.
+          </p>
         )}
 
       {selectedVehicles.length > 1 && (
@@ -1169,8 +1164,7 @@ function VehicleShipmentDetails({
             />
 
             <p className="mt-1 text-xs text-slate-400">
-              Planning estimate. Replace with your
-              actual supplier quotation.
+              Have a supplier price? Enter it here.
             </p>
           </Field>
 
@@ -1670,16 +1664,9 @@ function CalculationResultView({
           ].join('\n')}
         />
 
-        <div className="mt-6 rounded-xl bg-amber-50 p-4 text-xs leading-5 text-amber-800">
-          This is a planning estimate, not a quote. Delivery
-          from the dry port to your address is not included.
-          Tax rates change and customs decides the final
-          classification and value. The 3% social welfare
-          levy may also apply and is not included. For
-          electric vehicles, published duty and VAT rates
-          differ, so confirm them with a customs broker.
-          Withholding tax can normally be credited against
-          your income tax.
+        <div className="mt-6 text-sm text-slate-500">
+          Estimate only. Send it to us and we will prepare
+          an exact quote.
         </div>
       </div>
     </section>

@@ -71,10 +71,10 @@ export default function RequestForm({
         ))}
         <div className="sm:col-span-2">
           <button type="submit" className="w-full bg-[#F05A28] text-white py-4 rounded-lg font-bold text-lg hover:bg-[#d94e1f] transition-all shadow-lg">
-            Prepare my message
+            Continue
           </button>
           <p className="mt-3 text-sm text-gray-600">
-            {ready ? 'Next, choose WhatsApp, WeChat or email.' : 'Next, choose WhatsApp or email.'} Nothing is sent until you send it yourself.
+            {ready ? 'Next, send it by WhatsApp, WeChat or email.' : 'Next, send it by WhatsApp or email.'}
           </p>
           {message && (
             <div role="status" className="mt-4 rounded-xl border border-gray-200 bg-white p-5">

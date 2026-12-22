@@ -5,8 +5,8 @@ import { posts } from '@/lib/posts';
 import { whatsappLink } from '@/lib/site';
 
 export const metadata = {
-  title: 'Beyliana Blog | Ethiopia-China Import Insights & Logistics News',
-  description: 'Expert insights on importing from China to Ethiopia. EV imports, customs updates, Djibouti logistics, Yiwu sourcing tips, and Ethiopian trade regulations.',
+  title: 'Beyliana Blog | Sourcing From China for Ethiopian Businesses',
+  description: 'Practical guides on finding suppliers, buying in Yiwu, sourcing building materials and importing products from China to Ethiopia.',
 };
 
 
@@ -18,7 +18,7 @@ export default function BlogPage() {
     <div>
       <PageHero 
         title="Beyliana Insights"
-        subtitle="Expert analysis on Ethiopia-China trade, logistics updates, customs reforms, and sourcing strategies from our 12-year team on the ground."
+        subtitle="Practical guides to finding suppliers, checking quality and buying well in China."
         breadcrumb="Blog"
       />
 
@@ -72,7 +72,7 @@ export default function BlogPage() {
           <span className="text-5xl mb-4 block">💬</span>
           <h2 className="text-3xl md:text-4xl font-bold mb-4">Get Import Updates on WhatsApp</h2>
           <p className="text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
-            Ask us to add you to our update list for news on customs changes, freight and sourcing.
+            Ask us to add you to our update list for new products, suppliers and import news.
           </p>
           <a
             href={whatsappLink("Hi Beyliana, please add me to your import updates list.")}

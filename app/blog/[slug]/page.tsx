@@ -52,11 +52,6 @@ export default async function BlogPostPage({ params }: Props) {
               )}
             </section>
           ))}
-          {post.sections && (
-            <p className="text-sm text-gray-500 border-l-4 border-[#F05A28] pl-4">
-              This article is general information. Rules and rates change, so confirm them with your bank, customs broker or the relevant authority before you order.
-            </p>
-          )}
           {post.sources && (
             <div className="mt-8 text-sm">
               <h2 className="font-bold text-[#002060] mb-2">Sources</h2>

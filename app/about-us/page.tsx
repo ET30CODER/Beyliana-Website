@@ -3,8 +3,8 @@ import Link from 'next/link';
 import { site } from '@/lib/site';
 
 export const metadata = {
-  title: 'About Beyliana | Founded by Beyene Tilahun Mulugeta | China-Ethiopia Logistics',
-  description: 'Learn how Beyliana grew from Beyene Tilahun Mulugeta’s early days in China’s manufacturing hubs into a full-scale sourcing & logistics bridge between Yiwu and Addis Ababa.',
+  title: 'About Beyliana | Founded by Beyene Tilahun Mulugeta | China Sourcing',
+  description: 'Learn how Beyliana grew from Beyene Tilahun Mulugeta’s early days in China’s manufacturing hubs into a sourcing company between Yiwu and Addis Ababa.',
   keywords: 'Beyliana, Beyene Tilahun Mulugeta, Yiwu to Ethiopia, China import agent, Ethiopian logistics, Yiwu sourcing expert',
 };
 
@@ -17,9 +17,9 @@ const jsonLd = {
       "@id": site.url + "/#organization",
       "name": "Beyliana Import & Sourcing",
       "foundingDate": "2014",
-      "description": "Premier import and logistics company bridging Yiwu, Guangzhou, Foshan, and Addis Ababa with over 12 years of direct operational experience.",
+      "description": "Product sourcing company working across Yiwu, Guangzhou, Foshan, and Addis Ababa with over 12 years of direct operational experience.",
       "areaServed": ["China", "Ethiopia"],
-      "knowsAbout": ["International Logistics", "Product Sourcing", "Customs Clearance", "Yiwu Wholesale Market"]
+      "knowsAbout": ["Product Sourcing", "Supplier Verification", "Quality Control", "Yiwu Wholesale Market"]
     },
     {
       "@type": "Person",
@@ -109,7 +109,7 @@ export default function AboutPage() {
               Our Story
             </h2>
             <p className="text-gray-600 text-lg leading-relaxed mb-6">
-              Beyliana was built on a simple observation: importing goods from China to Ethiopia shouldn't feel like a high-risk gamble. For years, local importers struggled with language barriers, unverified factories, hidden fees, and unpredictable port delays.
+              Beyliana was built on a simple observation: Ethiopian businesses need someone on their side in China. Someone who knows the factories, speaks the language and checks the product before it leaves.
             </p>
             <p className="text-gray-600 text-lg leading-relaxed">
               We set out to create a direct bridge—placing experienced boots on the ground inside China’s primary trade hubs while maintaining an active, hands-on presence in Addis Ababa to navigate local regulatory realities.
@@ -131,17 +131,6 @@ export default function AboutPage() {
                 </div>
                 <h3 className="text-2xl font-bold text-[#002060]">Beyene Tilahun Mulugeta</h3>
                 <p className="text-[#F05A28] font-semibold text-sm mb-4">Founder & Managing Director</p>
-                <a 
-                  href="https://www.linkedin.com/search/results/all/?keywords=Beyene%20Tilahun%20Mulugeta" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="inline-flex items-center gap-2 bg-[#0A66C2] text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-[#084e96] transition-colors"
-                >
-                  <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
-                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.25V10.9H6.46M7.86 6.74a1.62 1.62 0 1 0 0 3.24 1.62 1.62 0 0 0 0-3.24z"/>
-                  </svg>
-                  Search LinkedIn Profile
-                </a>
               </div>
             </div>
 
@@ -235,7 +224,7 @@ export default function AboutPage() {
               </div>
               <h3 className="text-xl font-bold text-[#002060] mb-3">Direct Industrial Hub Access</h3>
               <p className="text-gray-600 text-sm leading-relaxed">
-                We aren't third-party brokers. We maintain actual personnel near key markets in Yiwu, Foshan, and Guangzhou to audit products in person before loading.
+                We have people near key markets in Yiwu, Foshan, and Guangzhou to audit products in person before loading.
               </p>
             </div>
 
@@ -253,9 +242,9 @@ export default function AboutPage() {
               <div className="w-12 h-12 bg-[#F05A28]/10 text-[#F05A28] rounded-xl flex items-center justify-center font-bold text-xl mb-6">
                 03
               </div>
-              <h3 className="text-xl font-bold text-[#002060] mb-3">Transparent Supply Chain</h3>
+              <h3 className="text-xl font-bold text-[#002060] mb-3">Clear Pricing</h3>
               <p className="text-gray-600 text-sm leading-relaxed">
-                No unexpected surcharges or hidden markups. We provide clear pricing upfront on product costs, shipping rates, and clearance fees.
+                We give you clear pricing before you order, from the product to the delivery.
               </p>
             </div>
           </div>
@@ -265,9 +254,9 @@ export default function AboutPage() {
       {/* SECTION 5: CALL TO ACTION */}
       <section className="bg-[#002060] py-16 text-white text-center">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl sm:text-4xl font-extrabold mb-4">Partner with Experienced Import Specialists</h2>
+          <h2 className="text-3xl sm:text-4xl font-extrabold mb-4">Let Us Find It for You</h2>
           <p className="text-base sm:text-lg text-gray-300 mb-8 max-w-2xl mx-auto">
-            Let Beyene and the team handle your sourcing, quality control, and shipping needs directly from China to Ethiopia.
+            Tell Beyene and the team what product you need, and we will start looking in China.
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-4">
             <Link 

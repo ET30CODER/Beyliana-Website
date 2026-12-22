@@ -47,8 +47,7 @@ export default function ToolsPage() {
           </h1>
 
           <p className="mt-3 max-w-3xl text-base leading-7 text-slate-600">
-            Estimate your landed cost, work out container space, look up HS codes
-            and prepare your documents.
+            Estimate what your product will cost in Ethiopia before you order.
           </p>
         </div>
 

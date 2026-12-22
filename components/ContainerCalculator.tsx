@@ -73,7 +73,6 @@ export default function ContainerCalculator() {
           })}
         </div>
         {ready && <ShareMessage message={['Hi Beyliana, I would like a freight quote.', '', `Cartons: ${format(number('cartons'), 0)}`, `Carton size: ${values.length} x ${values.width} x ${values.height} cm`, `Total: ${format(cbm, 2)} CBM, ${format(kg)} kg`].join('\n')} />}
-        <p className="mt-5 text-xs leading-5 text-slate-500">These are planning figures. Loading space is lost between cartons, and road and port weight limits can be lower.</p>
       </section>
     </div>
   );

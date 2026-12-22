@@ -23,8 +23,8 @@ export const metadata: Metadata = {
   openGraph: {
     images: [{ url: "/images/share-card.png", width: 1200, height: 630 }],
     siteName: "Beyliana", type: "website", locale: "en_US" },
-  title: "Beyliana Import & Sourcing | China to Ethiopia Logistics",
-  description: "Beyliana Import and Sourcing connects businesses with verified suppliers in China, handling sourcing, shipping, and customs clearance to Ethiopia.",
+  title: "Beyliana | China Product Sourcing for Ethiopia",
+  description: "Beyliana sources products in China for Ethiopian businesses: factory search, supplier checks, price negotiation, quality control and delivery.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

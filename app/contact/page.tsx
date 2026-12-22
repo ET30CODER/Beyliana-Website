@@ -6,26 +6,26 @@ import { site, whatsappLink } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Contact Us: WhatsApp, WeChat and Email | Beyliana',
-  description: 'Contact Beyliana about sourcing in China, freight and customs clearance to Ethiopia.',
+  description: 'Talk to Beyliana about sourcing products from China. Reach us on WhatsApp, WeChat, phone or email.',
 };
 
 const fields: RequestField[] = [
   { name: 'name', label: 'Full name', required: true, placeholder: 'Your name' },
   { name: 'phone', label: 'Phone, WhatsApp or WeChat', required: true, half: true, placeholder: '+251...' },
   { name: 'email', label: 'Email', type: 'email', half: true, placeholder: 'you@company.com' },
-  { name: 'category', label: 'I am interested in', type: 'select', required: true, options: ['General inquiry', 'Importing electric vehicles', 'Construction materials', 'Shared container (LCL)', 'Product sourcing', 'Customs clearance', 'I am a supplier in China'] },
-  { name: 'message', label: 'Message', type: 'textarea', required: true, placeholder: 'Tell us what you need to import...' },
+  { name: 'category', label: 'I am interested in', type: 'select', required: true, options: ['Product sourcing', 'Electric vehicles', 'Building and finishing materials', 'Machinery', 'Factory visit or quality check', 'Delivery to Ethiopia', 'I am a supplier in China', 'Something else'] },
+  { name: 'message', label: 'Message', type: 'textarea', required: true, placeholder: 'What product are you looking for? How many?' },
 ];
 
 const offices = [
-  { flag: '🇨🇳', name: 'China Office', role: 'Sourcing, quality control and export logistics', address: site.chinaAddress, hours: 'Mon-Sat, 9:00 AM - 6:00 PM (China time)' },
-  { flag: '🇪🇹', name: 'Ethiopia Office', role: 'Customs clearance, freight and local delivery', address: site.ethiopiaAddress, hours: 'Mon-Sat, 8:30 AM - 5:30 PM (Ethiopia time)' },
+  { flag: '🇨🇳', name: 'China Office', role: 'Product sourcing, factory visits and quality control', address: site.chinaAddress, hours: 'Mon-Sat, 9:00 AM - 6:00 PM (China time)' },
+  { flag: '🇪🇹', name: 'Ethiopia Office', role: 'Customer service, orders and local delivery', address: site.ethiopiaAddress, hours: 'Mon-Sat, 8:30 AM - 5:30 PM (Ethiopia time)' },
 ];
 
 export default function ContactPage() {
   return (
     <>
-      <PageHero title="Let's Move Your Cargo" subtitle="Have a question or ready to start importing? Talk to our team in China and Ethiopia." breadcrumb="Contact Us" />
+      <PageHero title="Tell Us What You Need" subtitle="Looking for a product, a factory or a better price? Talk to our sourcing team in Yiwu and Addis Ababa." breadcrumb="Contact Us" />
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12">
           <div>
@@ -48,9 +48,6 @@ export default function ContactPage() {
                 <div><dt className="inline font-bold text-[#002060]">Payment methods: </dt><dd className="inline">{site.paymentMethods.join(', ')}</dd></div>
               )}
             </dl>
-            <p className="mt-6 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-900">
-              <strong>Before you send money:</strong> confirm the payment details with us by phone or chat, using the contacts on this page. Be careful if someone sends you new account details.
-            </p>
           </div>
           <RequestForm heading="Send us a message" intro="Hi Beyliana, I have a question." fields={fields} />
         </div>

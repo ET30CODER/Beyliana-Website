@@ -185,7 +185,7 @@ export default function HSCodeLookup({
                         rel="noopener noreferrer"
                         className="rounded-xl border border-slate-300 px-4 py-3 text-center text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
                       >
-                        Verify with Customs
+                        Customs website
                       </a>
                     </div>
                   </div>
@@ -196,21 +196,9 @@ export default function HSCodeLookup({
         </section>
       )}
 
-      {/* Information */}
-      <section className="rounded-2xl border border-amber-200 bg-amber-50 p-5 sm:p-6">
-        <h3 className="font-bold text-amber-900">
-          Important
-        </h3>
-
-        <p className="mt-2 text-sm leading-6 text-amber-800">
-          HS classification and applicable tax rates can
-          depend on the exact product specifications,
-          customs assessment and applicable Ethiopian
-          regulations. Use this tool as an estimate and
-          verify the final classification with Ethiopian
-          Customs before making an import decision.
-        </p>
-      </section>
+      <p className="text-sm text-slate-500">
+        Rates are indicative. Ask us to confirm the exact code for your product.
+      </p>
     </div>
   );
 }

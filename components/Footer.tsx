@@ -11,7 +11,7 @@ export default function Footer() {
           <div className="space-y-4">
             <h3 className="text-2xl font-bold text-white">Beyliana</h3>
             <p className="text-sm leading-relaxed text-gray-400">
-              Ethiopia's trusted import partner. We connect businesses with verified Chinese manufacturers, handling sourcing, shipping, and customs clearance from factory to your door in Addis Ababa.
+              We source products in China for Ethiopian businesses, from finding the factory to checking the quality and delivering your order.
             </p>
           </div>
 
@@ -30,8 +30,8 @@ export default function Footer() {
             <h4 className="text-white font-bold mb-4 uppercase tracking-wider text-sm">Services</h4>
             <ul className="space-y-3 text-sm">
               <li><Link href="/services#sourcing" className="hover:text-[#F05A28] transition-colors">Product Sourcing</Link></li>
-              <li><Link href="/services#freight" className="hover:text-[#F05A28] transition-colors">Freight & Logistics</Link></li>
-              <li><Link href="/services#customs" className="hover:text-[#F05A28] transition-colors">Customs Clearance</Link></li>
+              <li><Link href="/services#qc" className="hover:text-[#F05A28] transition-colors">Quality Control</Link></li>
+              <li><Link href="/services#delivery" className="hover:text-[#F05A28] transition-colors">Delivery to Ethiopia</Link></li>
               <li><Link href="/tools" className="hover:text-[#F05A28] transition-colors">Cost Calculator</Link></li>
             </ul>
           </div>
