@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { site } from '@/lib/site';
 
 export default function Footer() {
   return (
@@ -46,13 +47,13 @@ export default function Footer() {
             <div className="mt-6 space-y-3">
               <h4 className="text-white font-bold uppercase tracking-wider text-sm">Contact</h4>
               <p className="text-sm text-gray-400">
-                <span className="font-semibold text-white">China:</span> Room 2601-51, Zhongfu Building 4, Futian District, Yiwu, Zhejiang, China
+                <span className="font-semibold text-white">China:</span> {site.chinaAddress}
               </p>
               <p className="text-sm text-gray-400">
-                <span className="font-semibold text-white">Ethiopia:</span> Kidus Complex, Room KR-G2-07, Kirkos Sub-City, Addis Ababa
+                <span className="font-semibold text-white">Ethiopia:</span> {site.ethiopiaAddress}
               </p>
-              <p className="text-sm text-gray-400">+86 152 5899 4802</p>
-              <p className="text-sm text-gray-400">BeylianaTrading@gmail.com</p>
+              <p className="text-sm text-gray-400">{site.phoneDisplay}</p>
+              <a href={`mailto:${site.email}`} className="block text-sm text-gray-400 break-all hover:text-[#F05A28]">{site.email}</a>
             </div>
           </div>
         </div>

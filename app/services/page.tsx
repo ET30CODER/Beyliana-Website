@@ -18,7 +18,7 @@ const services = [
     id: 'freight',
     title: 'Sea & Air Freight Logistics',
     description: 'Reliable shipping via the Djibouti corridor for sea freight, or direct air cargo to Bole International Airport. We handle all transit documentation.',
-    icon: '',
+    icon: '🚢',
     features: ['FCL & LCL Sea Freight', 'Air Cargo to Addis', 'Djibouti Port Handling'],
   },
   {
@@ -53,7 +53,7 @@ const services = [
 
 export default function ServicesPage() {
   return (
-    <main>
+    <div>
       <PageHero 
         title="Our Import Services"
         subtitle="Comprehensive, end-to-end solutions for importing from China to Ethiopia. Transparent pricing, zero hidden fees."
@@ -68,7 +68,7 @@ export default function ServicesPage() {
               <div 
                 key={service.id} 
                 id={service.id}
-                className="bg-gray-50 rounded-2xl p-8 border border-gray-100 hover:shadow-xl hover:border-[#F05A28]/30 transition-all duration-300 group"
+                className="scroll-mt-24 bg-gray-50 rounded-2xl p-8 border border-gray-100 hover:shadow-xl hover:border-[#F05A28]/30 transition-all duration-300 group"
               >
                 <div className="text-4xl mb-4">{service.icon}</div>
                 <h3 className="text-2xl font-bold text-[#002060] mb-3 group-hover:text-[#F05A28] transition-colors">
@@ -122,7 +122,7 @@ export default function ServicesPage() {
           <h2 className="text-3xl md:text-4xl font-bold mb-6">Ready to start your next import?</h2>
           <p className="text-xl text-gray-300 mb-8">Get a free, no-obligation quote for your sourcing or shipping needs.</p>
           <div className="flex flex-col sm:flex-row justify-center gap-4">
-            <Link href="/contact" className="bg-[#F05A28] text-white px-8 py-4 rounded-lg font-bold text-lg hover:bg-[#d94e1f] transition-all shadow-lg">
+            <Link href="/quote" className="bg-[#F05A28] text-white px-8 py-4 rounded-lg font-bold text-lg hover:bg-[#d94e1f] transition-all shadow-lg">
               Request a Quote
             </Link>
             <a href="https://wa.me/8615258994802" target="_blank" rel="noopener noreferrer" className="bg-white/10 border-2 border-white/30 text-white px-8 py-4 rounded-lg font-bold text-lg hover:bg-white/20 transition-all">
@@ -131,6 +131,6 @@ export default function ServicesPage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

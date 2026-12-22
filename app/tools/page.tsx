@@ -4,9 +4,18 @@ import { useState } from 'react';
 import HSCodeLookup, {
   type HSCodeItem,
 } from '@/components/HSCodeLookup';
+import ContainerCalculator from '@/components/ContainerCalculator';
+import ImportChecklist from '@/components/ImportChecklist';
 import LandedCostCalculator from '@/components/LandedCostCalculator';
 
-type ActiveTab = 'calculator' | 'hscode';
+type ActiveTab = 'calculator' | 'hscode' | 'container' | 'checklist';
+
+const tabs: { id: ActiveTab; label: string }[] = [
+  { id: 'calculator', label: 'Landed Cost Calculator' },
+  { id: 'container', label: 'CBM & Container' },
+  { id: 'hscode', label: 'HS Code Lookup' },
+  { id: 'checklist', label: 'Import Checklist' },
+];
 
 export default function ToolsPage() {
   const [activeTab, setActiveTab] = useState<ActiveTab>('calculator');
@@ -25,7 +34,7 @@ export default function ToolsPage() {
   };
 
   return (
-    <main className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-slate-50">
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="mb-8">
@@ -38,37 +47,29 @@ export default function ToolsPage() {
           </h1>
 
           <p className="mt-3 max-w-3xl text-base leading-7 text-slate-600">
-            Find the correct HS code and estimate the landed cost of importing
-            goods into Ethiopia.
+            Estimate your landed cost, work out container space, look up HS codes
+            and prepare your documents.
           </p>
         </div>
 
         {/* Tabs */}
         <div className="mb-8 border-b border-slate-200">
-          <div className="flex gap-6">
-            <button
-              type="button"
-              onClick={() => setActiveTab('calculator')}
-              className={`border-b-2 px-1 pb-3 text-sm font-semibold transition ${
-                activeTab === 'calculator'
-                  ? 'border-blue-600 text-blue-600'
-                  : 'border-transparent text-slate-500 hover:border-slate-300 hover:text-slate-700'
-              }`}
-            >
-              Landed Cost Calculator
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setActiveTab('hscode')}
-              className={`border-b-2 px-1 pb-3 text-sm font-semibold transition ${
-                activeTab === 'hscode'
-                  ? 'border-blue-600 text-blue-600'
-                  : 'border-transparent text-slate-500 hover:border-slate-300 hover:text-slate-700'
-              }`}
-            >
-              HS Code Lookup
-            </button>
+          <div className="flex gap-6 overflow-x-auto">
+            {tabs.map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                aria-pressed={activeTab === tab.id}
+                onClick={() => setActiveTab(tab.id)}
+                className={`whitespace-nowrap border-b-2 px-1 pb-3 text-sm font-semibold transition ${
+                  activeTab === tab.id
+                    ? 'border-blue-600 text-blue-600'
+                    : 'border-transparent text-slate-500 hover:border-slate-300 hover:text-slate-700'
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
           </div>
         </div>
 
@@ -78,10 +79,14 @@ export default function ToolsPage() {
             selectedHSCode={selectedHSCode}
             onClearHSCode={handleChangeHSCode}
           />
+        ) : activeTab === 'container' ? (
+          <ContainerCalculator />
+        ) : activeTab === 'checklist' ? (
+          <ImportChecklist />
         ) : (
           <HSCodeLookup onUseCalculator={handleUseInCalculator} />
         )}
       </div>
-    </main>
+    </div>
   );
 }

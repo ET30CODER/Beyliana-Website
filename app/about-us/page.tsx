@@ -1,5 +1,6 @@
 import PageHero from '@/components/PageHero';
 import Link from 'next/link';
+import { site } from '@/lib/site';
 
 export const metadata = {
   title: 'About Beyliana | Founded by Beyene Tilahun Mulugeta | China-Ethiopia Logistics',
@@ -13,7 +14,7 @@ const jsonLd = {
   "@graph": [
     {
       "@type": "Organization",
-      "@id": "https://beyliana.com/#organization",
+      "@id": site.url + "/#organization",
       "name": "Beyliana Import & Sourcing",
       "foundingDate": "2014",
       "description": "Premier import and logistics company bridging Yiwu, Guangzhou, Foshan, and Addis Ababa with over 12 years of direct operational experience.",
@@ -22,13 +23,12 @@ const jsonLd = {
     },
     {
       "@type": "Person",
-      "@id": "https://beyliana.com/#founder",
+      "@id": site.url + "/#founder",
       "name": "Beyene Tilahun Mulugeta",
       "jobTitle": "Founder & Managing Director",
       "worksFor": {
-        "@id": "https://beyliana.com/#organization"
-      },
-      "sameAs": "https://www.linkedin.com/search/results/all/?keywords=Beyene%20Tilahun%20Mulugeta"
+        "@id": site.url + "/#organization"
+      }
     }
   ]
 };
@@ -87,7 +87,7 @@ const teamMembers = [
 
 export default function AboutPage() {
   return (
-    <main className="bg-white text-gray-800">
+    <div className="bg-white text-gray-800">
       {/* Inject Structured Data */}
       <script
         type="application/ld+json"
@@ -170,6 +170,7 @@ export default function AboutPage() {
       </section>
 
       {/* SECTION 3: OUR TEAM */}
+      {site.showTeam && (
       <section className="py-20 bg-white border-b border-gray-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16">
@@ -196,6 +197,26 @@ export default function AboutPage() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+      )}
+
+      <section className="py-16 bg-white border-b border-gray-100">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-3xl font-extrabold text-[#002060] mb-6">Company Details</h2>
+          <dl className="divide-y divide-gray-200 border-y border-gray-200">
+            {[
+              { label: 'Registered name', value: site.legalName },
+              { label: 'China office', value: site.chinaAddress },
+              { label: 'Ethiopia office', value: site.ethiopiaAddress },
+              ...site.registrations,
+            ].map((item) => (
+              <div key={item.label} className="py-4 sm:grid sm:grid-cols-3 sm:gap-4">
+                <dt className="font-bold text-[#002060]">{item.label}</dt>
+                <dd className="sm:col-span-2 text-gray-700">{item.value}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
@@ -264,6 +285,6 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

@@ -8,11 +8,11 @@
       "year": 2025,
       "powertrain": "BEV",
       "vehicleType": "Hatchback",
-      "seats": 5,
+      "seats": 4,
       "basePriceUsd": 10800,
       "priceType": "planning_estimate",
-      "weightKg": 1050,
-      "cbm": 7,
+      "weightKg": 1160,
+      "cbm": 10.0,
       "hsCode": "8703.80",
       "customsForm": "CBU",
       "image": "/vehicles/byd-seagull.jpg"
@@ -28,8 +28,8 @@
       "seats": 5,
       "basePriceUsd": 14800,
       "priceType": "planning_estimate",
-      "weightKg": 1350,
-      "cbm": 9,
+      "weightKg": 1405,
+      "cbm": 11.5,
       "hsCode": "8703.80",
       "customsForm": "CBU",
       "image": "/vehicles/byd-dolphin.jpg"
@@ -45,8 +45,8 @@
       "seats": 5,
       "basePriceUsd": 13500,
       "priceType": "planning_estimate",
-      "weightKg": 1400,
-      "cbm": 10,
+      "weightKg": 1430,
+      "cbm": 13.0,
       "hsCode": "8703.80",
       "customsForm": "CBU",
       "image": "/vehicles/byd-yuan-up.jpg"
@@ -62,8 +62,8 @@
       "seats": 5,
       "basePriceUsd": 12500,
       "priceType": "planning_estimate",
-      "weightKg": 1450,
-      "cbm": 10,
+      "weightKg": 1580,
+      "cbm": 13.5,
       "hsCode": "8703.80",
       "customsForm": "CBU",
       "image": "/vehicles/byd-qin-plus.jpg"
@@ -79,8 +79,8 @@
       "seats": 5,
       "basePriceUsd": 21500,
       "priceType": "planning_estimate",
-      "weightKg": 1650,
-      "cbm": 11,
+      "weightKg": 1625,
+      "cbm": 13.5,
       "hsCode": "8703.80",
       "customsForm": "CBU",
       "image": "/vehicles/byd-atto3.jpg"
@@ -96,8 +96,8 @@
       "seats": 5,
       "basePriceUsd": 28500,
       "priceType": "planning_estimate",
-      "weightKg": 1900,
-      "cbm": 12,
+      "weightKg": 1922,
+      "cbm": 13.0,
       "hsCode": "8703.80",
       "customsForm": "CBU",
       "image": "/vehicles/byd-seal.jpg"
@@ -106,15 +106,15 @@
       "id": "byd-seal-u-2025",
       "make": "BYD",
       "model": "Seal U",
-      "variant": "SUV",
+      "variant": "Export version of the Song Plus EV",
       "year": 2025,
       "powertrain": "BEV",
       "vehicleType": "SUV",
       "seats": 5,
       "basePriceUsd": 29500,
       "priceType": "planning_estimate",
-      "weightKg": 2000,
-      "cbm": 13,
+      "weightKg": 2020,
+      "cbm": 15.0,
       "hsCode": "8703.80",
       "customsForm": "CBU",
       "image": "/vehicles/byd-seal-u.jpg"
@@ -123,15 +123,15 @@
       "id": "byd-song-plus-2025",
       "make": "BYD",
       "model": "Song Plus EV",
-      "variant": "Standard",
+      "variant": "China version (sold abroad as the Seal U)",
       "year": 2025,
       "powertrain": "BEV",
       "vehicleType": "SUV",
       "seats": 5,
       "basePriceUsd": 23500,
       "priceType": "planning_estimate",
-      "weightKg": 1850,
-      "cbm": 12,
+      "weightKg": 1920,
+      "cbm": 15.0,
       "hsCode": "8703.80",
       "customsForm": "CBU",
       "image": "/vehicles/byd-song-plus.jpg"
@@ -147,8 +147,8 @@
       "seats": 5,
       "basePriceUsd": 29000,
       "priceType": "planning_estimate",
-      "weightKg": 2050,
-      "cbm": 13,
+      "weightKg": 1950,
+      "cbm": 14.5,
       "hsCode": "8703.80",
       "customsForm": "CBU",
       "image": "/vehicles/byd-song-l.jpg"
@@ -164,8 +164,8 @@
       "seats": 5,
       "basePriceUsd": 33500,
       "priceType": "planning_estimate",
-      "weightKg": 2050,
-      "cbm": 13,
+      "weightKg": 2100,
+      "cbm": 14.5,
       "hsCode": "8703.80",
       "customsForm": "CBU",
       "image": "/vehicles/byd-han.jpg"
@@ -181,8 +181,8 @@
       "seats": 7,
       "basePriceUsd": 39500,
       "priceType": "planning_estimate",
-      "weightKg": 2250,
-      "cbm": 14,
+      "weightKg": 2360,
+      "cbm": 16.5,
       "hsCode": "8703.80",
       "customsForm": "CBU",
       "image": "/vehicles/byd-tang.jpg"
@@ -198,8 +198,8 @@
       "seats": 7,
       "basePriceUsd": 46500,
       "priceType": "planning_estimate",
-      "weightKg": 2400,
-      "cbm": 16,
+      "weightKg": 2660,
+      "cbm": 20.0,
       "hsCode": "8703.80",
       "customsForm": "CBU",
       "image": "/vehicles/byd-denza-d9.jpg"
@@ -215,8 +215,8 @@
       "seats": 5,
       "basePriceUsd": 128000,
       "priceType": "planning_estimate",
-      "weightKg": 3400,
-      "cbm": 20,
+      "weightKg": 3460,
+      "cbm": 21.0,
       "hsCode": "8703.60",
       "customsForm": "CBU",
       "image": "/vehicles/byd-yangwang-u8.jpg"
@@ -232,8 +232,8 @@
       "seats": 5,
       "basePriceUsd": 39500,
       "priceType": "planning_estimate",
-      "weightKg": 2800,
-      "cbm": 16,
+      "weightKg": 2890,
+      "cbm": 18.5,
       "hsCode": "8703.60",
       "customsForm": "CBU",
       "image": "/vehicles/leopard-5.jpg"
@@ -249,8 +249,8 @@
       "seats": 7,
       "basePriceUsd": 52000,
       "priceType": "planning_estimate",
-      "weightKg": 3200,
-      "cbm": 19,
+      "weightKg": 3290,
+      "cbm": 19.5,
       "hsCode": "8703.60",
       "customsForm": "CBU",
       "image": "/vehicles/leopard-8.jpg"
@@ -266,8 +266,8 @@
       "seats": 5,
       "basePriceUsd": 19500,
       "priceType": "planning_estimate",
-      "weightKg": 1700,
-      "cbm": 11,
+      "weightKg": 1760,
+      "cbm": 12.0,
       "hsCode": "8703.80",
       "customsForm": "CBU",
       "image": "/vehicles/vw-id3.jpg"
@@ -283,8 +283,8 @@
       "seats": 5,
       "basePriceUsd": 26500,
       "priceType": "planning_estimate",
-      "weightKg": 2100,
-      "cbm": 13,
+      "weightKg": 2120,
+      "cbm": 14.0,
       "hsCode": "8703.80",
       "customsForm": "CBU",
       "image": "/vehicles/vw-id4.jpg"
@@ -300,8 +300,8 @@
       "seats": 7,
       "basePriceUsd": 33500,
       "priceType": "planning_estimate",
-      "weightKg": 2400,
-      "cbm": 15,
+      "weightKg": 2290,
+      "cbm": 15.0,
       "hsCode": "8703.80",
       "customsForm": "CBU",
       "image": "/vehicles/vw-id6.jpg"
@@ -317,8 +317,8 @@
       "seats": 5,
       "basePriceUsd": 35500,
       "priceType": "planning_estimate",
-      "weightKg": 2200,
-      "cbm": 14,
+      "weightKg": 2172,
+      "cbm": 14.0,
       "hsCode": "8703.80",
       "customsForm": "CBU",
       "image": "/vehicles/vw-id7.jpg"
@@ -334,8 +334,8 @@
       "seats": 5,
       "basePriceUsd": 43500,
       "priceType": "planning_estimate",
-      "weightKg": 2050,
-      "cbm": 13,
+      "weightKg": 2040,
+      "cbm": 13.5,
       "hsCode": "8703.80",
       "customsForm": "CBU",
       "image": "/vehicles/mercedes-eqa.jpg"
@@ -351,8 +351,8 @@
       "seats": 5,
       "basePriceUsd": 49500,
       "priceType": "planning_estimate",
-      "weightKg": 2150,
-      "cbm": 14,
+      "weightKg": 2110,
+      "cbm": 14.5,
       "hsCode": "8703.80",
       "customsForm": "CBU",
       "image": "/vehicles/mercedes-eqb.jpg"
@@ -368,8 +368,8 @@
       "seats": 5,
       "basePriceUsd": 59500,
       "priceType": "planning_estimate",
-      "weightKg": 2350,
-      "cbm": 14,
+      "weightKg": 2385,
+      "cbm": 14.5,
       "hsCode": "8703.80",
       "customsForm": "CBU",
       "image": "/vehicles/mercedes-eqe.jpg"
@@ -385,8 +385,8 @@
       "seats": 5,
       "basePriceUsd": 78000,
       "priceType": "planning_estimate",
-      "weightKg": 2500,
-      "cbm": 15,
+      "weightKg": 2480,
+      "cbm": 15.0,
       "hsCode": "8703.80",
       "customsForm": "CBU",
       "image": "/vehicles/mercedes-eqs.jpg"
@@ -402,8 +402,8 @@
       "seats": 5,
       "basePriceUsd": 39500,
       "priceType": "planning_estimate",
-      "weightKg": 2300,
-      "cbm": 14,
+      "weightKg": 2290,
+      "cbm": 15.5,
       "hsCode": "8703.80",
       "customsForm": "CBU",
       "image": "/vehicles/zeekr-001.jpg"
@@ -419,8 +419,8 @@
       "seats": 5,
       "basePriceUsd": 23500,
       "priceType": "planning_estimate",
-      "weightKg": 1800,
-      "cbm": 12,
+      "weightKg": 1850,
+      "cbm": 13.0,
       "hsCode": "8703.80",
       "customsForm": "CBU",
       "image": "/vehicles/zeekr-x.jpg"
@@ -436,8 +436,8 @@
       "seats": 6,
       "basePriceUsd": 67000,
       "priceType": "planning_estimate",
-      "weightKg": 2900,
-      "cbm": 18,
+      "weightKg": 2830,
+      "cbm": 19.5,
       "hsCode": "8703.80",
       "customsForm": "CBU",
       "image": "/vehicles/zeekr-009.jpg"
@@ -453,8 +453,8 @@
       "seats": 5,
       "basePriceUsd": 21500,
       "priceType": "planning_estimate",
-      "weightKg": 1800,
-      "cbm": 12,
+      "weightKg": 1725,
+      "cbm": 13.5,
       "hsCode": "8703.80",
       "customsForm": "CBU",
       "image": "/vehicles/deepal-sl03.jpg"
@@ -470,8 +470,8 @@
       "seats": 5,
       "basePriceUsd": 24500,
       "priceType": "planning_estimate",
-      "weightKg": 1900,
-      "cbm": 13,
+      "weightKg": 1950,
+      "cbm": 15.0,
       "hsCode": "8703.80",
       "customsForm": "CBU",
       "image": "/vehicles/deepal-s7.jpg"
@@ -487,11 +487,12 @@
       "seats": 5,
       "basePriceUsd": 10500,
       "priceType": "planning_estimate",
-      "weightKg": 1100,
-      "cbm": 8,
+      "weightKg": 1151,
+      "cbm": 10.5,
       "hsCode": "8703.80",
       "customsForm": "CBU",
-      "image": "/vehicles/neta-v.jpg"
+      "image": "/vehicles/neta-v.jpg",
+      "note": "Neta's parent company has been in bankruptcy restructuring since June 2025. Check warranty, spare parts and software support before you order."
     },
     {
       "id": "neta-x-2025",
@@ -504,11 +505,12 @@
       "seats": 5,
       "basePriceUsd": 16000,
       "priceType": "planning_estimate",
-      "weightKg": 1500,
-      "cbm": 10,
+      "weightKg": 1660,
+      "cbm": 14.0,
       "hsCode": "8703.80",
       "customsForm": "CBU",
-      "image": "/vehicles/neta-x.jpg"
+      "image": "/vehicles/neta-x.jpg",
+      "note": "Neta's parent company has been in bankruptcy restructuring since June 2025. Check warranty, spare parts and software support before you order."
     },
     {
       "id": "aion-y-2025",
@@ -521,8 +523,8 @@
       "seats": 5,
       "basePriceUsd": 19500,
       "priceType": "planning_estimate",
-      "weightKg": 1600,
-      "cbm": 11,
+      "weightKg": 1635,
+      "cbm": 14.0,
       "hsCode": "8703.80",
       "customsForm": "CBU",
       "image": "/vehicles/aion-y.jpg"
@@ -538,8 +540,8 @@
       "seats": 5,
       "basePriceUsd": 21500,
       "priceType": "planning_estimate",
-      "weightKg": 1700,
-      "cbm": 11,
+      "weightKg": 1610,
+      "cbm": 14.0,
       "hsCode": "8703.80",
       "customsForm": "CBU",
       "image": "/vehicles/aion-s.jpg"
@@ -555,8 +557,8 @@
       "seats": 5,
       "basePriceUsd": 43500,
       "priceType": "planning_estimate",
-      "weightKg": 2300,
-      "cbm": 15,
+      "weightKg": 2310,
+      "cbm": 15.5,
       "hsCode": "8703.80",
       "customsForm": "CBU",
       "image": "/vehicles/voyah-free.jpg"
@@ -572,14 +574,13 @@
       "seats": 5,
       "basePriceUsd": 41500,
       "priceType": "planning_estimate",
-      "weightKg": 2200,
-      "cbm": 14,
+      "weightKg": 2160,
+      "cbm": 15.5,
       "hsCode": "8703.80",
       "customsForm": "CBU",
-      "image": "/vehicles/avatr-11.jpg"
+      "image": null
     }
   ],
-
   "machinery": [
     {
       "id": "excavator-20t",
@@ -614,7 +615,6 @@
       "cbm": 25
     }
   ],
-
   "constructionMaterials": [
     {
       "id": "ceramics",
@@ -645,7 +645,6 @@
       "cbm": 4
     }
   ],
-
   "lclCommonItems": [
     {
       "id": "electronics",
@@ -666,9 +665,7 @@
       "avgWeight": 50
     }
   ],
-
   "importLicenseFeeUsd": 150,
-
   "yearMultipliers": {
     "2025": 1.0,
     "2026": 1.04

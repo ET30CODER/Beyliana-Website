@@ -1,4 +1,13 @@
 import Link from 'next/link';
+import { site } from '@/lib/site';
+
+const journey = [
+  'Find and check the supplier in China',
+  'Inspect the goods before loading',
+  'Ship by sea through Djibouti or by air',
+  'Clear Ethiopian customs',
+  'Deliver to your warehouse',
+];
 
 export default function Hero() {
   return (
@@ -161,7 +170,7 @@ export default function Hero() {
                 
                 <div className="flex items-start gap-4">
                   <div className="w-12 h-12 rounded-lg bg-[#002060]/10 flex items-center justify-center flex-shrink-0">
-                    <span className="text-2xl"></span>
+                    <span className="text-2xl">💱</span>
                   </div>
                   <div>
                     <h3 className="font-bold text-[#002060] mb-1">Forex & Banking Support</h3>
@@ -171,7 +180,7 @@ export default function Hero() {
                 
                 <div className="flex items-start gap-4">
                   <div className="w-12 h-12 rounded-lg bg-[#002060]/10 flex items-center justify-center flex-shrink-0">
-                    <span className="text-2xl"></span>
+                    <span className="text-2xl">📋</span>
                   </div>
                   <div>
                     <h3 className="font-bold text-[#002060] mb-1">Customs Compliance</h3>
@@ -183,24 +192,23 @@ export default function Hero() {
 
             {/* Right: Visual/Stats */}
             <div className="bg-gradient-to-br from-[#002060] to-[#003080] rounded-2xl p-8 text-white">
-              <h3 className="text-2xl font-bold mb-6">Trusted by Ethiopian Importers</h3>
-              <div className="space-y-6">
-                <div className="flex items-center justify-between p-4 bg-white/10 rounded-lg">
-                  <span className="text-gray-300">Textile Manufacturers</span>
-                  <span className="text-2xl font-bold text-[#F05A28]">150+</span>
-                </div>
-                <div className="flex items-center justify-between p-4 bg-white/10 rounded-lg">
-                  <span className="text-gray-300">Construction Companies</span>
-                  <span className="text-2xl font-bold text-[#F05A28]">80+</span>
-                </div>
-                <div className="flex items-center justify-between p-4 bg-white/10 rounded-lg">
-                  <span className="text-gray-300">Monthly Shipments</span>
-                  <span className="text-2xl font-bold text-[#F05A28]">50+</span>
-                </div>
-                <div className="flex items-center justify-between p-4 bg-white/10 rounded-lg">
-                  <span className="text-gray-300">Success Rate</span>
-                  <span className="text-2xl font-bold text-[#F05A28]">98%</span>
-                </div>
+              <h3 className="text-2xl font-bold mb-6">
+                {site.customerStats.length ? 'Trusted by Ethiopian Importers' : 'From Factory to Your Door'}
+              </h3>
+              <div className="space-y-4">
+                {site.customerStats.length
+                  ? site.customerStats.map((stat) => (
+                      <div key={stat.label} className="flex items-center justify-between p-4 bg-white/10 rounded-lg">
+                        <span className="text-gray-300">{stat.label}</span>
+                        <span className="text-2xl font-bold text-[#F05A28]">{stat.value}</span>
+                      </div>
+                    ))
+                  : journey.map((item, index) => (
+                      <div key={item} className="flex items-center gap-4 p-4 bg-white/10 rounded-lg">
+                        <span className="text-xl font-bold text-[#F05A28]">{index + 1}</span>
+                        <span className="text-gray-200">{item}</span>
+                      </div>
+                    ))}
               </div>
             </div>
           </div>

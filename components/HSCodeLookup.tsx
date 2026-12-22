@@ -89,7 +89,7 @@ export default function HSCodeLookup({
         {!searchTerm.trim() && (
           <div className="mt-5 rounded-xl bg-slate-50 p-4 text-sm text-slate-600">
             Start typing a product name or HS code to
-            search the tariff database.
+            see indicative rates for common products.
           </div>
         )}
       </section>
@@ -163,7 +163,7 @@ export default function HSCodeLookup({
 
                         <Rate
                           label="WHT"
-                          value={item.wht ?? 0}
+                          value={item.wht ?? 3}
                         />
                       </div>
                     </div>
@@ -180,7 +180,7 @@ export default function HSCodeLookup({
                       </button>
 
                       <a
-                        href="https://customs.erca.gov.et/trade/?lang=en"
+                        href="https://customs.gov.et/"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="rounded-xl border border-slate-300 px-4 py-3 text-center text-sm font-semibold text-slate-700 transition hover:bg-slate-50"

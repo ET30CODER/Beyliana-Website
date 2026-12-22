@@ -7,6 +7,7 @@ import type { CalculationResult } from '@/app/actions/calculate';
 
 import specificProducts from '@/data/specificProducts.json';
 
+import ShareMessage from '@/components/ShareMessage';
 import type { HSCodeItem } from '@/components/HSCodeLookup';
 
 type VehicleRecord = {
@@ -28,7 +29,8 @@ type VehicleRecord = {
   priceType?: string;
   hsCode?: string;
   customsForm?: string;
-  image?: string;
+  image?: string | null;
+  note?: string;
   [key: string]: unknown;
 };
 
@@ -139,6 +141,8 @@ function getVehicleDisplayName(vehicle: VehicleRecord) {
 }
 
 function getVehicleImagePath(vehicle: VehicleRecord) {
+  if (!vehicle.image) return '';
+
   const raw =
     typeof vehicle.image === 'string'
       ? vehicle.image
@@ -208,10 +212,11 @@ function VehicleImage({
         <span className="text-5xl opacity-40">🚘</span>
       </div>
 
-      {!failed && (
+      {!failed && getVehicleImagePath(vehicle) && (
         <img
           src={getVehicleImagePath(vehicle)}
           alt={getVehicleDisplayName(vehicle)}
+          loading="lazy"
           className="absolute inset-0 h-full w-full object-cover"
           onError={() => setFailed(true)}
         />
@@ -271,7 +276,16 @@ export default function LandedCostCalculator({
   selectedHSCode?: HSCodeItem | null;
   onClearHSCode?: () => void;
 }) {
-  const [category, setCategory] = useState('vehicles');
+  const [category, setCategory] = useState(() => {
+    if (!selectedHSCode) return 'vehicles';
+    if (selectedHSCode.hsCode.startsWith('8703.80')) return 'vehicles';
+    const match = categories.find(
+      (item) =>
+        item.id !== 'vehicles' &&
+        item.id === selectedHSCode.category,
+    );
+    return match ? match.id : 'lcl-shared';
+  });
 
   const [selectedVehicles, setSelectedVehicles] = useState<
     SelectedVehicle[]
@@ -301,7 +315,9 @@ export default function LandedCostCalculator({
     });
 
   const [shippingType, setShippingType] =
-    useState('sea-fcl');
+    useState(
+      selectedHSCode ? 'sea-lcl' : 'sea-fcl',
+    );
 
   const [loading, setLoading] = useState(false);
 
@@ -382,6 +398,7 @@ export default function LandedCostCalculator({
   const updateDetails = (
     updates: Partial<CalculatorDetails>,
   ) => {
+    setResult(null);
     setDetails((current) => ({
       ...current,
       ...updates,
@@ -427,6 +444,7 @@ export default function LandedCostCalculator({
 
     if (!item) return;
 
+    setResult(null);
     setSelectedVehicleId(vehicleId);
 
     setDetails((current) => ({
@@ -498,8 +516,17 @@ export default function LandedCostCalculator({
           shippingType,
           freight: details.freight,
           year: details.year,
-          hsCode: selectedHSCode?.hsCode,
-          hsItemName: selectedHSCode?.itemName,
+          ...(category !== 'vehicles' && selectedHSCode
+          ? {
+              hsCode: selectedHSCode.hsCode,
+              hsItemName: selectedHSCode.itemName,
+              hsDuty: selectedHSCode.duty,
+              hsExcise: selectedHSCode.excise ?? 0,
+              hsSurtax: selectedHSCode.surtax,
+              hsVat: selectedHSCode.vat,
+              hsWht: selectedHSCode.wht ?? 3,
+            }
+          : {}),
         });
 
       setResult(calculation);
@@ -519,6 +546,11 @@ export default function LandedCostCalculator({
   const switchCategory = (id: string) => {
     setCategory(id);
     setResult(null);
+    setShippingType(
+      id === 'construction' || id === 'machinery'
+        ? 'sea-fcl'
+        : 'sea-lcl',
+    );
 
     if (id !== 'vehicles') {
       setVehicleStep('list');
@@ -926,6 +958,25 @@ function VehicleShipmentDetails({
         </div>
       </div>
 
+      {selectedVehicle?.note && (
+        <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-900">
+          <strong>Check before you order:</strong>{' '}
+          {selectedVehicle.note}
+        </div>
+      )}
+
+      {selectedVehicle &&
+        getVehiclePowertrain(selectedVehicle) !== 'BEV' && (
+          <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-900">
+            <strong>Check before you order:</strong> this
+            is a plug-in hybrid with a petrol engine.
+            Ethiopia bans petrol and diesel car imports, so
+            a hybrid may not be accepted. Tax rates here
+            are for battery-electric cars. Confirm with
+            customs first.
+          </div>
+        )}
+
       {selectedVehicles.length > 1 && (
         <div className="rounded-2xl border border-blue-100 bg-blue-50 p-4">
           <div className="mb-3 text-sm font-bold text-slate-900">
@@ -1059,50 +1110,11 @@ function VehicleShipmentDetails({
         <h3 className="text-lg font-bold text-slate-900">
           Shipment assumptions
         </h3>
+        <p className="mt-1 text-sm text-slate-500">
+          Sea freight to Djibouti is estimated from the car&apos;s volume.
+        </p>
 
         <div className="mt-5 grid gap-5 md:grid-cols-2">
-          <Field label="Shipping method">
-            <Select
-              value={shippingType}
-              onChange={(e) => {
-                const value = e.target.value;
-
-                setShippingType(value);
-
-                updateDetails({
-                  shippingType: value,
-                });
-              }}
-            >
-              <option value="sea-fcl">
-                Sea — Full Container
-              </option>
-
-              <option value="sea-lcl">
-                Sea — LCL / Shared
-              </option>
-
-              <option value="air">
-                Air Freight
-              </option>
-            </Select>
-          </Field>
-
-          <Field label="Destination">
-            <Select
-              value={details.destination}
-              onChange={(e) =>
-                updateDetails({
-                  destination: e.target.value,
-                })
-              }
-            >
-              <option>Addis Ababa</option>
-              <option>Djibouti Port</option>
-              <option>Other Ethiopia</option>
-            </Select>
-          </Field>
-
           <Field label="Quantity">
             <Input
               type="number"
@@ -1192,7 +1204,10 @@ function VehicleShipmentDetails({
       </div>
 
       {result && (
-        <CalculationResultView result={result} />
+        <CalculationResultView
+          result={result}
+          itemLabel={`${details.quantity} x ${selectedVehicle ? getVehicleDisplayName(selectedVehicle) : 'vehicle'} (${details.year})`}
+        />
       )}
     </div>
   );
@@ -1507,7 +1522,10 @@ function GenericCategoryCalculator({
       </div>
 
       {result && (
-        <CalculationResultView result={result} />
+        <CalculationResultView
+          result={result}
+          itemLabel={`${details.quantity} x ${selectedHSCode?.itemName ?? String(selectedProduct?.name ?? selectedProduct?.model ?? categories.find((item) => item.id === category)?.name ?? 'goods')}`}
+        />
       )}
     </div>
   );
@@ -1515,9 +1533,15 @@ function GenericCategoryCalculator({
 
 function CalculationResultView({
   result,
+  itemLabel,
 }: {
   result: CalculationResult;
+  itemLabel: string;
 }) {
+  const [rate, setRate] = useState(
+    result.breakdown?.exchangeRate ?? 0,
+  );
+
   if (!result.success || !result.breakdown) {
     return (
       <div className="rounded-2xl border border-red-200 bg-red-50 p-5 text-red-700">
@@ -1528,6 +1552,7 @@ function CalculationResultView({
   }
 
   const breakdown = result.breakdown;
+  const etb = breakdown.totalUsd * rate;
 
   return (
     <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
@@ -1541,8 +1566,25 @@ function CalculationResultView({
         </div>
 
         <div className="mt-1 text-sm text-slate-400">
-          ≈ {formatNumber(breakdown.totalEtb)} ETB
+≈ {formatNumber(etb)} ETB
         </div>
+
+        <label className="mt-4 flex flex-wrap items-center gap-2 text-sm text-slate-300">
+          Your bank&apos;s rate (ETB per USD)
+          <input
+            type="number"
+            min={0}
+            step="any"
+            value={rate || ''}
+            onChange={(e) =>
+              setRate(Number(e.target.value) || 0)
+            }
+            className="w-28 rounded-lg border border-slate-600 bg-slate-800 px-3 py-1.5 text-white"
+          />
+          <span className="text-xs text-slate-400">
+            Starts at the CBE cash selling rate of 22 Dec 2026
+          </span>
+        </label>
       </div>
 
       <div className="p-6">
@@ -1618,11 +1660,26 @@ function CalculationResultView({
           </div>
         </div>
 
+        <ShareMessage
+          message={[
+            'Hi Beyliana, I would like a real quote for this estimate.',
+            '',
+            `Item: ${itemLabel}`,
+            `FOB total: ${formatUsd(breakdown.itemCost)}`,
+            `Estimated landed cost: ${formatUsd(breakdown.totalUsd)} (about ${formatNumber(etb)} ETB)`,
+          ].join('\n')}
+        />
+
         <div className="mt-6 rounded-xl bg-amber-50 p-4 text-xs leading-5 text-amber-800">
-          This is a planning estimate. Actual customs
-          valuation, taxes, freight, port charges,
-          exchange rates and other import costs may
-          differ.
+          This is a planning estimate, not a quote. Delivery
+          from the dry port to your address is not included.
+          Tax rates change and customs decides the final
+          classification and value. The 3% social welfare
+          levy may also apply and is not included. For
+          electric vehicles, published duty and VAT rates
+          differ, so confirm them with a customs broker.
+          Withholding tax can normally be credited against
+          your income tax.
         </div>
       </div>
     </section>

@@ -103,7 +103,7 @@ const faqCategories = [
 
 export default function FAQPage() {
   return (
-    <main>
+    <div>
       <PageHero 
         title="Frequently Asked Questions"
         subtitle="Expert answers to the most common questions about importing from China to Ethiopia. Save time, avoid costly mistakes, and import with confidence."
@@ -178,6 +178,6 @@ export default function FAQPage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }
