@@ -605,14 +605,6 @@
       "basePriceUsd": 52000,
       "weightKg": 15000,
       "cbm": 28
-    },
-    {
-      "id": "crane-truck",
-      "type": "Truck Mounted Crane",
-      "model": "12 Ton (e.g., XCMG SQS160)",
-      "basePriceUsd": 36000,
-      "weightKg": 12000,
-      "cbm": 25
     }
   ],
   "constructionMaterials": [

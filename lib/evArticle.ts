@@ -20,10 +20,10 @@ export const evArticle = {
       The Ethiopian government's recent policies are not arbitrary; they are a strategic response to multiple economic pressures. With foreign currency reserves stretched thin and the global price of petroleum products remaining volatile, the shift toward electric mobility is both an economic necessity and an environmental opportunity.
     </p>
     <p class="text-gray-700 leading-relaxed mb-6">
-      The tax advantage is staggering. While gasoline vehicles face <strong>multiple layers of taxation</strong>—including customs duty, excise tax (which can reach 100% for passenger vehicles), 15% VAT, 10% surtax, and 3% withholding tax—fully assembled electric vehicles receive preferential treatment with significantly reduced duties.
+      New battery-electric cars are in a lower tax band than most consumer goods. Published sources mostly give <strong>15% customs duty</strong> for a fully built electric car, with no excise tax and no surtax. The importer also pays 15% VAT, a 3% social welfare levy and 3% withholding tax. Together this comes to about 39% of the CIF value.
     </p>
     <p class="text-gray-700 leading-relaxed mb-6">
-      For a $25,000 vehicle, this tax differential can mean a difference of <strong>over 1 million ETB</strong> in landed costs. Furthermore, the National Bank of Ethiopia has prioritized foreign currency allocation for electric vehicle imports, recognizing that every dollar saved on fuel imports is a dollar retained in the national economy.
+      For a car with a CIF value of $25,000, that is about <strong>$9,700</strong> in taxes. Our calculator lets you try the same sum for other models and prices.
     </p>
 
     <h2 class="text-2xl font-bold text-[#002060] mt-10 mb-4">The Economic Reality: 167.50 ETB/Liter vs. Grid Electricity</h2>
@@ -83,30 +83,13 @@ export const evArticle = {
       Yes, replacing an EV battery is expensive—typically <strong>$8,000-$15,000 USD</strong> depending on the model. However, this needs to be contextualized:
     </p>
     <ul class="list-disc pl-6 space-y-4 text-gray-700 mb-8">
-      <li>You won't need to replace it for at least 10 years under normal use</li>
+      <li>Many manufacturers give an 8-year battery warranty in their home market. Ask what applies to a car exported to Ethiopia</li>
       <li>A major engine or transmission replacement in a gasoline vehicle costs $5,000-$10,000</li>
-      <li>The <strong>total cost of ownership</strong> over 10 years still favors EVs by 30-40% when you factor in fuel savings (especially at 167.50 ETB/liter), reduced maintenance (no oil changes, no timing belts, no exhaust system repairs), and tax incentives</li>
-    </ul>
-
-    <h2 class="text-2xl font-bold text-[#002060] mt-10 mb-4">Resale Value: Dispelling the Myth</h2>
-    <p class="text-gray-700 leading-relaxed mb-6">
-      "But what about resale value?" This is where the conversation gets interesting. The assumption that EVs depreciate faster than gasoline vehicles is simply not supported by current market data.
-    </p>
-    <p class="text-gray-700 leading-relaxed mb-6">
-      In fact, early data from markets that adopted EVs 5-7 years ago shows that <strong>well-maintained EVs retain value comparably to their gasoline counterparts</strong>. Here's why:
-    </p>
-    <ul class="list-disc pl-6 space-y-4 text-gray-700 mb-8">
-      <li><strong>Lower mileage degradation:</strong> EVs have fewer moving parts, meaning less wear and tear. A 5-year-old EV with 100,000 km typically has more "life" left than a gasoline car with the same mileage.</li>
-      <li><strong>Growing demand:</strong> As Ethiopia's charging infrastructure expands (Ethiopian Electric Utility has committed to installing fast chargers at all major commercial centers), the used EV market will only grow stronger.</li>
-      <li><strong>Brand reputation:</strong> BYD, Zeekr, and other premium Chinese brands are investing heavily in after-sales service networks in Addis Ababa. This infrastructure supports resale value.</li>
     </ul>
 
     <h2 class="text-2xl font-bold text-[#002060] mt-10 mb-4">The Market Explosion: 115,000+ EVs and Growing</h2>
     <p class="text-gray-700 leading-relaxed mb-6">
       The numbers tell a compelling story. By May 2026, Ethiopia had <strong>more than 115,000 electric vehicles on its roads</strong>. Even more striking: approximately <strong>14,800 EVs were imported from China into Ethiopia in 2025 alone</strong>—accounting for roughly one-third of all Chinese EV exports to Africa.
-    </p>
-    <p class="text-gray-700 leading-relaxed mb-6">
-      This represents a <strong>128% increase</strong> from 2024, making Ethiopia the fastest-growing EV market in Africa.
     </p>
 
     <h2 class="text-2xl font-bold text-[#002060] mt-10 mb-4">Top Models Dominating the Ethiopian Market</h2>
@@ -169,9 +152,9 @@ export const evArticle = {
       While the demand is high, importing vehicles to Ethiopia is not as simple as clicking "buy." These are the points we take care of for our customers:
     </p>
     <ul class="list-disc pl-6 space-y-4 text-gray-700 mb-8">
-      <li><strong>Supplier Verification:</strong> The Chinese market is vast and unregulated. Finding a legitimate, authorized dealer rather than a middleman is critical. We've seen cases where importers paid for "new" vehicles only to receive refurbished units with rolled-back odometers.</li>
+      <li><strong>Supplier Verification:</strong> We confirm that the seller is authorised, check the mileage and match the VIN to the papers.</li>
       <li><strong>RoRo vs. Container Shipping:</strong> Roll-on/Roll-off (RoRo) shipping is cheaper but exposes vehicles to saltwater corrosion during the journey from Chinese ports to Djibouti. Container shipping costs 20-30% more but provides superior protection.</li>
-      <li><strong>Customs Documentation:</strong> The Ethiopian Customs Commission requires specific, flawless documentation for EV exemptions. A single error—such as a missing certificate of origin or incorrect HS code classification—can lead to massive delays at the Modjo Dry Port and unexpected duty assessments.</li>
+      <li><strong>Customs Documentation:</strong> The Ethiopian Customs Commission checks that the invoice, packing list, certificate of origin and HS code all match. We prepare them before the car is shipped.</li>
       <li><strong>Charging Infrastructure Planning:</strong> Importing the vehicle is just step one. Importers need to plan for home or business charging installation, which may require coordination with Ethiopian Electric Utility for high-voltage connections.</li>
     </ul>
 
@@ -184,7 +167,7 @@ export const evArticle = {
     </p>
     <ul class="list-disc pl-6 space-y-4 text-gray-700 mb-8">
       <li>Physically inspects every vehicle before loading, checking for cosmetic damage, verifying VIN numbers, and testing battery health</li>
-      <li>Negotiates directly with authorized dealers in Mandarin, securing prices that are 5-10% below what foreign buyers typically pay</li>
+      <li>Negotiates directly with authorized dealers in Mandarin</li>
       <li>Handles all export documentation, including the Certificate of Origin, commercial invoice, and packing list</li>
       <li>Coordinates with shipping lines to book the most reliable RoRo or container services from Shanghai/Ningbo to Djibouti</li>
     </ul>

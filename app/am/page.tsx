@@ -4,7 +4,8 @@ import WeChatCard from '@/components/WeChatCard';
 import { site, whatsappLink } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'Beyliana | ከቻይና ምርት ፍለጋና ግዢ',
+  alternates: { canonical: '/am', languages: { en: '/', am: '/am', 'zh-CN': '/zh', 'x-default': '/' } },
+  title: 'Beyliana | በቻይና የምርት ፍለጋና ግዢ ወኪል ለኢትዮጵያ',
   description: 'Beyliana ለኢትዮጵያ ንግዶች በቻይና ፋብሪካ ይፈልጋል፣ በዋጋ ይደራደራል፣ ጥራት ይፈትሻል፣ ምርቱንም ወደ ኢትዮጵያ ያደርሳል።',
 };
 
@@ -18,6 +19,8 @@ const products = [
   { icon: '🏭', name: 'ጥሬ ዕቃዎች' },
   { icon: '🛍️', name: 'ከዪው ገበያ የተለያዩ ዕቃዎች' },
 ];
+
+const guideHref = '/am/import-from-china';
 
 const steps = [
   { title: 'የሚፈልጉትን ይንገሩን', text: 'ፎቶ፣ ሊንክ ወይም የምርቱን ዝርዝር ከብዛቱና ከሚፈልጉት ዋጋ ጋር ይላኩልን።' },
@@ -45,6 +48,7 @@ export default function AmharicPage() {
               </div>
             ))}
           </div>
+          <p className="mt-8 text-lg"><Link href={guideHref} className="font-bold text-[#002060] underline">ከቻይና ዕቃ እንዴት ማስመጣት ይቻላል? መመሪያውን ያንብቡ</Link></p>
         </div>
       </section>
       <section className="py-16 bg-[#002060] text-white">

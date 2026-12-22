@@ -140,7 +140,7 @@ export default function HSCodeLookup({
                         {item.itemName}
                       </h4>
 
-                      <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-5">
+                      <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-6">
                         <Rate
                           label="Duty"
                           value={item.duty}
@@ -154,6 +154,11 @@ export default function HSCodeLookup({
                         <Rate
                           label="Surtax"
                           value={item.surtax}
+                        />
+
+                        <Rate
+                          label="Levy"
+                          value={item.surtax > 0 ? 0 : 3}
                         />
 
                         <Rate

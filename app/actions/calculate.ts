@@ -19,6 +19,7 @@ export interface CalculationResult {
     customsDuty: number;
     exciseDuty: number;
     surtax: number;
+    levy: number;
     vat: number;
     wht: number;
 
@@ -29,6 +30,7 @@ export interface CalculationResult {
     dutyRate: number;
     exciseRate: number;
     surtaxRate: number;
+    levyRate: number;
     vatRate: number;
     whtRate: number;
 
@@ -826,7 +828,6 @@ export async function calculateLandedCost(
     const cifTotal =
       itemCost +
       freightCost +
-      localCharges +
       insurance;
 
     /*
@@ -918,35 +919,21 @@ export async function calculateLandedCost(
       (exciseRate / 100);
 
     /*
-     * ---------------------------------------------------
-     * VAT
-     * ---------------------------------------------------
+     * SURTAX, SOCIAL WELFARE LEVY AND VAT
+     * Goods pay either the 10% surtax or the 3% levy, not both.
      */
-
-    const vatTaxBase =
-      cifTotal +
-      customsDuty +
-      exciseDuty;
-
-    const vat =
-      vatTaxBase *
-      (vatRate / 100);
-
-    /*
-     * ---------------------------------------------------
-     * SURTAX
-     * ---------------------------------------------------
-     */
-
-    const surtaxTaxBase =
-      cifTotal +
-      customsDuty +
-      exciseDuty +
-      vat;
 
     const surtax =
-      surtaxTaxBase *
+      (cifTotal + customsDuty + exciseDuty) *
       (surtaxRate / 100);
+
+    const levyRate = surtaxRate > 0 ? 0 : 3;
+
+    const levy = cifTotal * (levyRate / 100);
+
+    const vat =
+      (cifTotal + customsDuty + exciseDuty + surtax + levy) *
+      (vatRate / 100);
 
     /*
      * ---------------------------------------------------
@@ -966,6 +953,8 @@ export async function calculateLandedCost(
 
     const totalUsd =
       cifTotal +
+      localCharges +
+      levy +
       customsDuty +
       exciseDuty +
       surtax +
@@ -1005,6 +994,8 @@ export async function calculateLandedCost(
 
         surtax,
 
+        levy,
+
         vat,
 
         wht,
@@ -1020,6 +1011,8 @@ export async function calculateLandedCost(
         exciseRate,
 
         surtaxRate,
+
+        levyRate,
 
         vatRate,
 

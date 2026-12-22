@@ -3,7 +3,8 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import PageHero from '@/components/PageHero';
 import { posts } from '@/lib/posts';
-import { whatsappLink } from '@/lib/site';
+import JsonLd from '@/components/JsonLd';
+import { site, whatsappLink } from '@/lib/site';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -14,7 +15,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const post = posts.find((item) => item.slug === slug);
-  return post ? { title: `${post.title} | Beyliana Blog`, description: post.excerpt } : {};
+  return post ? { title: post.title.length > 48 ? post.title : `${post.title} | Beyliana`, description: post.excerpt, alternates: { canonical: `/blog/${slug}` }, openGraph: { type: 'article', title: post.title, description: post.excerpt, url: `/blog/${slug}`, images: ['/images/share-card.png'] } } : {};
 }
 
 export default async function BlogPostPage({ params }: Props) {
@@ -24,6 +25,7 @@ export default async function BlogPostPage({ params }: Props) {
 
   return (
     <div>
+      <JsonLd data={{ '@context': 'https://schema.org', '@type': 'BlogPosting', headline: post.title, description: post.excerpt, datePublished: new Date(`${post.date} 12:00 UTC`).toISOString().slice(0, 10), author: { '@id': `${site.url}/#organization` }, publisher: { '@id': `${site.url}/#organization` }, image: `${site.url}/images/share-card.png`, mainEntityOfPage: `${site.url}/blog/${slug}` }} />
       <PageHero 
         title={post.title}
         subtitle={`By ${post.author} • ${post.date} • ${post.readTime}`}

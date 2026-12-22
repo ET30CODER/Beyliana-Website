@@ -2,7 +2,7 @@ import PageHero from '@/components/PageHero';
 import Link from 'next/link';
 import { site } from '@/lib/site';
 
-export const metadata = {
+export const metadata = { alternates: { canonical: '/about-us' },
   title: 'About Beyliana | Founded by Beyene Tilahun Mulugeta | China Sourcing',
   description: 'Learn how Beyliana grew from Beyene Tilahun Mulugeta’s early days in China’s manufacturing hubs into a sourcing company between Yiwu and Addis Ababa.',
   keywords: 'Beyliana, Beyene Tilahun Mulugeta, Yiwu to Ethiopia, China import agent, Ethiopian logistics, Yiwu sourcing expert',
@@ -12,15 +12,6 @@ export const metadata = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
-    {
-      "@type": "Organization",
-      "@id": site.url + "/#organization",
-      "name": "Beyliana Import & Sourcing",
-      "foundingDate": "2014",
-      "description": "Product sourcing company working across Yiwu, Guangzhou, Foshan, and Addis Ababa with over 12 years of direct operational experience.",
-      "areaServed": ["China", "Ethiopia"],
-      "knowsAbout": ["Product Sourcing", "Supplier Verification", "Quality Control", "Yiwu Wholesale Market"]
-    },
     {
       "@type": "Person",
       "@id": site.url + "/#founder",

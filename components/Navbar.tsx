@@ -12,6 +12,7 @@ export default function Navbar() {
   const navLinks = [
     { name: 'Home', href: '/' },
     { name: 'About', href: '/about-us' },
+    { name: 'Products', href: '/sourcing' },
     { name: 'Services', href: '/services' },
     { name: 'Tools', href: '/tools' },
     { name: 'Blog', href: '/blog' },
@@ -58,7 +59,7 @@ export default function Navbar() {
           {/* Desktop Navigation */}
           <div className="hidden lg:flex items-center space-x-4 xl:space-x-6">
             {navLinks.map((link) => {
-              const isActive = pathname === link.href;
+              const isActive = pathname === link.href || (link.href === '/sourcing' && pathname.startsWith('/sourcing/'));
               return (
                 <Link 
                   key={link.name} 
@@ -119,7 +120,7 @@ export default function Navbar() {
           {/* Navigation Links */}
           <div className="px-6 pt-4 pb-6 space-y-1">
             {navLinks.map((link) => {
-              const isActive = pathname === link.href;
+              const isActive = pathname === link.href || (link.href === '/sourcing' && pathname.startsWith('/sourcing/'));
               return (
                 <Link 
                   key={link.name} 

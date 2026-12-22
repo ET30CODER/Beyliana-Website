@@ -4,7 +4,7 @@ import RequestForm, { type RequestField } from '@/components/RequestForm';
 import WeChatCard from '@/components/WeChatCard';
 import { site, whatsappLink } from '@/lib/site';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = { alternates: { canonical: '/contact' },
   title: 'Contact Us: WhatsApp, WeChat and Email | Beyliana',
   description: 'Talk to Beyliana about sourcing products from China. Reach us on WhatsApp, WeChat, phone or email.',
 };

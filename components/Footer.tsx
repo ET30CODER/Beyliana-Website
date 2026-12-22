@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { products } from '@/lib/products';
 import { site } from '@/lib/site';
 
 export default function Footer() {
@@ -57,6 +58,12 @@ export default function Footer() {
             </div>
           </div>
         </div>
+
+        <nav aria-label="Products we source" className="border-t border-gray-800 py-6 text-sm">
+          <ul className="flex flex-wrap gap-x-6 gap-y-2">
+            {products.map((item) => <li key={item.slug}><Link href={`/sourcing/${item.slug}`} className="hover:text-[#F05A28]">{item.name}</Link></li>)}
+          </ul>
+        </nav>
 
         <div className="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-xs text-gray-500">© 2026 Yiwu Beyliana Trading Company Limited. All rights reserved.</p>

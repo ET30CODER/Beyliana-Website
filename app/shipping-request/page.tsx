@@ -3,7 +3,7 @@ import PageHero from '@/components/PageHero';
 import RequestForm, { type RequestField } from '@/components/RequestForm';
 import { site } from '@/lib/site';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = { alternates: { canonical: '/shipping-request' },
   title: 'Delivery From Your Supplier in China | Beyliana',
   description: 'Already have a supplier in China? Beyliana can arrange delivery to Ethiopia.',
 };

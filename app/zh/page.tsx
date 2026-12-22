@@ -3,6 +3,7 @@ import WeChatCard from '@/components/WeChatCard';
 import { site } from '@/lib/site';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/zh', languages: { en: '/', am: '/am', 'zh-CN': '/zh', 'x-default': '/' } },
   title: 'Beyliana | 中国至埃塞俄比亚采购与物流',
   description: 'Beyliana 为埃塞俄比亚买家提供中国采购、验货、集货、运输和清关服务。欢迎中国工厂和供应商联系我们。',
 };

@@ -1,8 +1,8 @@
 import PageHero from '@/components/PageHero';
 import Link from 'next/link';
 
-export const metadata = {
-  title: 'FAQ: Importing from China to Ethiopia | Beyliana',
+export const metadata = { alternates: { canonical: '/faq' },
+  title: 'Importing From China to Ethiopia: Questions Answered | Beyliana',
   description: 'Frequently asked questions about importing from China to Ethiopia. Learn how to find suppliers, check quality, work out costs and get products delivered.',
 };
 
@@ -65,7 +65,7 @@ const faqCategories = [
       },
       {
         q: 'How much is import duty in Ethiopia for goods from China?',
-        a: 'There is no single rate. Ethiopian customs duty depends on the product\'s HS code and can range from 0% to 35%. Additionally, other taxes may apply, including Excise Tax (for specific goods), 15% VAT, Surtax, and Withholding Tax. The exact amount must be calculated using the correct HS classification.'
+        a: 'There is no single rate. Customs duty is 0%, 5%, 15%, 25% or 35%, depending on the product. You also pay 15% VAT and 3% withholding tax, plus either a 10% surtax or a 3% social welfare levy. For example, tiles and furniture are in the 35% band, while phones and laptops are in the 15% band.'
       },
       {
         q: 'How do I calculate the total landed cost of importing?',

@@ -1,16 +1,7 @@
 import Link from 'next/link';
+import { products } from '@/lib/products';
 import { site } from '@/lib/site';
 
-const products = [
-  { icon: '🚘', name: 'Electric vehicles', text: 'BYD, Zeekr, Volkswagen ID, Deepal and more' },
-  { icon: '🧱', name: 'Building and finishing materials', text: 'Tiles, doors, sanitary ware, steel' },
-  { icon: '🛋️', name: 'Furniture', text: 'Homes, offices, hotels and apartments' },
-  { icon: '🏗️', name: 'Machinery', text: 'Construction and industrial equipment' },
-  { icon: '📱', name: 'Electronics and appliances', text: 'Phones, home appliances, equipment' },
-  { icon: '👕', name: 'Textiles and apparel', text: 'Clothing, shoes and fabric' },
-  { icon: '🏭', name: 'Raw materials', text: 'Inputs for factories and workshops' },
-  { icon: '🛍️', name: 'Yiwu market goods', text: 'Household items, accessories, small commodities' },
-];
 
 const steps = [
   { title: 'Tell us what you need', text: 'Send a photo, a link or a specification with your quantity and target price.' },
@@ -34,7 +25,7 @@ export default function Hero() {
       <section aria-labelledby="hero-heading" className="relative overflow-hidden bg-gradient-to-br from-[#001a4d] via-[#002060] to-[#003080] text-white">
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28 text-center">
           <p className="inline-block px-5 py-2 rounded-full bg-[#F05A28]/20 border border-[#F05A28]/40 text-sm font-semibold mb-8">
-            China product sourcing for Ethiopian businesses
+            China sourcing agent for Ethiopia
           </p>
           <h1 id="hero-heading" className="text-4xl sm:text-5xl lg:text-7xl font-bold leading-tight tracking-tight max-w-5xl mx-auto">
             We source it in China.{' '}
@@ -58,10 +49,10 @@ export default function Hero() {
           <p className="mt-3 text-lg text-gray-600 max-w-2xl">If it is made in China, we can look for it. These are the products our customers ask about most.</p>
           <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {products.map((item) => (
-              <Link key={item.name} href="/quote" className="group rounded-2xl border border-gray-200 bg-gray-50 p-6 hover:border-[#F05A28] hover:bg-white transition-colors">
+              <Link key={item.slug} href={`/sourcing/${item.slug}`} className="group rounded-2xl border border-gray-200 bg-gray-50 p-6 hover:border-[#F05A28] hover:bg-white transition-colors">
                 <span className="text-4xl" aria-hidden="true">{item.icon}</span>
                 <h3 className="mt-4 text-lg font-bold text-[#002060] group-hover:text-[#F05A28]">{item.name}</h3>
-                <p className="mt-1 text-gray-600">{item.text}</p>
+                <p className="mt-1 text-gray-600">{item.short}</p>
               </Link>
             ))}
           </div>

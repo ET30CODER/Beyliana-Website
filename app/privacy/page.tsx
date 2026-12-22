@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import PageHero from '@/components/PageHero';
 import { site } from '@/lib/site';
 
-export const metadata: Metadata = { title: 'Privacy Policy | Beyliana', description: 'What information this website uses and what happens to it.' };
+export const metadata: Metadata = { alternates: { canonical: '/privacy' }, title: 'Privacy Policy | Beyliana', description: 'What information this website uses and what happens to it.' };
 
 const sections = [
   { title: 'Information you give us', text: 'When you use a form, you may enter your name, phone number, email address, company and details of your order or cargo. The form turns these details into a message. You choose whether to send it by WhatsApp, WeChat or email. This website does not save your form entries in a database.' },

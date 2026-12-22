@@ -4,7 +4,7 @@ import BlogGrid from '@/components/BlogGrid';
 import { posts } from '@/lib/posts';
 import { whatsappLink } from '@/lib/site';
 
-export const metadata = {
+export const metadata = { alternates: { canonical: '/blog' },
   title: 'Beyliana Blog | Sourcing From China for Ethiopian Businesses',
   description: 'Practical guides on finding suppliers, buying in Yiwu, sourcing building materials and importing products from China to Ethiopia.',
 };

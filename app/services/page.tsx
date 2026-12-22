@@ -1,7 +1,7 @@
 import PageHero from '@/components/PageHero';
 import Link from 'next/link';
 
-export const metadata = {
+export const metadata = { alternates: { canonical: '/services' },
   title: 'China Product Sourcing Services | Beyliana',
   description: 'Product sourcing in China for Ethiopian businesses: factory search, supplier checks, price negotiation, samples, quality control and delivery.',
 };

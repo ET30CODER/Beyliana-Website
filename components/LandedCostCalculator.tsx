@@ -1603,11 +1603,6 @@ function CalculationResultView({
           />
 
           <ResultRow
-            label="Local charges"
-            value={breakdown.localCharges}
-          />
-
-          <ResultRow
             label="CIF"
             value={breakdown.cifTotal}
             strong
@@ -1624,18 +1619,28 @@ function CalculationResultView({
           />
 
           <ResultRow
-            label={`VAT (${breakdown.vatRate}%)`}
-            value={breakdown.vat}
-          />
-
-          <ResultRow
             label={`Surtax (${breakdown.surtaxRate}%)`}
             value={breakdown.surtax}
           />
 
           <ResultRow
+            label={`Social welfare levy (${breakdown.levyRate}%)`}
+            value={breakdown.levy}
+          />
+
+          <ResultRow
+            label={`VAT (${breakdown.vatRate}%)`}
+            value={breakdown.vat}
+          />
+
+          <ResultRow
             label={`WHT (${breakdown.whtRate}%)`}
             value={breakdown.wht}
+          />
+
+          <ResultRow
+            label="Local charges"
+            value={breakdown.localCharges}
           />
 
           <ResultRow

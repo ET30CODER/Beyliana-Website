@@ -3,7 +3,7 @@ import PageHero from '@/components/PageHero';
 import RequestForm, { type RequestField } from '@/components/RequestForm';
 import { site } from '@/lib/site';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = { alternates: { canonical: '/quote' },
   title: 'Get a Free Sourcing Quote | Beyliana',
   description: 'Tell Beyliana what you want to import from China to Ethiopia and request a free sourcing quote.',
 };

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import PageHero from '@/components/PageHero';
 import { site } from '@/lib/site';
 
-export const metadata: Metadata = { title: 'Terms of Service | Beyliana', description: 'The terms for using this website and its tools.' };
+export const metadata: Metadata = { alternates: { canonical: '/terms' }, title: 'Terms of Service | Beyliana', description: 'The terms for using this website and its tools.' };
 
 const sections = [
   { title: 'Using this website', text: 'This website gives general information about our sourcing, freight and customs services. By using it, you agree to these terms.' },
