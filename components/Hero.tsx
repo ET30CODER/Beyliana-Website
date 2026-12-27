@@ -30,30 +30,6 @@ export default function Hero() {
         </div>
       </section>
 
-      <section className="grid gap-3 px-3 pt-3 lg:grid-cols-2">
-        <Link href="/sourcing/electric-vehicles" className="group flex min-h-[440px] flex-col items-center overflow-hidden rounded-3xl bg-[#f5f5f7] px-6 pt-12 text-center md:min-h-[540px]">
-          <h2 className={h2}>Electric cars</h2>
-          <p className="mt-2 text-lg text-[#424245]">BYD, Toyota, Volkswagen and more.</p>
-          <span className={`${textLink} mt-2 group-hover:underline`}>See cars and prices ›</span>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/byd-atto3-hero-720.webp" srcSet="/images/byd-atto3-hero-720.webp 720w, /images/byd-atto3-hero.webp 1200w" sizes="(min-width: 1024px) 576px, 90vw" alt="Blue BYD Atto 3 electric car" width={1200} height={675} fetchPriority="low" className="mt-auto w-full max-w-xl mix-blend-multiply" />
-        </Link>
-        <Link href="/tools" className="group flex min-h-[440px] flex-col items-center overflow-hidden rounded-3xl bg-[#001a4d] px-6 pt-12 text-center text-white md:min-h-[540px]">
-          <h2 className="text-3xl font-semibold tracking-tight md:text-[44px] md:leading-[1.1]">Know the full cost first</h2>
-          <p className="mt-2 text-lg text-gray-200">Price, transport and tax. In birr.</p>
-          <span className="mt-3 text-[17px] font-medium text-[#A9C7FF] group-hover:underline">Open the calculator ›</span>
-          <div className="mb-8 mt-10 w-full max-w-sm rounded-3xl bg-white p-7 md:mb-12 md:mt-auto text-left text-[#1d1d1f]">
-            <p className="text-[#424245]">Example: goods and transport</p>
-            <p className="text-3xl font-semibold tracking-tight">100,000 birr</p>
-            <dl className="mt-5 space-y-2.5 border-t border-gray-200 pt-4 text-[17px]">
-              <div className="flex justify-between"><dt>Tax on solar panels</dt><dd className="font-semibold">21,450</dd></div>
-              <div className="flex justify-between"><dt>Tax on phones</dt><dd className="font-semibold">38,700</dd></div>
-              <div className="flex justify-between"><dt>Tax on furniture</dt><dd className="font-semibold">73,780</dd></div>
-            </dl>
-          </div>
-        </Link>
-      </section>
-
       <section className={`${wrap} py-20 md:py-28`}>
         <h2 className={`${h2} text-center`}>What can we find for you?</h2>
         <ul className="mt-12 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
@@ -80,6 +56,16 @@ export default function Hero() {
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      <section className={`${wrap} pt-20 md:pt-28`}>
+        <div className="flex flex-col items-start gap-7 rounded-3xl bg-[#0a1020] p-8 text-white md:flex-row md:items-center md:justify-between md:p-14">
+          <div>
+            <h2 className="text-3xl font-semibold tracking-tight md:text-[40px] md:leading-[1.1]">Know the full cost first</h2>
+            <p className="mt-3 max-w-xl text-balance text-lg leading-relaxed text-gray-300">See an estimate of the price, transport and tax in birr, before you buy.</p>
+          </div>
+          <Link href="/tools" className="inline-flex flex-shrink-0 items-center justify-center rounded-full bg-white px-7 py-3.5 text-[17px] font-medium text-[#0a1020] hover:bg-gray-200">Open the calculator</Link>
         </div>
       </section>
 
