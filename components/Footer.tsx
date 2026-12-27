@@ -2,75 +2,37 @@ import Link from 'next/link';
 import { products } from '@/lib/products';
 import { site } from '@/lib/site';
 
+const groups = [
+  { title: 'Beyliana', links: [['What We Do', '/sourcing'], ['About', '/about-us'], ['Contact', '/contact'], ['Request a Product', '/quote'], ['Delivery only', '/shipping-request']] },
+  { title: 'Help', links: [['Cost Calculator', '/tools'], ['Import Guides', '/blog'], ['Questions', '/faq'], ['አማርኛ', '/am'], ['中文', '/zh']] },
+];
+const item = 'inline-block py-1.5 hover:underline';
+
 export default function Footer() {
   return (
-    <footer className="bg-[#001a4d] text-gray-300 pt-16 pb-8">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
-          
-          {/* Brand Column */}
-          <div className="space-y-4">
-            <h3 className="text-2xl font-bold text-white">Beyliana</h3>
-            <p className="text-sm leading-relaxed text-gray-300">
-              We source products in China for Ethiopian businesses, from finding the factory to checking the quality and delivering your order.
-            </p>
-          </div>
-
-          {/* Company Column */}
+    <footer className="border-t border-gray-200 bg-[#f5f5f7] text-[15px] text-[#424245]">
+      <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8">
+        <div className="grid grid-cols-2 gap-10 lg:grid-cols-4">
           <div>
-            <h4 className="text-white font-bold mb-4 uppercase tracking-wider text-sm">Company</h4>
-            <ul className="space-y-3 text-sm">
-              <li><Link href="/about-us" className="hover:text-[#F05A28] transition-colors">About Us</Link></li>
-              <li><Link href="/services" className="hover:text-[#F05A28] transition-colors">Our Services</Link></li>
-              <li><Link href="/contact" className="hover:text-[#F05A28] transition-colors">Contact Us</Link></li>
-            </ul>
+            <h2 className="mb-2 font-semibold text-[#1d1d1f]">Products</h2>
+            <ul>{products.map((product) => <li key={product.slug}><Link href={`/sourcing/${product.slug}`} className={item}>{product.name}</Link></li>)}</ul>
           </div>
-
-          {/* Services Column */}
-          <div>
-            <h4 className="text-white font-bold mb-4 uppercase tracking-wider text-sm">Services</h4>
-            <ul className="space-y-3 text-sm">
-              <li><Link href="/services#sourcing" className="hover:text-[#F05A28] transition-colors">Product Sourcing</Link></li>
-              <li><Link href="/services#qc" className="hover:text-[#F05A28] transition-colors">Quality Control</Link></li>
-              <li><Link href="/services#delivery" className="hover:text-[#F05A28] transition-colors">Delivery to Ethiopia</Link></li>
-              <li><Link href="/tools" className="hover:text-[#F05A28] transition-colors">Cost Calculator</Link></li>
-            </ul>
-          </div>
-
-          {/* Resources & Contact Column */}
-          <div>
-            <h4 className="text-white font-bold mb-4 uppercase tracking-wider text-sm">Resources</h4>
-            <ul className="space-y-3 text-sm">
-              <li><Link href="/blog" className="hover:text-[#F05A28] transition-colors">Import Guides</Link></li>
-              <li><Link href="/faq" className="hover:text-[#F05A28] transition-colors">FAQ</Link></li>
-            </ul>
-            
-            <div className="mt-6 space-y-3">
-              <h4 className="text-white font-bold uppercase tracking-wider text-sm">Contact</h4>
-              <p className="text-sm text-gray-300">
-                <span className="font-semibold text-white">China:</span> {site.chinaAddress}
-              </p>
-              <p className="text-sm text-gray-300">
-                <span className="font-semibold text-white">Ethiopia:</span> {site.ethiopiaAddress}
-              </p>
-              <p className="text-sm text-gray-300">{site.phoneDisplay}</p>
-              <a href={`mailto:${site.email}`} className="block text-sm text-gray-300 break-all hover:text-[#F05A28]">{site.email}</a>
+          {groups.map((group) => (
+            <div key={group.title}>
+              <h2 className="mb-2 font-semibold text-[#1d1d1f]">{group.title}</h2>
+              <ul>{group.links.map(([name, href]) => <li key={href}><Link href={href} className={item}>{name}</Link></li>)}</ul>
             </div>
+          ))}
+          <div className="col-span-2 space-y-3 lg:col-span-1">
+            <h2 className="font-semibold text-[#1d1d1f]">Contact</h2>
+            <p><a href={`tel:+${site.whatsappNumber}`} className={item}>{site.phoneDisplay}</a><br /><a href={`mailto:${site.email}`} className={`${item} break-all`}>{site.email}</a></p>
+            <p>{site.chinaAddress}</p>
+            <p>{site.ethiopiaAddress}</p>
           </div>
         </div>
-
-        <nav aria-label="Products we source" className="border-t border-gray-800 py-6 text-sm">
-          <ul className="flex flex-wrap gap-x-6 gap-y-2">
-            {products.map((item) => <li key={item.slug}><Link href={`/sourcing/${item.slug}`} className="hover:text-[#F05A28]">{item.name}</Link></li>)}
-          </ul>
-        </nav>
-
-        <div className="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-xs text-gray-300">© 2026 Yiwu Beyliana Trading Company Limited. All rights reserved.</p>
-          <div className="flex gap-6 text-xs text-gray-300">
-            <Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
-            <Link href="/terms" className="hover:text-white transition-colors">Terms of Service</Link>
-          </div>
+        <div className="mt-10 flex flex-wrap justify-between gap-x-8 gap-y-2 border-t border-gray-300 pt-6 text-sm">
+          <p className="py-1.5">© 2026 {site.legalName}</p>
+          <p className="flex gap-6"><Link href="/privacy" className={item}>Privacy</Link><Link href="/terms" className={item}>Terms</Link></p>
         </div>
       </div>
     </footer>

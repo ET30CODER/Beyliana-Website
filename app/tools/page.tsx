@@ -1,91 +1,60 @@
-'use client';
-
-import { useState } from 'react';
-import HSCodeLookup, {
-  type HSCodeItem,
-} from '@/components/HSCodeLookup';
+import type { Metadata } from 'next';
+import Link from 'next/link';
 import ContainerCalculator from '@/components/ContainerCalculator';
+import CostCalculator from '@/components/CostCalculator';
 import ImportChecklist from '@/components/ImportChecklist';
-import LandedCostCalculator from '@/components/LandedCostCalculator';
+import PageHero from '@/components/PageHero';
+import rates from '@/data/hsCodes.json';
+import { taxes } from '@/lib/landed';
+import { h2, textLink, wrap } from '@/lib/ui';
 
-type ActiveTab = 'calculator' | 'hscode' | 'container' | 'checklist';
+export const metadata: Metadata = {
+  title: 'Import Tax and Cost Calculator for Ethiopia | Beyliana',
+  description: 'Free and simple. Find out what a product from China will cost in Ethiopia, with transport, customs duty and tax in birr. Also in Amharic.',
+  alternates: { canonical: '/tools', languages: { en: '/tools', am: '/am/calculator' } },
+};
 
-const tabs: { id: ActiveTab; label: string }[] = [
-  { id: 'calculator', label: 'Landed Cost Calculator' },
-  { id: 'container', label: 'CBM & Container' },
-  { id: 'hscode', label: 'HS Code Lookup' },
-  { id: 'checklist', label: 'Import Checklist' },
+const more = [
+  { id: 'container', title: 'Will my order fill a container?', content: <ContainerCalculator /> },
+  { id: 'checklist', title: 'What should I check before I pay?', content: <ImportChecklist /> },
 ];
 
 export default function ToolsPage() {
-  const [activeTab, setActiveTab] = useState<ActiveTab>('calculator');
-
-  const [selectedHSCode, setSelectedHSCode] =
-    useState<HSCodeItem | null>(null);
-
-  const handleUseInCalculator = (item: HSCodeItem) => {
-    setSelectedHSCode(item);
-    setActiveTab('calculator');
-  };
-
-  const handleChangeHSCode = () => {
-    setSelectedHSCode(null);
-    setActiveTab('hscode');
-  };
-
   return (
-    <div className="min-h-screen bg-slate-50">
-      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="mb-8">
-          <div className="mb-3 inline-flex items-center rounded-full bg-blue-50 px-3 py-1 text-sm font-medium text-blue-700">
-            Beyliana Import Toolkit
+    <>
+      <PageHero title="What will it cost in Ethiopia?" subtitle="Answer three simple questions. See the full cost in birr." />
+      <div className={wrap}>
+        <p className="-mt-6 mb-8 text-center"><Link href="/am/calculator" lang="am" className={textLink}>በአማርኛ ይጠቀሙ ›</Link></p>
+        <CostCalculator />
+
+        <section id="rates" className="scroll-mt-24 py-20">
+          <h2 className={h2}>How much tax for each product?</h2>
+          <p className="mt-3 text-lg text-[#424245]">For every 100 birr of goods and transport, this is the tax you pay. Checked in December 2026.</p>
+          <div className="mt-8 overflow-x-auto">
+            <table className="w-full text-left text-[17px]">
+              <thead className="border-b border-gray-300 text-base text-[#5f5f64]"><tr><th className="py-3 pr-4 font-medium">Product</th><th className="py-3 pr-4 font-medium">Customs duty</th><th className="py-3 text-right font-medium">All taxes</th></tr></thead>
+              <tbody className="divide-y divide-gray-200">
+                {rates.map((item) => (
+                  <tr key={item.hsCode}><td className="py-3.5 pr-4 text-[#1d1d1f]">{item.itemName}<span className="block text-sm text-[#5f5f64]">HS code {item.hsCode}</span></td><td className="py-3.5 pr-4 text-[#424245]">{item.duty}%</td><td className="whitespace-nowrap py-3.5 text-right font-semibold text-[#1d1d1f]">{Math.round(taxes(100, item).total)} birr</td></tr>
+                ))}
+              </tbody>
+            </table>
           </div>
+          <p className="mt-6"><Link href="/blog/ethiopian-customs-duty-reforms-2026" className={textLink}>Understand the taxes ›</Link></p>
+        </section>
 
-          <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-            Import Tools
-          </h1>
-
-          <p className="mt-3 max-w-3xl text-base leading-7 text-slate-600">
-            Estimate what your product will cost in Ethiopia before you order.
-          </p>
-        </div>
-
-        {/* Tabs */}
-        <div className="mb-8 border-b border-slate-200">
-          <div className="flex gap-6 overflow-x-auto">
-            {tabs.map((tab) => (
-              <button
-                key={tab.id}
-                type="button"
-                aria-pressed={activeTab === tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={`whitespace-nowrap border-b-2 px-1 pb-3 text-sm font-semibold transition ${
-                  activeTab === tab.id
-                    ? 'border-blue-600 text-blue-600'
-                    : 'border-transparent text-slate-600 hover:border-slate-300 hover:text-slate-700'
-                }`}
-              >
-                {tab.label}
-              </button>
+        <section className="pb-24">
+          <h2 className={h2}>More help</h2>
+          <div className="mt-8 divide-y divide-gray-200 border-y border-gray-200">
+            {more.map((item) => (
+              <details key={item.id} id={item.id} className="group scroll-mt-24">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-6 [&::-webkit-details-marker]:hidden"><h3 className="text-xl font-semibold text-[#1d1d1f]">{item.title}</h3><span aria-hidden="true" className="text-3xl font-light leading-none text-[#5f5f64] group-open:rotate-45">+</span></summary>
+                <div className="pb-8">{item.content}</div>
+              </details>
             ))}
           </div>
-        </div>
-
-        {/* Content */}
-        {activeTab === 'calculator' ? (
-          <LandedCostCalculator
-            selectedHSCode={selectedHSCode}
-            onClearHSCode={handleChangeHSCode}
-          />
-        ) : activeTab === 'container' ? (
-          <ContainerCalculator />
-        ) : activeTab === 'checklist' ? (
-          <ImportChecklist />
-        ) : (
-          <HSCodeLookup onUseCalculator={handleUseInCalculator} />
-        )}
+        </section>
       </div>
-    </div>
+    </>
   );
 }

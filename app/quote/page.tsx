@@ -11,48 +11,45 @@ export const metadata: Metadata = { alternates: { canonical: '/quote' },
 const fields: RequestField[] = [
     { name: 'name', label: 'Full name', required: true, half: true, placeholder: 'Your name' },
     { name: 'phone', label: 'Phone / WhatsApp', type: 'tel', required: true, half: true, placeholder: '+251...' },
-    { name: 'email', label: 'Email', type: 'email', half: true, placeholder: 'you@company.com' },
-    { name: 'company', label: 'Company', half: true, placeholder: 'Company name' },
-    { name: 'category', label: 'Product category', type: 'select', required: true, half: true, options: ['Electric vehicles', 'Building and finishing materials', 'Furniture', 'Machinery', 'Electronics and appliances', 'Textiles and apparel', 'Raw materials', 'Yiwu market goods', 'Other'] },
-    { name: 'quantity', label: 'Quantity', required: true, half: true, placeholder: 'e.g. 500 pieces or one 40ft container' },
-    { name: 'product', label: 'Product description', type: 'textarea', required: true, placeholder: 'Size, material, model, quality level...' },
-    { name: 'link', label: 'Product link', type: 'url', placeholder: 'https:// (Alibaba, 1688 or similar)' },
-    { name: 'budget', label: 'Budget', half: true, placeholder: 'e.g. USD 10,000' },
-    { name: 'destination', label: 'Delivery city', half: true, placeholder: 'e.g. Addis Ababa' },
+    { name: 'product', label: 'What do you need?', type: 'textarea', required: true, placeholder: 'For example: white floor tiles, 60 x 60 cm' },
+    { name: 'quantity', label: 'How many?', required: true, half: true, placeholder: 'For example: 500 pieces' },
+    { name: 'link', label: 'Link to the product', type: 'url', placeholder: 'https://' },
+    { name: 'budget', label: 'Your budget', half: true, placeholder: 'For example: 10,000 dollars' },
+    { name: 'destination', label: 'Your city', half: true, placeholder: 'For example: Addis Ababa' },
 ];
 
 const steps = [
-  { title: 'We review your request', text: 'We check the specification and ask about anything that is unclear.' },
-  { title: 'We look for suppliers', text: 'We compare factories on price, quality and reliability.' },
-  { title: 'You get a quote', text: 'You see the product price with estimated freight, taxes and delivery.' },
-  { title: 'You decide', text: 'The quote is free and there is no obligation to order.' },
+  { title: 'We read your message', text: 'We ask you if something is not clear.' },
+  { title: 'We look in China', text: 'We compare factories, price and quality.' },
+  { title: 'You get a price', text: 'You see the price with transport and tax.' },
+  { title: 'You decide', text: 'The price is free. You order only if you want to.' },
 ];
 
 export default function Page() {
   return (
     <>
-      <PageHero title="Request a Product" subtitle="Tell us what you need from China. The more detail you give, the more accurate your quote will be." breadcrumb="Get a Quote" />
-      <section className="py-16 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-5 gap-12">
+      <PageHero title="Request a Product" subtitle="Tell us what you need from China. We will look for it." />
+      <section className="pb-24">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8 grid lg:grid-cols-5 gap-12">
           <div className="lg:col-span-3">
-            <RequestForm heading="What should we find for you?" intro="Hi Beyliana, I would like a sourcing quote." fields={fields} />
+            <RequestForm heading="Your product" intro="Hi Beyliana, I would like a sourcing quote." fields={fields} />
           </div>
           <aside className="lg:col-span-2">
-            <h2 className="text-2xl font-bold text-[#002060] mb-6">What happens next</h2>
+            <h2 className="text-2xl font-semibold text-[#1d1d1f] mb-6">What happens next</h2>
             <ol className="space-y-6">
               {steps.map((step, index) => (
                 <li key={step.title} className="flex gap-4">
-                  <span className="w-10 h-10 rounded-full bg-[#F05A28]/10 text-[#C93C0A] font-bold flex items-center justify-center flex-shrink-0">{index + 1}</span>
+                  <span className="w-8 flex-shrink-0 text-3xl font-semibold leading-none text-[#C93C0A]">{index + 1}</span>
                   <div>
-                    <h3 className="font-bold text-[#002060]">{step.title}</h3>
-                    <p className="text-gray-600 mt-1">{step.text}</p>
+                    <h3 className="font-semibold text-[#1d1d1f]">{step.title}</h3>
+                    <p className="text-[#424245] mt-1">{step.text}</p>
                   </div>
                 </li>
               ))}
             </ol>
-            <p className="mt-8 text-gray-600">
+            <p className="mt-8 text-[#424245]">
               Prefer email? Write to{' '}
-              <a href={`mailto:${site.email}`} className="font-semibold text-[#002060] underline break-all">{site.email}</a>.
+              <a href={`mailto:${site.email}`} className="font-semibold text-[#1d1d1f] underline break-all">{site.email}</a>.
             </p>
           </aside>
         </div>

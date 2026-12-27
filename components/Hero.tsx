@@ -1,112 +1,99 @@
 import Link from 'next/link';
+import Icon from '@/components/Icon';
 import { products } from '@/lib/products';
-import { site } from '@/lib/site';
-
+import { site, whatsappLink } from '@/lib/site';
+import { button, buttonWhatsApp, h2, textLink, wrap } from '@/lib/ui';
 
 const steps = [
-  { title: 'Tell us what you need', text: 'Send a photo, a link or a specification with your quantity and target price.' },
-  { title: 'We find the right factory', text: 'We search, compare and check suppliers, then negotiate in Mandarin.' },
-  { title: 'You approve the product', text: 'Review samples, photos and prices before production starts.' },
-  { title: 'We inspect and deliver', text: 'We check the goods in China and arrange delivery to Ethiopia.' },
+  { title: 'Tell us what you need', text: 'Send a photo, a link, or just explain it.' },
+  { title: 'We find it in China', text: 'We compare factories and get you a good price.' },
+  { title: 'You say yes', text: 'You see photos, samples and the price first.' },
+  { title: 'We check and deliver', text: 'We check the goods, then send them to Ethiopia.' },
 ];
-
-const reasons = [
-  { title: 'We are in China', text: 'Our office is in Yiwu, close to the markets and factories. We visit suppliers and see products in person.' },
-  { title: 'We speak both languages', text: 'We negotiate in Mandarin and keep you updated in the way you do business in Ethiopia.' },
-  { title: 'We check before you receive', text: 'Quantity, quality and packaging are inspected before the goods leave China.' },
-  { title: 'One team from start to finish', text: 'Sourcing, quality control, documents and delivery stay with the same people.' },
-];
-
-const primary = 'inline-flex items-center justify-center bg-[#C93C0A] text-white px-8 py-4 rounded-lg font-bold text-lg hover:bg-[#A83208] transition-colors';
 
 export default function Hero() {
   return (
     <>
-      <section aria-labelledby="hero-heading" className="relative overflow-hidden bg-gradient-to-br from-[#001a4d] via-[#002060] to-[#003080] text-white">
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28 text-center">
-          <p className="inline-block px-5 py-2 rounded-full bg-[#F05A28]/20 border border-[#F05A28]/40 text-sm font-semibold mb-8">
-            China sourcing agent for Ethiopia
-          </p>
-          <h1 id="hero-heading" className="text-4xl sm:text-5xl lg:text-7xl font-bold leading-tight tracking-tight max-w-5xl mx-auto">
-            We source it in China.{' '}
-            <span className="text-[#ff8a5c]">You sell it in Ethiopia.</span>
-          </h1>
-          <p className="mt-8 text-lg md:text-xl text-gray-200 max-w-3xl mx-auto leading-relaxed">
-            Beyliana finds the right factories, negotiates your price, checks the quality and brings your products to Ethiopia. Our sourcing team is based in Yiwu, with an office in Addis Ababa.
-          </p>
-          <div className="mt-10 flex flex-col sm:flex-row justify-center gap-4">
-            <Link href="/quote" className={primary}>Request a Product</Link>
-            <Link href="/services" className="inline-flex items-center justify-center bg-white/10 border-2 border-white/30 px-8 py-4 rounded-lg font-bold text-lg hover:bg-white/20 transition-colors">
-              See How We Source
-            </Link>
-          </div>
+      <section className="px-5 pb-12 pt-16 text-center sm:px-8 md:pb-16 md:pt-24">
+        <p className="text-lg font-medium text-[#424245] md:text-xl">China sourcing agent for Ethiopia</p>
+        <h1 className="mx-auto mt-3 max-w-5xl text-[42px] font-semibold leading-[1.05] tracking-tight text-[#1d1d1f] sm:text-6xl lg:text-[80px]">We source it in China. You sell it in Ethiopia.</h1>
+        <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-[#424245] md:text-[21px]">We find the factory, get you a good price, check the quality and bring the goods to you.</p>
+        <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-7">
+          <Link href="/quote" className={button}>Request a Product</Link>
+          <Link href="/sourcing" className={textLink}>See what we do ›</Link>
         </div>
       </section>
 
-      <section className="py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl md:text-4xl font-bold text-[#002060]">What we source</h2>
-          <p className="mt-3 text-lg text-gray-600 max-w-2xl">If it is made in China, we can look for it. These are the products our customers ask about most.</p>
-          <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {products.map((item) => (
-              <Link key={item.slug} href={`/sourcing/${item.slug}`} className="group rounded-2xl border border-gray-200 bg-gray-50 p-6 hover:border-[#F05A28] hover:bg-white transition-colors">
-                <span className="text-4xl" aria-hidden="true">{item.icon}</span>
-                <h3 className="mt-4 text-lg font-bold text-[#002060] group-hover:text-[#C93C0A]">{item.name}</h3>
-                <p className="mt-1 text-gray-600">{item.short}</p>
+      <section className="grid gap-3 px-3 lg:grid-cols-2">
+        <Link href="/sourcing/electric-vehicles" className="group flex min-h-[440px] flex-col items-center overflow-hidden rounded-3xl bg-[#f5f5f7] px-6 pt-12 text-center md:min-h-[540px]">
+          <h2 className={h2}>Electric cars</h2>
+          <p className="mt-2 text-lg text-[#424245]">BYD, Toyota, Volkswagen and more.</p>
+          <span className={`${textLink} mt-2 group-hover:underline`}>See cars and prices ›</span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/images/byd-atto3-hero-720.webp" srcSet="/images/byd-atto3-hero-720.webp 720w, /images/byd-atto3-hero.webp 1200w" sizes="(min-width: 1024px) 576px, 90vw" alt="Blue BYD Atto 3 electric car" width={1200} height={675} fetchPriority="low" className="mt-auto w-full max-w-xl mix-blend-multiply" />
+        </Link>
+        <Link href="/tools" className="group flex min-h-[440px] flex-col items-center overflow-hidden rounded-3xl bg-[#001a4d] px-6 pt-12 text-center text-white md:min-h-[540px]">
+          <h2 className="text-3xl font-semibold tracking-tight md:text-[44px] md:leading-[1.1]">Know the full cost first</h2>
+          <p className="mt-2 text-lg text-gray-200">Price, transport and tax. In birr.</p>
+          <span className="mt-3 text-[17px] font-medium text-[#A9C7FF] group-hover:underline">Open the calculator ›</span>
+          <div className="mb-8 mt-10 w-full max-w-sm rounded-3xl bg-white p-7 md:mb-12 md:mt-auto text-left text-[#1d1d1f]">
+            <p className="text-[#424245]">Example: goods and transport</p>
+            <p className="text-3xl font-semibold tracking-tight">100,000 birr</p>
+            <dl className="mt-5 space-y-2.5 border-t border-gray-200 pt-4 text-[17px]">
+              <div className="flex justify-between"><dt>Tax on solar panels</dt><dd className="font-semibold">21,450</dd></div>
+              <div className="flex justify-between"><dt>Tax on phones</dt><dd className="font-semibold">38,700</dd></div>
+              <div className="flex justify-between"><dt>Tax on furniture</dt><dd className="font-semibold">73,780</dd></div>
+            </dl>
+          </div>
+        </Link>
+      </section>
+
+      <section className={`${wrap} py-20 md:py-28`}>
+        <h2 className={`${h2} text-center`}>What can we find for you?</h2>
+        <ul className="mt-12 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
+          {products.map((item) => (
+            <li key={item.slug}>
+              <Link href={`/sourcing/${item.slug}`} className="flex h-full flex-col rounded-3xl bg-[#f5f5f7] p-5 hover:bg-[#ececef] md:p-7">
+                <Icon name={item.icon} className="h-9 w-9 text-[#1d1d1f]" />
+                <span className="mt-6 text-lg font-semibold leading-snug text-[#1d1d1f] md:mt-10">{item.name}</span>
               </Link>
-            ))}
-          </div>
-        </div>
+            </li>
+          ))}
+        </ul>
       </section>
 
-      <section className="py-20 bg-[#002060] text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl md:text-4xl font-bold">How sourcing with us works</h2>
-          <ol className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <section className="bg-[#f5f5f7] py-20 md:py-28">
+        <div className={wrap}>
+          <h2 className={`${h2} text-center`}>How it works</h2>
+          <ol className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
             {steps.map((step, index) => (
               <li key={step.title}>
-                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#C93C0A] text-xl font-bold">{index + 1}</span>
-                <h3 className="mt-5 text-xl font-bold">{step.title}</h3>
-                <p className="mt-2 text-gray-300 leading-relaxed">{step.text}</p>
+                <span className="text-5xl font-semibold text-[#C93C0A]">{index + 1}</span>
+                <h3 className="mt-3 text-xl font-semibold text-[#1d1d1f]">{step.title}</h3>
+                <p className="mt-1.5 text-[17px] leading-relaxed text-[#424245]">{step.text}</p>
               </li>
             ))}
           </ol>
         </div>
       </section>
 
-      <section className="py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl md:text-4xl font-bold text-[#002060]">Why businesses source with Beyliana</h2>
-          {site.customerStats.length > 0 && (
-            <dl className="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-6">
-              {site.customerStats.map((stat) => (
-                <div key={stat.label} className="flex flex-col-reverse">
-                  <dt className="text-gray-600">{stat.label}</dt>
-                  <dd className="text-4xl font-bold text-[#C93C0A]">{stat.value}</dd>
-                </div>
-              ))}
-            </dl>
-          )}
-          <div className="mt-10 grid md:grid-cols-2 gap-x-12 gap-y-10">
-            {reasons.map((item) => (
-              <div key={item.title} className="border-t-2 border-[#F05A28] pt-5">
-                <h3 className="text-xl font-bold text-[#002060]">{item.title}</h3>
-                <p className="mt-2 text-gray-600 leading-relaxed">{item.text}</p>
-              </div>
-            ))}
+      <section className={`${wrap} py-20 md:py-28`}>
+        <div className="grid gap-12 md:grid-cols-2">
+          <h2 className={h2}>A real office in China. A real office in Addis Ababa.</h2>
+          <div className="space-y-7 text-[17px] leading-relaxed text-[#424245]">
+            <p><strong className="block text-xl font-semibold text-[#1d1d1f]">Yiwu, China</strong>{site.chinaAddress}</p>
+            <p><strong className="block text-xl font-semibold text-[#1d1d1f]">Addis Ababa, Ethiopia</strong>{site.ethiopiaAddress}</p>
+            <Link href="/about-us" className={textLink}>About Beyliana ›</Link>
           </div>
         </div>
       </section>
 
-      <section className="py-16 bg-gray-50 border-t border-gray-200">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold text-[#002060]">What are you looking for?</h2>
-          <p className="mt-4 text-lg text-gray-600">Send us a photo or a product link and we will start looking.</p>
-          <Link href="/quote" className={`${primary} mt-8`}>Request a Product</Link>
-          <p className="mt-6 text-gray-600">
-            Already have a supplier?{' '}
-            <Link href="/shipping-request" className="font-semibold text-[#002060] underline">We can arrange the delivery</Link>.
-          </p>
+      <section className="border-t border-gray-200 px-5 py-20 text-center md:py-28">
+        <h2 className={h2}>What are you looking for?</h2>
+        <p className="mt-4 text-lg text-[#424245] md:text-[21px]">Send us a photo. We will start looking.</p>
+        <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
+          <a href={whatsappLink('Hi Beyliana, I am looking for a product from China.')} target="_blank" rel="noopener noreferrer" className={buttonWhatsApp}>Send on WhatsApp</a>
+          <Link href="/contact" className={textLink}>WeChat, phone and email ›</Link>
         </div>
       </section>
     </>

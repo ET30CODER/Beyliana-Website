@@ -7,9 +7,8 @@ import { usePathname } from 'next/navigation';
 import { site, whatsappLink } from '@/lib/site';
 
 const links = [
-  { name: 'Products', href: '/sourcing' },
-  { name: 'Services', href: '/services' },
-  { name: 'Tools', href: '/tools' },
+  { name: 'What We Do', href: '/sourcing' },
+  { name: 'Cost Calculator', href: '/tools' },
   { name: 'Guides', href: '/blog' },
   { name: 'FAQ', href: '/faq' },
   { name: 'About', href: '/about-us' },
@@ -46,27 +45,27 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-gray-200 bg-white">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:h-20 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-4 sm:px-8">
         <Link href="/" onClick={close} className="flex-shrink-0">
-          <Image src="/images/beyliana-import-sourcing-logo.svg" alt="Beyliana home" width={180} height={40} priority className="h-auto w-[132px] lg:w-[156px]" />
+          <Image src="/images/beyliana-import-sourcing-logo.svg" alt="Beyliana home" width={180} height={40} priority className="h-auto w-[132px] lg:w-[140px]" />
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-5 lg:flex xl:gap-8">
           {links.map((link) => (
-            <Link key={link.href} href={link.href} aria-current={isActive(link.href) ? 'page' : undefined} className={`border-b-2 py-2 text-[15px] font-semibold ${isActive(link.href) ? 'border-[#C93C0A] text-[#C93C0A]' : 'border-transparent text-[#002060] hover:text-[#C93C0A]'}`}>{link.name}</Link>
+            <Link key={link.href} href={link.href} aria-current={isActive(link.href) ? 'page' : undefined} className={`whitespace-nowrap py-2 text-[15px] hover:text-[#1d1d1f] ${isActive(link.href) ? 'font-semibold text-[#1d1d1f]' : 'text-[#424245]'}`}>{link.name}</Link>
           ))}
         </nav>
 
         <div className="hidden flex-shrink-0 items-center gap-5 lg:flex">
           <nav aria-label="Language" className="flex items-center text-sm">
             {languages.map((item) => (
-              <Link key={item.lang} href={item.href} lang={item.lang} hrefLang={item.lang} aria-label={item.name} aria-current={language === item.lang ? 'true' : undefined} className={`px-2 py-2 first:pl-0 ${language === item.lang ? 'font-bold text-[#002060]' : 'text-gray-600 hover:text-[#C93C0A]'}`}>{item.short}</Link>
+              <Link key={item.lang} href={item.href} lang={item.lang} hrefLang={item.lang} aria-label={item.name} aria-current={language === item.lang ? 'true' : undefined} className={`px-2 py-2 first:pl-0 ${language === item.lang ? 'font-bold text-[#1d1d1f]' : 'text-gray-600 hover:text-[#C93C0A]'}`}>{item.short}</Link>
             ))}
           </nav>
-          <Link href="/quote" className="whitespace-nowrap rounded-lg bg-[#C93C0A] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#A83208]">Request a Product</Link>
+          <Link href="/quote" className="whitespace-nowrap rounded-full bg-[#C93C0A] px-4 py-2 text-[15px] font-medium text-white hover:bg-[#A83208]">Request a Product</Link>
         </div>
 
-        <button type="button" onClick={() => setIsOpen(!isOpen)} aria-expanded={isOpen} aria-controls="mobile-menu" aria-label={isOpen ? 'Close menu' : 'Open menu'} className="-mr-2 flex h-12 w-12 items-center justify-center rounded-md text-[#002060] lg:hidden">
+        <button type="button" onClick={() => setIsOpen(!isOpen)} aria-expanded={isOpen} aria-controls="mobile-menu" aria-label={isOpen ? 'Close menu' : 'Open menu'} className="-mr-2 flex h-12 w-12 items-center justify-center rounded-md text-[#1d1d1f] lg:hidden">
           <svg aria-hidden="true" className="h-7 w-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={isOpen ? 'M6 18L18 6M6 6l12 12' : 'M4 7h16M4 12h16M4 17h16'} /></svg>
         </button>
       </div>
@@ -75,19 +74,19 @@ export default function Navbar() {
         <div id="mobile-menu" className="fixed inset-x-0 bottom-0 top-16 flex flex-col overflow-y-auto bg-white px-5 pb-8 pt-2 lg:hidden">
           <nav aria-label="Main">
             {links.map((link) => (
-              <Link key={link.href} href={link.href} onClick={close} aria-current={isActive(link.href) ? 'page' : undefined} className={`block border-b border-gray-200 py-3.5 text-lg font-semibold ${isActive(link.href) ? 'text-[#C93C0A]' : 'text-[#002060]'}`}>{link.name}</Link>
+              <Link key={link.href} href={link.href} onClick={close} aria-current={isActive(link.href) ? 'page' : undefined} className={`block border-b border-gray-200 py-3.5 text-2xl font-semibold tracking-tight ${isActive(link.href) ? 'text-[#C93C0A]' : 'text-[#1d1d1f]'}`}>{link.name}</Link>
             ))}
           </nav>
           <nav aria-label="Language" className="mt-5 grid grid-cols-3 rounded-lg border border-gray-300 text-center">
             {languages.map((item) => (
-              <Link key={item.lang} href={item.href} lang={item.lang} hrefLang={item.lang} onClick={close} aria-current={language === item.lang ? 'true' : undefined} className={`border-l border-gray-300 py-3 first:border-l-0 ${language === item.lang ? 'font-bold text-[#002060] bg-gray-100' : 'text-gray-700'}`}>{item.name}</Link>
+              <Link key={item.lang} href={item.href} lang={item.lang} hrefLang={item.lang} onClick={close} aria-current={language === item.lang ? 'true' : undefined} className={`border-l border-gray-300 py-3 first:border-l-0 ${language === item.lang ? 'font-bold text-[#1d1d1f] bg-gray-100' : 'text-gray-700'}`}>{item.name}</Link>
             ))}
           </nav>
           <div className="mt-auto space-y-3 pt-6">
-            <Link href="/quote" onClick={close} className="block rounded-lg bg-[#C93C0A] py-3.5 text-center font-bold text-white">Request a Product</Link>
+            <Link href="/quote" onClick={close} className="block rounded-full bg-[#C93C0A] py-3.5 text-center text-[17px] font-medium text-white">Request a Product</Link>
             <div className="grid grid-cols-2 gap-3">
-              <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="rounded-lg bg-[#25D366] py-3.5 text-center font-bold text-[#052e16]">WhatsApp</a>
-              <a href={`tel:+${site.whatsappNumber}`} className="rounded-lg border border-[#002060] py-3.5 text-center font-bold text-[#002060]">Call</a>
+              <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="rounded-full bg-[#25D366] py-3.5 text-center text-[17px] font-medium text-[#052e16]">WhatsApp</a>
+              <a href={`tel:+${site.whatsappNumber}`} className="rounded-full border border-[#1d1d1f] py-3.5 text-center text-[17px] font-medium text-[#1d1d1f]">Call</a>
             </div>
           </div>
         </div>

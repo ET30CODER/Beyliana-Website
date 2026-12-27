@@ -28,27 +28,24 @@ export default async function BlogPostPage({ params }: Props) {
       <JsonLd data={{ '@context': 'https://schema.org', '@type': 'BlogPosting', headline: post.title, description: post.excerpt, datePublished: new Date(`${post.date} 12:00 UTC`).toISOString().slice(0, 10), author: { '@id': `${site.url}/#organization` }, publisher: { '@id': `${site.url}/#organization` }, image: `${site.url}/images/share-card.png`, mainEntityOfPage: `${site.url}/blog/${slug}` }} />
       <PageHero 
         title={post.title}
-        subtitle={`By ${post.author} • ${post.date} • ${post.readTime}`}
-        breadcrumb="Blog"
+        subtitle={post.excerpt}
       />
 
-      <article className="py-16 bg-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <span className={`inline-block px-4 py-1.5 rounded-full text-sm font-bold mb-8 ${post.categoryColor}`}>
-            {post.category}
-          </span>
+      <article className="pb-24">
+        <div className="mx-auto max-w-3xl px-5 sm:px-8">
+          <p className="mb-10 border-b border-gray-200 pb-5 text-[#5f5f64]">{post.author}, {post.date}. {post.readTime}.</p>
 
           {post.html && (
             <div dangerouslySetInnerHTML={{ __html: post.html }} />
           )}
           {post.sections?.map((section) => (
             <section key={section.heading} className="mb-10">
-              <h2 className="text-2xl md:text-3xl font-bold text-[#002060] mb-4">{section.heading}</h2>
+              <h2 className="text-2xl md:text-3xl font-semibold text-[#1d1d1f] mb-4">{section.heading}</h2>
               {section.paragraphs?.map((text) => (
-                <p key={text} className="text-lg text-gray-700 leading-relaxed mb-4">{text}</p>
+                <p key={text} className="text-[19px] leading-relaxed text-[#424245] mb-4">{text}</p>
               ))}
               {section.bullets && (
-                <ul className="list-disc pl-6 space-y-2 text-lg text-gray-700 leading-relaxed">
+                <ul className="list-disc pl-6 space-y-2 text-[19px] leading-relaxed text-[#424245]">
                   {section.bullets.map((text) => <li key={text}>{text}</li>)}
                 </ul>
               )}
@@ -56,37 +53,37 @@ export default async function BlogPostPage({ params }: Props) {
           ))}
           {post.sources && (
             <div className="mt-8 text-sm">
-              <h2 className="font-bold text-[#002060] mb-2">Sources</h2>
+              <h2 className="font-semibold text-[#1d1d1f] mb-2">Sources</h2>
               <ul className="space-y-1">
                 {post.sources.map((source) => (
-                  <li key={source.url}><a href={source.url} target="_blank" rel="noopener noreferrer" className="text-blue-700 underline">{source.label}</a></li>
+                  <li key={source.url}><a href={source.url} target="_blank" rel="noopener noreferrer" className="text-[#0B4AB3] underline">{source.label}</a></li>
                 ))}
               </ul>
             </div>
           )}
 
           <div className="mt-16 pt-8 border-t border-gray-200">
-            <h3 className="text-xl font-bold text-[#002060] mb-4">Have a question about this?</h3>
-            <p className="text-gray-600 mb-6">
-              Share this article with your network or reach out to our team directly for a personalized sourcing consultation.
+            <h3 className="text-xl font-semibold text-[#1d1d1f] mb-4">Have a question about this?</h3>
+            <p className="text-[#424245] mb-6">
+              Ask our team in Yiwu or Addis Ababa.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <a 
                 href={whatsappLink(`Hi Beyliana, I read your article "${post.title}" and would like to know more.`)} 
                 target="_blank" 
                 rel="noopener noreferrer" 
-                className="flex items-center justify-center gap-2 bg-[#25D366] text-[#052e16] px-6 py-3 rounded-lg font-bold hover:bg-[#1EBE5A] transition-all"
+                className="flex items-center justify-center gap-2 bg-[#25D366] text-[#052e16] px-6 py-3 rounded-lg font-semibold hover:bg-[#1EBE5A] transition-all"
               >
                 <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
                   <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654z"/>
                 </svg>
-                Discuss on WhatsApp
+                Ask on WhatsApp
               </a>
               <Link 
                 href="/blog" 
-                className="flex items-center justify-center gap-2 bg-gray-100 text-gray-700 px-6 py-3 rounded-lg font-bold hover:bg-gray-200 transition-all"
+                className="flex items-center justify-center gap-2 bg-gray-100 text-[#424245] px-6 py-3 rounded-lg font-semibold hover:bg-gray-200 transition-all"
               >
-                ← Back to Blog
+                All guides
               </Link>
             </div>
           </div>

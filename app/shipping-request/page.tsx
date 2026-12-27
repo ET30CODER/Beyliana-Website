@@ -11,8 +11,6 @@ export const metadata: Metadata = { alternates: { canonical: '/shipping-request'
 const fields: RequestField[] = [
     { name: 'name', label: 'Full name', required: true, half: true, placeholder: 'Your name' },
     { name: 'phone', label: 'Phone / WhatsApp', type: 'tel', required: true, half: true, placeholder: '+251...' },
-    { name: 'email', label: 'Email', type: 'email', half: true, placeholder: 'you@company.com' },
-    { name: 'company', label: 'Company', half: true, placeholder: 'Company name' },
     { name: 'method', label: 'Shipping method', type: 'select', required: true, half: true, options: ['Not sure, please advise', 'Sea: shared container (LCL)', 'Sea: 20ft container', 'Sea: 40ft container', 'Air freight'] },
     { name: 'pickup', label: 'Supplier city in China', required: true, half: true, placeholder: 'e.g. Yiwu, Guangzhou, Foshan' },
     { name: 'goods', label: 'What did you buy?', type: 'textarea', required: true, placeholder: 'Product type, number of cartons, HS code if you know it' },
@@ -34,28 +32,28 @@ const steps = [
 export default function Page() {
   return (
     <>
-      <PageHero title="Delivery for Your Own Supplier" subtitle="Already have a supplier? Send us the order details and we will arrange delivery to Ethiopia." breadcrumb="Shipping Request" />
-      <section className="py-16 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-5 gap-12">
+      <PageHero title="Already have a supplier?" subtitle="Tell us what you bought. We will arrange the delivery to Ethiopia." />
+      <section className="pb-24">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8 grid lg:grid-cols-5 gap-12">
           <div className="lg:col-span-3">
             <RequestForm heading="Your order details" intro="Hi Beyliana, I would like a shipping quote." fields={fields} />
           </div>
           <aside className="lg:col-span-2">
-            <h2 className="text-2xl font-bold text-[#002060] mb-6">Have these ready if you can</h2>
+            <h2 className="text-2xl font-semibold text-[#1d1d1f] mb-6">Have these ready if you can</h2>
             <ol className="space-y-6">
               {steps.map((step, index) => (
                 <li key={step.title} className="flex gap-4">
-                  <span className="w-10 h-10 rounded-full bg-[#F05A28]/10 text-[#C93C0A] font-bold flex items-center justify-center flex-shrink-0">{index + 1}</span>
+                  <span className="w-8 flex-shrink-0 text-3xl font-semibold leading-none text-[#C93C0A]">{index + 1}</span>
                   <div>
-                    <h3 className="font-bold text-[#002060]">{step.title}</h3>
-                    <p className="text-gray-600 mt-1">{step.text}</p>
+                    <h3 className="font-semibold text-[#1d1d1f]">{step.title}</h3>
+                    <p className="text-[#424245] mt-1">{step.text}</p>
                   </div>
                 </li>
               ))}
             </ol>
-            <p className="mt-8 text-gray-600">
+            <p className="mt-8 text-[#424245]">
               Prefer email? Write to{' '}
-              <a href={`mailto:${site.email}`} className="font-semibold text-[#002060] underline break-all">{site.email}</a>.
+              <a href={`mailto:${site.email}`} className="font-semibold text-[#1d1d1f] underline break-all">{site.email}</a>.
             </p>
           </aside>
         </div>

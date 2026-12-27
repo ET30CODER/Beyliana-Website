@@ -22,20 +22,20 @@ export default function AmharicGuide() {
   return (
     <article lang="am">
       <JsonLd data={{ '@context': 'https://schema.org', '@type': 'Article', headline: title, description, inLanguage: 'am', datePublished: '2026-12-22', author: { '@id': `${site.url}/#organization` }, publisher: { '@id': `${site.url}/#organization` }, image: `${site.url}/images/share-card.png`, mainEntityOfPage: `${site.url}/am/import-from-china` }} />
-      <header className="bg-gradient-to-br from-[#001a4d] to-[#003080] text-white py-16 px-4 text-center">
-        <h1 className="text-3xl md:text-5xl font-bold leading-snug max-w-4xl mx-auto">{title}</h1>
-        <p className="mt-5 text-lg text-gray-200 max-w-3xl mx-auto leading-loose">ለመጀመሪያ ጊዜ ከቻይና ለሚያስመጡ የኢትዮጵያ ነጋዴዎች የተዘጋጀ ቀላል መመሪያ።</p>
+      <header className="text-[#1d1d1f] py-16 px-4 text-center">
+        <h1 className="text-4xl md:text-5xl font-semibold leading-snug max-w-4xl mx-auto">{title}</h1>
+        <p className="mt-5 text-lg text-[#424245] max-w-3xl mx-auto leading-loose">ለመጀመሪያ ጊዜ ከቻይና ለሚያስመጡ የኢትዮጵያ ነጋዴዎች የተዘጋጀ ቀላል መመሪያ።</p>
       </header>
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 py-14 text-lg text-gray-700 leading-loose">
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 py-14 text-lg text-[#424245] leading-loose">
         {steps.map((step) => (
-          <section key={step.title} className="mb-10"><h2 className="text-2xl font-bold text-[#002060] mb-3">{step.title}</h2>{step.text.map((text) => <p key={text} className="mb-3">{text}</p>)}</section>
+          <section key={step.title} className="mb-10"><h2 className="text-2xl font-semibold text-[#1d1d1f] mb-3">{step.title}</h2>{step.text.map((text) => <p key={text} className="mb-3">{text}</p>)}</section>
         ))}
-        <section className="rounded-2xl bg-gray-50 border border-gray-200 p-7">
-          <h2 className="text-2xl font-bold text-[#002060] mb-3">እኛ እንዴት እንረዳዎታለን?</h2>
+        <section className="rounded-3xl bg-[#f5f5f7] p-7">
+          <h2 className="text-2xl font-semibold text-[#1d1d1f] mb-3">እኛ እንዴት እንረዳዎታለን?</h2>
           <p>Beyliana በቻይና ዪው ከተማ ቢሮ አለው። ምርቱን እንፈልጋለን፣ ፋብሪካውን እናጣራለን፣ በዋጋ እንደራደራለን፣ ጥራቱን እንመረምራለን፣ ወደ ኢትዮጵያ እንዲደርስም እናደርጋለን።</p>
-          <a href={whatsappLink('ሰላም Beyliana፣ ከቻይና ዕቃ ማስመጣት እፈልጋለሁ።')} target="_blank" rel="noopener noreferrer" className="mt-5 inline-block rounded-lg bg-[#C93C0A] px-6 py-3 font-bold text-white">በዋትስአፕ ይጠይቁን</a>
+          <a href={whatsappLink('ሰላም Beyliana፣ ከቻይና ዕቃ ማስመጣት እፈልጋለሁ።')} target="_blank" rel="noopener noreferrer" className="mt-5 inline-block rounded-full bg-[#C93C0A] px-6 py-3 font-medium text-white">በዋትስአፕ ይጠይቁን</a>
         </section>
-        <p className="mt-8"><Link href="/am" className="text-[#002060] underline">ስለ አገልግሎታችን በአማርኛ</Link> · <Link href="/blog/how-to-import-from-china-to-ethiopia" className="text-[#002060] underline" lang="en">Read in English</Link></p>
+        <p className="mt-8"><Link href="/am" className="text-[#0B4AB3] hover:underline">ስለ አገልግሎታችን በአማርኛ</Link> · <Link href="/blog/how-to-import-from-china-to-ethiopia" className="text-[#0B4AB3] hover:underline" lang="en">Read in English</Link></p>
       </div>
     </article>
   );

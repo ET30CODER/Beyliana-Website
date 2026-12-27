@@ -4,7 +4,7 @@ import { products } from '@/lib/products';
 import { site } from '@/lib/site';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pages = ['', '/sourcing', '/services', '/about-us', '/tools', '/blog', '/faq', '/contact', '/quote', '/shipping-request', '/am', '/am/import-from-china', '/zh', '/privacy', '/terms'];
+  const pages = ['', '/sourcing', '/about-us', '/tools', '/blog', '/faq', '/contact', '/quote', '/shipping-request', '/am', '/am/calculator', '/am/import-from-china', '/zh', '/privacy', '/terms'];
   return [
     ...pages.map((path) => ({ url: `${site.url}${path}` })),
     ...products.map((item) => ({ url: `${site.url}/sourcing/${item.slug}` })),

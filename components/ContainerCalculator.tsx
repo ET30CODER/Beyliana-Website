@@ -11,11 +11,11 @@ const containers = [
 ];
 
 const inputs = [
-  { key: 'length', label: 'Carton length (cm)' },
-  { key: 'width', label: 'Carton width (cm)' },
-  { key: 'height', label: 'Carton height (cm)' },
-  { key: 'weight', label: 'Weight per carton (kg)' },
-  { key: 'cartons', label: 'Number of cartons' },
+  { key: 'length', label: 'Long (cm)' },
+  { key: 'width', label: 'Wide (cm)' },
+  { key: 'height', label: 'High (cm)' },
+  { key: 'weight', label: 'One carton (kg)' },
+  { key: 'cartons', label: 'How many cartons' },
 ] as const;
 
 const format = (value: number, digits = 1) => new Intl.NumberFormat('en-US', { maximumFractionDigits: digits }).format(value);
@@ -31,43 +31,42 @@ export default function ContainerCalculator() {
   const advice = !ready
     ? 'Enter the carton size and number of cartons.'
     : cbm < 13 && kg < 10000
-      ? 'A shared container (LCL) is usually the best starting point.'
+      ? 'No. Share a container with other people and pay only for your space.'
       : fit
-        ? `Your cargo should fit in one ${fit.name}. Compare that price with LCL.`
-        : 'You will probably need more than one container.';
+        ? `Your goods should fit in one ${fit.name}.`
+        : 'You will need more than one container.';
 
   return (
     <div className="space-y-6">
-      <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
-        <h2 className="text-xl font-bold text-slate-900">CBM and Container Calculator</h2>
-        <p className="mt-1 text-sm text-slate-600">Use the carton size from your supplier&apos;s packing list.</p>
-        <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+      <section className="">
+        <p className="mt-1 text-[17px] text-[#424245]">Ask your supplier for the size and weight of one carton.</p>
+        <div className="mt-5 grid grid-cols-2 gap-4 lg:grid-cols-5">
           {inputs.map((item) => (
-            <label key={item.key} className="block text-sm font-medium text-slate-700">
+            <label key={item.key} className="block text-sm font-medium text-[#424245]">
               {item.label}
-              <input type="number" min={0} step="any" value={values[item.key]} onChange={(e) => setValues({ ...values, [item.key]: e.target.value })} className="mt-2 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-900" />
+              <input type="number" min={0} step="any" value={values[item.key]} onChange={(e) => setValues({ ...values, [item.key]: e.target.value })} className="mt-2 w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-[#1d1d1f]" />
             </label>
           ))}
         </div>
       </section>
-      <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
+      <section className="">
         <div className="grid gap-4 sm:grid-cols-3">
           {[
-            ['Total volume', `${format(cbm, 2)} CBM`],
+            ['Space needed (CBM)', format(cbm, 2)],
             ['Total weight', `${format(kg)} kg`],
-            ['Air freight chargeable weight', `${format(airKg)} kg`],
+            ['Weight the airline charges for', `${format(airKg)} kg`],
           ].map(([label, value]) => (
-            <div key={label} className="rounded-xl bg-slate-50 p-4"><div className="text-sm text-slate-600">{label}</div><div className="mt-1 text-2xl font-bold text-slate-900">{value}</div></div>
+            <div key={label} className="rounded-xl bg-[#f5f5f7] p-4"><div className="text-sm text-[#424245]">{label}</div><div className="mt-1 text-2xl font-semibold text-[#1d1d1f]">{value}</div></div>
           ))}
         </div>
-        <p className="mt-5 rounded-xl bg-blue-50 p-4 font-semibold text-blue-900" aria-live="polite">{advice}</p>
+        <p className="mt-5 rounded-2xl bg-[#f5f5f7] p-5 text-xl font-semibold text-[#1d1d1f]" aria-live="polite">{advice}</p>
         <div className="mt-6 space-y-4">
           {containers.map((item) => {
             const used = Math.max(cbm / item.cbm, kg / item.kg) * 100;
             return (
               <div key={item.name}>
-                <div className="flex justify-between text-sm text-slate-700"><span>{item.name} (about {item.cbm} CBM)</span><span className="font-semibold">{format(used, 0)}% full</span></div>
-                <div className="mt-1 h-2 rounded-full bg-slate-200"><div className={`h-2 rounded-full ${used > 100 ? 'bg-red-500' : 'bg-blue-600'}`} style={{ width: `${Math.min(used, 100)}%` }} /></div>
+                <div className="flex justify-between text-sm text-[#424245]"><span>{item.name} (about {item.cbm} CBM)</span><span className="font-semibold">{format(used, 0)}% full</span></div>
+                <div className="mt-1 h-2 rounded-full bg-gray-200"><div className={`h-2 rounded-full ${used > 100 ? 'bg-red-500' : 'bg-[#0B4AB3]'}`} style={{ width: `${Math.min(used, 100)}%` }} /></div>
               </div>
             );
           })}

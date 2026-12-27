@@ -16,18 +16,18 @@ const sections = [
 export default function Page() {
   return (
     <>
-      <PageHero title="Privacy Policy" subtitle="What information this website uses and what happens to it." breadcrumb="Privacy Policy" />
+      <PageHero title="Privacy Policy" subtitle="What information this website uses and what happens to it." />
       <section className="py-16 bg-white">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-gray-700 leading-relaxed">
-          <p className="text-sm text-gray-600 mb-10">Last updated: December 22, 2026</p>
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-[#424245] leading-relaxed">
+          <p className="text-sm text-[#424245] mb-10">Last updated: December 22, 2026</p>
           {sections.map((section) => (
             <div key={section.title} className="mb-8">
-              <h2 className="text-xl font-bold text-[#002060] mb-2">{section.title}</h2>
+              <h2 className="text-xl font-semibold text-[#1d1d1f] mb-2">{section.title}</h2>
               <p>{section.text}</p>
             </div>
           ))}
-          <h2 className="text-xl font-bold text-[#002060] mb-2">Contact</h2>
-          <p>{site.legalName}, {site.chinaAddress}. Email: <a className="underline text-[#002060]" href={`mailto:${site.email}`}>{site.email}</a></p>
+          <h2 className="text-xl font-semibold text-[#1d1d1f] mb-2">Contact</h2>
+          <p>{site.legalName}, {site.chinaAddress}. Email: <a className="underline text-[#1d1d1f]" href={`mailto:${site.email}`}>{site.email}</a></p>
         </div>
       </section>
     </>

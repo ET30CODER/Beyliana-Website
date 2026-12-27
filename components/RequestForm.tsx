@@ -15,7 +15,7 @@ export type RequestField = {
 };
 
 const fieldClass =
-  'w-full p-3 border border-gray-300 rounded-lg bg-white text-gray-900 placeholder:text-gray-600 focus:outline-none focus:ring-2 focus:ring-[#F05A28] focus:border-transparent';
+  'w-full p-3.5 border border-gray-400 rounded-xl text-[17px] bg-white text-[#1d1d1f] placeholder:text-[#424245] focus:outline-none focus:ring-2 focus:ring-[#0B4AB3] focus:border-transparent';
 
 export default function RequestForm({
   heading,
@@ -40,14 +40,14 @@ export default function RequestForm({
   };
 
   return (
-    <div className="bg-gray-50 p-6 sm:p-8 rounded-2xl border border-gray-200 shadow-lg">
-      <h2 className="text-2xl font-bold text-[#002060] mb-6">{heading}</h2>
+    <div className="bg-[#f5f5f7] rounded-3xl p-6 sm:p-10 ">
+      <h2 className="text-2xl font-semibold text-[#1d1d1f] mb-6">{heading}</h2>
       <form onSubmit={handleSubmit} onChange={() => setMessage('')} className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         {fields.map((field) => (
           <div key={field.name} className={field.half ? '' : 'sm:col-span-2'}>
-            <label htmlFor={field.name} className="block text-sm font-bold text-gray-700 mb-2">
+            <label htmlFor={field.name} className="block text-base font-medium text-[#1d1d1f] mb-2">
               {field.label}
-              {!field.required && <span className="font-normal text-gray-600"> (optional)</span>}
+              {!field.required && <span className="font-normal text-[#424245]"> (optional)</span>}
             </label>
             {field.type === 'select' ? (
               <select id={field.name} name={field.name} required={field.required} className={fieldClass}>
@@ -70,16 +70,16 @@ export default function RequestForm({
           </div>
         ))}
         <div className="sm:col-span-2">
-          <button type="submit" className="w-full bg-[#C93C0A] text-white py-4 rounded-lg font-bold text-lg hover:bg-[#A83208] transition-all shadow-lg">
+          <button type="submit" className="w-full bg-[#C93C0A] text-white py-4 rounded-full font-medium text-lg hover:bg-[#A83208] transition-all ">
             Continue
           </button>
-          <p className="mt-3 text-sm text-gray-600">
+          <p className="mt-3 text-sm text-[#424245]">
             {ready ? 'Next, send it by WhatsApp, WeChat or email.' : 'Next, send it by WhatsApp or email.'}
           </p>
           {message && (
             <div role="status" className="mt-4 rounded-xl border border-gray-200 bg-white p-5">
-              <p className="font-bold text-[#002060]">Your message is ready. How do you want to send it?</p>
-              <pre className="mt-3 max-h-48 overflow-auto whitespace-pre-wrap rounded-lg bg-gray-50 p-3 font-sans text-sm text-gray-700">{message}</pre>
+              <p className="font-semibold text-[#1d1d1f]">Your message is ready. How do you want to send it?</p>
+              <pre className="mt-3 max-h-48 overflow-auto whitespace-pre-wrap rounded-lg bg-[#f5f5f7] p-3 font-sans text-sm text-[#424245]">{message}</pre>
               <ShareMessage message={message} />
             </div>
           )}

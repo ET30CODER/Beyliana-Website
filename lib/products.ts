@@ -1,5 +1,7 @@
+import type { IconName } from '@/components/Icon';
+
 export type Product = {
-  slug: string; icon: string; name: string; short: string;
+  slug: string; icon: IconName; name: string; short: string;
   title: string; description: string; heading: string; intro: string;
   where: { place: string; text: string }[];
   send: string[]; checks: string[];
@@ -11,7 +13,7 @@ export type Product = {
 
 export const products: Product[] = [
   {
-    slug: 'electric-vehicles', taxes: [{ item: 'New electric car', duty: '15%', other: '3% levy', total: 'About 39%' }], icon: '🚘', name: 'Electric vehicles', short: 'BYD, Toyota, Volkswagen, Zeekr and more', amharic: 'ኤሌክትሪክ መኪናዎች',
+    slug: 'electric-vehicles', taxes: [{ item: 'New electric car', duty: '15%', other: '3% levy', total: 'About 39%' }], icon: 'car', name: 'Electric vehicles', short: 'BYD, Toyota, Volkswagen, Zeekr and more', amharic: 'ኤሌክትሪክ መኪናዎች',
     title: 'Import Electric Cars From China to Ethiopia',
     description: 'We source BYD, Zeekr, Volkswagen ID and other electric cars in China for buyers in Ethiopia. See models, estimated prices and what to check.',
     heading: 'Electric cars from China for Ethiopia',
@@ -31,7 +33,7 @@ export const products: Product[] = [
     ],
   },
   {
-    slug: 'building-materials', taxes: [{ item: 'Ceramic and porcelain tiles', duty: '35%', other: '10% surtax', total: 'About 74%' }, { item: 'Toilets and basins', duty: '35%', other: '10% surtax', total: 'About 74%' }, { item: 'Rebar', duty: '35%', other: '10% surtax', total: 'About 74%' }, { item: 'PVC pipes', duty: '25%', other: '10% surtax', total: 'About 61%' }], icon: '🧱', name: 'Building and finishing materials', short: 'Tiles, doors, sanitary ware, lighting, steel', amharic: 'የግንባታና የፊኒሺንግ ዕቃዎች',
+    slug: 'building-materials', taxes: [{ item: 'Ceramic and porcelain tiles', duty: '35%', other: '10% surtax', total: 'About 74%' }, { item: 'Toilets and basins', duty: '35%', other: '10% surtax', total: 'About 74%' }, { item: 'Rebar', duty: '35%', other: '10% surtax', total: 'About 74%' }, { item: 'PVC pipes', duty: '25%', other: '10% surtax', total: 'About 61%' }], icon: 'tiles', name: 'Building and finishing materials', short: 'Tiles, doors, sanitary ware, lighting, steel', amharic: 'የግንባታና የፊኒሺንግ ዕቃዎች',
     title: 'Import Building Materials From China to Ethiopia',
     description: 'Tiles, doors, sanitary ware, lighting and fittings sourced in China for Ethiopian developers, contractors and shops. One team for sourcing and quality checks.',
     heading: 'Building and finishing materials from China',
@@ -52,7 +54,7 @@ export const products: Product[] = [
     ],
   },
   {
-    slug: 'furniture', taxes: [{ item: 'Wooden furniture', duty: '35%', other: '10% surtax', total: 'About 74%' }, { item: 'Metal furniture', duty: '35%', other: '10% surtax', total: 'About 74%' }, { item: 'Plastic furniture', duty: '35%', other: '10% surtax', total: 'About 74%' }], icon: '🛋️', name: 'Furniture', short: 'Homes, offices, hotels and apartments', amharic: 'የቤትና የቢሮ ፈርኒቸር',
+    slug: 'furniture', taxes: [{ item: 'Wooden furniture', duty: '35%', other: '10% surtax', total: 'About 74%' }, { item: 'Metal furniture', duty: '35%', other: '10% surtax', total: 'About 74%' }, { item: 'Plastic furniture', duty: '35%', other: '10% surtax', total: 'About 74%' }], icon: 'furniture', name: 'Furniture', short: 'Homes, offices, hotels and apartments', amharic: 'የቤትና የቢሮ ፈርኒቸር',
     title: 'Import Furniture From China to Ethiopia',
     description: 'Source home, office and hotel furniture from Foshan, Dongguan and Anji for delivery to Ethiopia. We compare factories, check quality and combine orders.',
     heading: 'Furniture from China for Ethiopia',
@@ -72,7 +74,7 @@ export const products: Product[] = [
     ],
   },
   {
-    slug: 'machinery', taxes: [{ item: 'Excavators, loaders, bulldozers', duty: '0%', other: '3% levy', total: 'About 21%' }], icon: '🏗️', name: 'Machinery', short: 'Construction, factory and packaging machines', amharic: 'ማሽነሪዎች',
+    slug: 'machinery', taxes: [{ item: 'Excavators, loaders, bulldozers', duty: '0%', other: '3% levy', total: 'About 21%' }], icon: 'machine', name: 'Machinery', short: 'Construction, factory and packaging machines', amharic: 'ማሽነሪዎች',
     title: 'Import Machinery From China to Ethiopia',
     description: 'Construction, food processing, packaging and small factory machines sourced in China for Ethiopian businesses, with test videos and inspection before shipping.',
     heading: 'Machinery from China for Ethiopian businesses',
@@ -93,7 +95,7 @@ export const products: Product[] = [
     ],
   },
   {
-    slug: 'electronics', taxes: [{ item: 'Smartphones and laptops', duty: '15%', other: '3% levy', total: 'About 39%' }, { item: 'Solar panels', duty: '0%', other: '3% levy', total: 'About 21%' }, { item: 'Small home appliances', duty: '35%', other: '10% surtax', total: 'About 74%' }], icon: '📱', name: 'Electronics and appliances', short: 'Phones, solar, home appliances, equipment', amharic: 'ኤሌክትሮኒክስ',
+    slug: 'electronics', taxes: [{ item: 'Smartphones and laptops', duty: '15%', other: '3% levy', total: 'About 39%' }, { item: 'Solar panels', duty: '0%', other: '3% levy', total: 'About 21%' }, { item: 'Small home appliances', duty: '35%', other: '10% surtax', total: 'About 74%' }], icon: 'phone', name: 'Electronics and appliances', short: 'Phones, solar, home appliances, equipment', amharic: 'ኤሌክትሮኒክስ',
     title: 'Import Electronics From China to Ethiopia',
     description: 'Source phones and accessories, solar products and home appliances in China for shops and distributors in Ethiopia, with function tests before shipping.',
     heading: 'Electronics and appliances from China',
@@ -114,7 +116,7 @@ export const products: Product[] = [
     ],
   },
   {
-    slug: 'textiles', taxes: [{ item: 'Cotton T-shirts', duty: '35%', other: '5% excise, 10% surtax', total: 'About 82%' }], icon: '👕', name: 'Textiles and apparel', short: 'Clothing, shoes, bags and fabric', amharic: 'ጨርቃ ጨርቅና አልባሳት',
+    slug: 'textiles', taxes: [{ item: 'Cotton T-shirts', duty: '35%', other: '5% excise, 10% surtax', total: 'About 82%' }], icon: 'shirt', name: 'Textiles and apparel', short: 'Clothing, shoes, bags and fabric', amharic: 'ጨርቃ ጨርቅና አልባሳት',
     title: 'Import Clothes, Shoes and Fabric From China to Ethiopia',
     description: 'Clothing, shoes, bags and fabric sourced from Guangzhou, Keqiao and Yiwu for Ethiopian shops and manufacturers. Samples and size checks before shipping.',
     heading: 'Clothing, shoes and fabric from China',
@@ -135,7 +137,7 @@ export const products: Product[] = [
     ],
   },
   {
-    slug: 'raw-materials', icon: '🏭', name: 'Raw materials', short: 'Inputs for factories and workshops', amharic: 'ጥሬ ዕቃዎች',
+    slug: 'raw-materials', icon: 'factory', name: 'Raw materials', short: 'Inputs for factories and workshops', amharic: 'ጥሬ ዕቃዎች',
     title: 'Import Raw Materials From China for Ethiopian Factories',
     description: 'Plastic resin, packaging film, metals, fabric and other factory inputs sourced in China for manufacturers in Ethiopia, with test reports and repeat supply.',
     heading: 'Raw materials for Ethiopian factories',
@@ -156,7 +158,7 @@ export const products: Product[] = [
     ],
   },
   {
-    slug: 'yiwu-market', icon: '🛍️', name: 'Yiwu market goods', short: 'Household items, accessories, small commodities', amharic: 'ከዪው ገበያ የተለያዩ ዕቃዎች',
+    slug: 'yiwu-market', icon: 'bag', name: 'Yiwu market goods', short: 'Household items, accessories, small commodities', amharic: 'ከዪው ገበያ የተለያዩ ዕቃዎች',
     title: 'Yiwu Buying Agent for Ethiopia',
     description: 'Beyliana is based in Yiwu. We buy household goods, toys, accessories and gifts in mixed quantities for shops and wholesalers in Ethiopia.',
     heading: 'Your buying team in Yiwu market',
