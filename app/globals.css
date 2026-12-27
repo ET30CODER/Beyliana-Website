@@ -18,3 +18,17 @@ body {
 }
 
 h1, h2, h3 { text-wrap: balance; }
+
+/* Home page scene: goods rise in China, pass over the sun and arrive in Ethiopia. */
+.scene { --size: min(118vw, 820px); --disc: clamp(46px, 7vw, 78px); height: calc(var(--size) * .54); }
+.scene-sun, .closing::after { position: absolute; left: 50%; border-radius: 50%; background: #F05A28; translate: -50% 0; }
+.scene-sun { width: calc(var(--size) * .56); height: calc(var(--size) * .56); top: calc(100% - var(--size) * .3); box-shadow: 0 0 0 calc(var(--size) * .045) #F05A2833, 0 0 0 calc(var(--size) * .09) #F05A281f; }
+.scene-wheel { position: absolute; left: 50%; top: calc(100% - var(--size) * .52); width: var(--size); height: var(--size); margin-left: calc(var(--size) / -2); animation: scene-turn 120s linear infinite; }
+.scene-item { position: absolute; inset: 0; }
+.scene-disc { position: absolute; left: 50%; top: 0; width: var(--disc); height: var(--disc); margin-left: calc(var(--disc) / -2); display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #fff; color: #001a4d; box-shadow: 0 6px 18px #001a4d24; }
+@keyframes scene-turn { to { transform: rotate(360deg); } }
+.closing::after { content: ''; width: min(110vw, 760px); aspect-ratio: 1; top: calc(100% - 130px); box-shadow: 0 0 0 40px #F05A2840, 0 0 0 84px #F05A2826; }
+@media (min-width: 1024px) {
+  .steps::before { content: ''; position: absolute; left: 80px; right: 25%; top: 39px; border-top: 3px dotted #C93C0A; }
+}
+@media (prefers-reduced-motion: reduce) { .scene-wheel { animation: none; } }
