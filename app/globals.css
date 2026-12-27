@@ -19,16 +19,34 @@ body {
 
 h1, h2, h3 { text-wrap: balance; }
 
-/* Home page scene: goods rise in China, pass over the sun and arrive in Ethiopia. */
-.scene { --size: min(118vw, 820px); --disc: clamp(46px, 7vw, 78px); height: calc(var(--size) * .54); }
-.scene-sun, .closing::after { position: absolute; left: 50%; border-radius: 50%; background: #F05A28; translate: -50% 0; }
-.scene-sun { width: calc(var(--size) * .56); height: calc(var(--size) * .56); top: calc(100% - var(--size) * .3); box-shadow: 0 0 0 calc(var(--size) * .045) #F05A2833, 0 0 0 calc(var(--size) * .09) #F05A281f; }
-.scene-wheel { position: absolute; left: 50%; top: calc(100% - var(--size) * .52); width: var(--size); height: var(--size); margin-left: calc(var(--size) / -2); animation: scene-turn 120s linear infinite; }
-.scene-item { position: absolute; inset: 0; }
-.scene-disc { position: absolute; left: 50%; top: 0; width: var(--disc); height: var(--disc); margin-left: calc(var(--disc) / -2); display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #fff; color: #001a4d; box-shadow: 0 6px 18px #001a4d24; }
-@keyframes scene-turn { to { transform: rotate(360deg); } }
-.closing::after { content: ''; width: min(110vw, 760px); aspect-ratio: 1; top: calc(100% - 130px); box-shadow: 0 0 0 40px #F05A2840, 0 0 0 84px #F05A2826; }
-@media (min-width: 1024px) {
-  .steps::before { content: ''; position: absolute; left: 80px; right: 25%; top: 39px; border-top: 3px dotted #C93C0A; }
+/* Home page container. --u is one metre, so it has the real shape of a 20ft container. */
+.box-stage { --u: clamp(46px, 13.2vw, 74px); --l: calc(var(--u) * 6.06); --w: calc(var(--u) * 2.44); --h: calc(var(--u) * 2.59); position: relative; display: flex; align-items: center; justify-content: center; height: calc(var(--u) * 4.7); perspective: calc(var(--u) * 17); }
+.box, .box-end, .box-door { transform-style: preserve-3d; }
+.box { position: relative; width: var(--l); height: var(--h); transform: rotateX(-13deg) rotateY(-36deg); transition: transform 1s cubic-bezier(.3, .7, .2, 1); }
+.box-face { position: absolute; left: 50%; top: 50%; translate: -50% -50%; }
+.box-side, .box-back { width: var(--l); height: var(--h); }
+.box-side { display: flex; align-items: center; justify-content: center; transform: translateZ(calc(var(--w) / 2)); border: calc(var(--u) * .11) solid #8b9099; border-bottom-color: #C93C0A; background: #c9ccd2; }
+.box-side img { width: 66%; height: auto; }
+.box-side::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, #0000 0 calc(var(--u) * .1), #0b14261f calc(var(--u) * .13) calc(var(--u) * .2), #ffffff38 calc(var(--u) * .24) calc(var(--u) * .27)); }
+.box-back { transform: translateZ(calc(var(--w) / -2)); background: #1b2230; }
+.box-top, .box-floor { width: var(--l); height: var(--w); }
+.box-top { transform: rotateX(90deg) translateZ(calc(var(--h) / 2)); border: calc(var(--u) * .09) solid #a3a8b0; background: repeating-linear-gradient(90deg, #dfe1e5 0 calc(var(--u) * .16), #cdd0d6 calc(var(--u) * .2) calc(var(--u) * .3)); }
+.box-floor { transform: rotateX(-90deg) translateZ(calc(var(--h) / 2)); background: #161c28; }
+.box-end, .box-load { width: var(--w); height: var(--h); }
+.box-end { transform: rotateY(90deg) translateZ(calc(var(--l) / 2)); border: calc(var(--u) * .09) solid #6d727b; border-bottom-color: #A83208; }
+.box-load { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; padding: calc(var(--u) * .12); transform: rotateY(90deg) translateZ(calc(var(--l) / 2 - var(--u) * .16)); background: #10151f; }
+.box-load i { background: linear-gradient(90deg, #0000 44%, #7d838d 44% 56%, #0000 56%) #a6abb4; }
+.box-load i:nth-child(5n + 3) { background-color: #d9643a; }
+.box-door { position: absolute; top: 0; bottom: 0; width: 50%; border: 1px solid #6d727b; background: repeating-linear-gradient(0deg, #a4a9b2 0 calc(var(--u) * .34), #8e949e calc(var(--u) * .38) calc(var(--u) * .46)); transition: transform 1s cubic-bezier(.3, .7, .2, 1); }
+.box-door-left { left: 0; transform-origin: left; transform: rotateY(-3deg); }
+.box-door-right { right: 0; transform-origin: right; transform: rotateY(3deg); }
+.box-rod { position: absolute; top: 0; bottom: 0; left: 28%; width: max(2px, calc(var(--u) * .05)); background: #e3e5e9; box-shadow: 1px 0 #5d626b; }
+.box-rod + .box-rod { left: 70%; }
+.box-handle { position: absolute; top: 56%; left: 28%; width: 44%; height: max(2px, calc(var(--u) * .06)); background: #C93C0A; }
+.box-shadow { position: absolute; left: 50%; bottom: 2%; z-index: -1; width: calc(var(--u) * 6.6); height: calc(var(--u) * 1.5); translate: -50% 0; background: radial-gradient(closest-side, #000b, #0000); }
+@media (hover: hover) {
+  .box-stage:hover .box { transform: rotateX(-13deg) rotateY(-46deg); }
+  .box-stage:hover .box-door-left { transform: rotateY(-108deg); }
+  .box-stage:hover .box-door-right { transform: rotateY(100deg); }
 }
-@media (prefers-reduced-motion: reduce) { .scene-wheel { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .box, .box-door { transition: none; } }
