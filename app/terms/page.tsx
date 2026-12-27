@@ -20,7 +20,7 @@ export default function Page() {
       <PageHero title="Terms of Service" subtitle="The terms for using this website and its tools." breadcrumb="Terms of Service" />
       <section className="py-16 bg-white">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-gray-700 leading-relaxed">
-          <p className="text-sm text-gray-500 mb-10">Last updated: December 22, 2026</p>
+          <p className="text-sm text-gray-600 mb-10">Last updated: December 22, 2026</p>
           {sections.map((section) => (
             <div key={section.title} className="mb-8">
               <h2 className="text-xl font-bold text-[#002060] mb-2">{section.title}</h2>

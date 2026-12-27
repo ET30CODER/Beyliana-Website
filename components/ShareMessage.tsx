@@ -16,7 +16,7 @@ export default function ShareMessage({ message }: { message: string }) {
         <CopyButton text={message} label={ready ? 'Copy for WeChat' : 'Copy message'} done={ready ? 'Copied. Paste it in WeChat' : 'Copied'} className={`${button} ${ready ? 'bg-[#07C160] text-white' : 'border border-slate-300 text-slate-700'}`} />
         <a href={`mailto:${site.email}?subject=${encodeURIComponent('Quote request')}&body=${encodeURIComponent(message)}`} className={`${button} border border-slate-300 text-slate-700`}>Email</a>
       </div>
-      {ready && id && <p className="mt-2 text-xs text-slate-500">Our WeChat ID: {id}</p>}
+      {ready && id && <p className="mt-2 text-xs text-slate-600">Our WeChat ID: {id}</p>}
     </div>
   );
 }

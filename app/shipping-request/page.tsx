@@ -45,7 +45,7 @@ export default function Page() {
             <ol className="space-y-6">
               {steps.map((step, index) => (
                 <li key={step.title} className="flex gap-4">
-                  <span className="w-10 h-10 rounded-full bg-[#F05A28]/10 text-[#F05A28] font-bold flex items-center justify-center flex-shrink-0">{index + 1}</span>
+                  <span className="w-10 h-10 rounded-full bg-[#F05A28]/10 text-[#C93C0A] font-bold flex items-center justify-center flex-shrink-0">{index + 1}</span>
                   <div>
                     <h3 className="font-bold text-[#002060]">{step.title}</h3>
                     <p className="text-gray-600 mt-1">{step.text}</p>

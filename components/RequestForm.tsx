@@ -15,7 +15,7 @@ export type RequestField = {
 };
 
 const fieldClass =
-  'w-full p-3 border border-gray-300 rounded-lg bg-white text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#F05A28] focus:border-transparent';
+  'w-full p-3 border border-gray-300 rounded-lg bg-white text-gray-900 placeholder:text-gray-600 focus:outline-none focus:ring-2 focus:ring-[#F05A28] focus:border-transparent';
 
 export default function RequestForm({
   heading,
@@ -47,7 +47,7 @@ export default function RequestForm({
           <div key={field.name} className={field.half ? '' : 'sm:col-span-2'}>
             <label htmlFor={field.name} className="block text-sm font-bold text-gray-700 mb-2">
               {field.label}
-              {!field.required && <span className="font-normal text-gray-500"> (optional)</span>}
+              {!field.required && <span className="font-normal text-gray-600"> (optional)</span>}
             </label>
             {field.type === 'select' ? (
               <select id={field.name} name={field.name} required={field.required} className={fieldClass}>
@@ -70,7 +70,7 @@ export default function RequestForm({
           </div>
         ))}
         <div className="sm:col-span-2">
-          <button type="submit" className="w-full bg-[#F05A28] text-white py-4 rounded-lg font-bold text-lg hover:bg-[#d94e1f] transition-all shadow-lg">
+          <button type="submit" className="w-full bg-[#C93C0A] text-white py-4 rounded-lg font-bold text-lg hover:bg-[#A83208] transition-all shadow-lg">
             Continue
           </button>
           <p className="mt-3 text-sm text-gray-600">

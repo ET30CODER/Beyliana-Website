@@ -69,7 +69,7 @@ export default function HSCodeLookup({
             Ethiopian HS Code Lookup
           </h2>
 
-          <p className="mt-1 text-sm leading-6 text-slate-500">
+          <p className="mt-1 text-sm leading-6 text-slate-600">
             Search by product name, HS code, or keyword.
           </p>
         </div>
@@ -82,7 +82,7 @@ export default function HSCodeLookup({
               setSearchTerm(e.target.value)
             }
             placeholder="e.g. office chair, laptop, cement, 9403..."
-            className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+            className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-600 focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
           />
         </div>
 
@@ -102,7 +102,7 @@ export default function HSCodeLookup({
               Search Results
             </h3>
 
-            <span className="text-sm text-slate-500">
+            <span className="text-sm text-slate-600">
               {results.length} result
               {results.length === 1 ? '' : 's'}
             </span>
@@ -116,7 +116,7 @@ export default function HSCodeLookup({
                 No matching products found
               </h3>
 
-              <p className="mt-1 text-sm text-slate-500">
+              <p className="mt-1 text-sm text-slate-600">
                 Try a different product name, keyword, or
                 HS code.
               </p>
@@ -201,7 +201,7 @@ export default function HSCodeLookup({
         </section>
       )}
 
-      <p className="text-sm text-slate-500">
+      <p className="text-sm text-slate-600">
         Rates are indicative. Ask us to confirm the exact code for your product.
       </p>
     </div>
@@ -217,7 +217,7 @@ function Rate({
 }) {
   return (
     <div className="rounded-lg bg-slate-50 p-3">
-      <div className="text-xs font-medium text-slate-500">
+      <div className="text-xs font-medium text-slate-600">
         {label}
       </div>
 

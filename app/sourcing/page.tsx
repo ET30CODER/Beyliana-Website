@@ -17,7 +17,7 @@ export default function SourcingPage() {
         {products.map((item) => (
           <Link key={item.slug} href={`/sourcing/${item.slug}`} className="group rounded-2xl border border-gray-200 bg-gray-50 p-7 hover:border-[#F05A28] hover:bg-white">
             <span className="text-4xl" aria-hidden="true">{item.icon}</span>
-            <h2 className="mt-3 text-2xl font-bold text-[#002060] group-hover:text-[#F05A28]">{item.name}</h2>
+            <h2 className="mt-3 text-2xl font-bold text-[#002060] group-hover:text-[#C93C0A]">{item.name}</h2>
             <p className="mt-2 text-gray-600 leading-relaxed">{item.intro}</p>
           </Link>
         ))}

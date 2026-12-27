@@ -21,7 +21,7 @@ export default function ContactFloat() {
         </div>
       )}
       <button type="button" aria-expanded={open} aria-controls="chat-panel" onClick={() => setOpen(!open)} className="rounded-full bg-[#002060] px-5 py-3 font-bold text-white shadow-xl ring-2 ring-white hover:bg-[#003080]">
-        {open ? 'Close' : ready ? 'WhatsApp / WeChat' : 'Chat with us'}
+        {open ? 'Close' : ready ? <><span className="sm:hidden">Chat</span><span className="hidden sm:inline">WhatsApp / WeChat</span></> : 'Chat with us'}
       </button>
     </div>
   );

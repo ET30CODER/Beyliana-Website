@@ -17,7 +17,7 @@ const reasons = [
   { title: 'One team from start to finish', text: 'Sourcing, quality control, documents and delivery stay with the same people.' },
 ];
 
-const primary = 'inline-flex items-center justify-center bg-[#F05A28] text-white px-8 py-4 rounded-lg font-bold text-lg hover:bg-[#d94e1f] transition-colors';
+const primary = 'inline-flex items-center justify-center bg-[#C93C0A] text-white px-8 py-4 rounded-lg font-bold text-lg hover:bg-[#A83208] transition-colors';
 
 export default function Hero() {
   return (
@@ -51,7 +51,7 @@ export default function Hero() {
             {products.map((item) => (
               <Link key={item.slug} href={`/sourcing/${item.slug}`} className="group rounded-2xl border border-gray-200 bg-gray-50 p-6 hover:border-[#F05A28] hover:bg-white transition-colors">
                 <span className="text-4xl" aria-hidden="true">{item.icon}</span>
-                <h3 className="mt-4 text-lg font-bold text-[#002060] group-hover:text-[#F05A28]">{item.name}</h3>
+                <h3 className="mt-4 text-lg font-bold text-[#002060] group-hover:text-[#C93C0A]">{item.name}</h3>
                 <p className="mt-1 text-gray-600">{item.short}</p>
               </Link>
             ))}
@@ -65,7 +65,7 @@ export default function Hero() {
           <ol className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {steps.map((step, index) => (
               <li key={step.title}>
-                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#F05A28] text-xl font-bold">{index + 1}</span>
+                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#C93C0A] text-xl font-bold">{index + 1}</span>
                 <h3 className="mt-5 text-xl font-bold">{step.title}</h3>
                 <p className="mt-2 text-gray-300 leading-relaxed">{step.text}</p>
               </li>
@@ -82,7 +82,7 @@ export default function Hero() {
               {site.customerStats.map((stat) => (
                 <div key={stat.label} className="flex flex-col-reverse">
                   <dt className="text-gray-600">{stat.label}</dt>
-                  <dd className="text-4xl font-bold text-[#F05A28]">{stat.value}</dd>
+                  <dd className="text-4xl font-bold text-[#C93C0A]">{stat.value}</dd>
                 </div>
               ))}
             </dl>

@@ -35,7 +35,7 @@ export default function AmharicPage() {
       <section className="bg-gradient-to-br from-[#001a4d] to-[#003080] text-white py-20 text-center px-4">
         <h1 className="text-3xl md:text-5xl font-bold leading-snug max-w-4xl mx-auto">ከቻይና እኛ እንፈልጋለን፤ በኢትዮጵያ እርስዎ ይሸጣሉ</h1>
         <p className="mt-6 text-lg text-gray-200 max-w-3xl mx-auto leading-loose">Beyliana ለኢትዮጵያ ንግዶች በቻይና ተስማሚ ፋብሪካ ይፈልጋል፣ በዋጋ ይደራደራል፣ ጥራት ይፈትሻል፣ ምርቱንም ወደ ኢትዮጵያ ያደርሳል። ቡድናችን በቻይና ዪው ከተማ ይሠራል፤ በአዲስ አበባም ቢሮ አለን።</p>
-        <a href={whatsappLink('ሰላም Beyliana፣ ከቻይና ምርት እንድትፈልጉልኝ እፈልጋለሁ።')} target="_blank" rel="noopener noreferrer" className="mt-8 inline-block rounded-lg bg-[#F05A28] px-8 py-4 text-lg font-bold hover:bg-[#d94e1f]">በዋትስአፕ ይጠይቁን</a>
+        <a href={whatsappLink('ሰላም Beyliana፣ ከቻይና ምርት እንድትፈልጉልኝ እፈልጋለሁ።')} target="_blank" rel="noopener noreferrer" className="mt-8 inline-block rounded-lg bg-[#C93C0A] px-8 py-4 text-lg font-bold hover:bg-[#A83208]">በዋትስአፕ ይጠይቁን</a>
       </section>
       <section className="py-16 bg-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -57,7 +57,7 @@ export default function AmharicPage() {
           <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {steps.map((step, index) => (
               <li key={step.title}>
-                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#F05A28] text-xl font-bold">{index + 1}</span>
+                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#C93C0A] text-xl font-bold">{index + 1}</span>
                 <h3 className="mt-4 text-xl font-bold">{step.title}</h3>
                 <p className="mt-2 text-gray-300 leading-loose">{step.text}</p>
               </li>

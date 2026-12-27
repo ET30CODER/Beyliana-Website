@@ -40,7 +40,7 @@ export default function ContainerCalculator() {
     <div className="space-y-6">
       <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
         <h2 className="text-xl font-bold text-slate-900">CBM and Container Calculator</h2>
-        <p className="mt-1 text-sm text-slate-500">Use the carton size from your supplier&apos;s packing list.</p>
+        <p className="mt-1 text-sm text-slate-600">Use the carton size from your supplier&apos;s packing list.</p>
         <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {inputs.map((item) => (
             <label key={item.key} className="block text-sm font-medium text-slate-700">
@@ -57,7 +57,7 @@ export default function ContainerCalculator() {
             ['Total weight', `${format(kg)} kg`],
             ['Air freight chargeable weight', `${format(airKg)} kg`],
           ].map(([label, value]) => (
-            <div key={label} className="rounded-xl bg-slate-50 p-4"><div className="text-sm text-slate-500">{label}</div><div className="mt-1 text-2xl font-bold text-slate-900">{value}</div></div>
+            <div key={label} className="rounded-xl bg-slate-50 p-4"><div className="text-sm text-slate-600">{label}</div><div className="mt-1 text-2xl font-bold text-slate-900">{value}</div></div>
           ))}
         </div>
         <p className="mt-5 rounded-xl bg-blue-50 p-4 font-semibold text-blue-900" aria-live="polite">{advice}</p>

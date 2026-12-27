@@ -33,7 +33,7 @@ export default function AmharicGuide() {
         <section className="rounded-2xl bg-gray-50 border border-gray-200 p-7">
           <h2 className="text-2xl font-bold text-[#002060] mb-3">እኛ እንዴት እንረዳዎታለን?</h2>
           <p>Beyliana በቻይና ዪው ከተማ ቢሮ አለው። ምርቱን እንፈልጋለን፣ ፋብሪካውን እናጣራለን፣ በዋጋ እንደራደራለን፣ ጥራቱን እንመረምራለን፣ ወደ ኢትዮጵያ እንዲደርስም እናደርጋለን።</p>
-          <a href={whatsappLink('ሰላም Beyliana፣ ከቻይና ዕቃ ማስመጣት እፈልጋለሁ።')} target="_blank" rel="noopener noreferrer" className="mt-5 inline-block rounded-lg bg-[#F05A28] px-6 py-3 font-bold text-white">በዋትስአፕ ይጠይቁን</a>
+          <a href={whatsappLink('ሰላም Beyliana፣ ከቻይና ዕቃ ማስመጣት እፈልጋለሁ።')} target="_blank" rel="noopener noreferrer" className="mt-5 inline-block rounded-lg bg-[#C93C0A] px-6 py-3 font-bold text-white">በዋትስአፕ ይጠይቁን</a>
         </section>
         <p className="mt-8"><Link href="/am" className="text-[#002060] underline">ስለ አገልግሎታችን በአማርኛ</Link> · <Link href="/blog/how-to-import-from-china-to-ethiopia" className="text-[#002060] underline" lang="en">Read in English</Link></p>
       </div>

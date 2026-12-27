@@ -49,18 +49,18 @@ export default function BlogGrid({ posts }: { posts: Post[] }) {
                   </span>
                 </div>
                 <div className="p-6">
-                  <h3 className="text-xl font-bold text-[#002060] mb-3 group-hover:text-[#F05A28] transition-colors line-clamp-2 leading-tight">
+                  <h3 className="text-xl font-bold text-[#002060] mb-3 group-hover:text-[#C93C0A] transition-colors line-clamp-2 leading-tight">
                     {post.title}
                   </h3>
                   <p className="text-gray-600 text-sm mb-4 line-clamp-3 leading-relaxed">
                     {post.excerpt}
                   </p>
                   <div className="flex items-center justify-between pt-4 border-t border-gray-100">
-                    <div className="text-xs text-gray-500">
+                    <div className="text-xs text-gray-600">
                       <p className="font-semibold text-gray-700">{post.author}</p>
                       <p>{post.date} • {post.readTime}</p>
                     </div>
-                    <span className="text-[#F05A28] font-bold text-sm group-hover:translate-x-1 transition-transform">
+                    <span className="text-[#C93C0A] font-bold text-sm group-hover:translate-x-1 transition-transform">
                       Read →
                     </span>
                   </div>

@@ -75,7 +75,7 @@ export default async function BlogPostPage({ params }: Props) {
                 href={whatsappLink(`Hi Beyliana, I read your article "${post.title}" and would like to know more.`)} 
                 target="_blank" 
                 rel="noopener noreferrer" 
-                className="flex items-center justify-center gap-2 bg-[#25D366] text-white px-6 py-3 rounded-lg font-bold hover:bg-[#128C7E] transition-all"
+                className="flex items-center justify-center gap-2 bg-[#25D366] text-[#052e16] px-6 py-3 rounded-lg font-bold hover:bg-[#1EBE5A] transition-all"
               >
                 <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
                   <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654z"/>

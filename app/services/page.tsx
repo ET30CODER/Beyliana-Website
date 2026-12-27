@@ -35,7 +35,7 @@ export default function ServicesPage() {
                 className="scroll-mt-24 bg-gray-50 rounded-2xl p-8 border border-gray-100 hover:shadow-xl hover:border-[#F05A28]/30 transition-all duration-300 group"
               >
                 <div className="text-4xl mb-4">{service.icon}</div>
-                <h3 className="text-2xl font-bold text-[#002060] mb-3 group-hover:text-[#F05A28] transition-colors">
+                <h3 className="text-2xl font-bold text-[#002060] mb-3 group-hover:text-[#C93C0A] transition-colors">
                   {service.title}
                 </h3>
                 <p className="text-gray-600 mb-6 leading-relaxed">
@@ -44,7 +44,7 @@ export default function ServicesPage() {
                 <ul className="space-y-2">
                   {service.features.map((feature, index) => (
                     <li key={index} className="flex items-center gap-2 text-sm text-gray-700">
-                      <svg className="w-4 h-4 text-[#F05A28] flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                      <svg className="w-4 h-4 text-[#C93C0A] flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
                         <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                       </svg>
                       {feature}
@@ -71,7 +71,7 @@ export default function ServicesPage() {
               { step: '04', title: 'Delivery', desc: 'Goods arrive at your door in Addis.' },
             ].map((item, index) => (
               <div key={index} className="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
-                <div className="text-4xl font-bold text-[#F05A28] mb-2">{item.step}</div>
+                <div className="text-4xl font-bold text-[#C93C0A] mb-2">{item.step}</div>
                 <h3 className="text-xl font-bold text-[#002060] mb-2">{item.title}</h3>
                 <p className="text-gray-600 text-sm">{item.desc}</p>
               </div>
@@ -86,7 +86,7 @@ export default function ServicesPage() {
           <h2 className="text-3xl md:text-4xl font-bold mb-6">What product do you need?</h2>
           <p className="text-xl text-gray-300 mb-8">Tell us the product and we will start looking.</p>
           <div className="flex flex-col sm:flex-row justify-center gap-4">
-            <Link href="/quote" className="bg-[#F05A28] text-white px-8 py-4 rounded-lg font-bold text-lg hover:bg-[#d94e1f] transition-all shadow-lg">
+            <Link href="/quote" className="bg-[#C93C0A] text-white px-8 py-4 rounded-lg font-bold text-lg hover:bg-[#A83208] transition-all shadow-lg">
               Request a Product
             </Link>
             <a href="https://wa.me/8615258994802" target="_blank" rel="noopener noreferrer" className="bg-white/10 border-2 border-white/30 text-white px-8 py-4 rounded-lg font-bold text-lg hover:bg-white/20 transition-all">

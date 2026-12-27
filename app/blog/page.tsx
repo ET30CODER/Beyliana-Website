@@ -27,7 +27,7 @@ export default function BlogPage() {
         <section className="py-16 bg-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="mb-8">
-              <span className="text-sm font-bold text-[#F05A28] uppercase tracking-wider">Featured Article</span>
+              <span className="text-sm font-bold text-[#C93C0A] uppercase tracking-wider">Featured Article</span>
             </div>
             <Link href={`/blog/${featuredPost.slug}`} className="group block">
               <div className="grid lg:grid-cols-2 gap-8 bg-gradient-to-br from-[#002060] to-[#003080] rounded-3xl overflow-hidden shadow-2xl">
@@ -38,7 +38,7 @@ export default function BlogPage() {
                   <span className={`inline-block px-3 py-1 rounded-full text-xs font-bold mb-4 w-fit ${featuredPost.categoryColor}`}>
                     {featuredPost.category}
                   </span>
-                  <h2 className="text-3xl lg:text-4xl font-bold mb-4 group-hover:text-[#F05A28] transition-colors leading-tight">
+                  <h2 className="text-3xl lg:text-4xl font-bold mb-4 group-hover:text-[#FF8A5C] transition-colors leading-tight">
                     {featuredPost.title}
                   </h2>
                   <p className="text-gray-300 text-lg mb-6 leading-relaxed">
@@ -51,7 +51,7 @@ export default function BlogPage() {
                     <span>•</span>
                     <span>{featuredPost.readTime}</span>
                   </div>
-                  <span className="inline-flex items-center gap-2 text-[#F05A28] font-bold group-hover:gap-3 transition-all">
+                  <span className="inline-flex items-center gap-2 text-[#FF8A5C] font-bold group-hover:gap-3 transition-all">
                     Read Full Article
                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
@@ -78,7 +78,7 @@ export default function BlogPage() {
             href={whatsappLink("Hi Beyliana, please add me to your import updates list.")}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-block bg-[#25D366] text-white px-8 py-4 rounded-lg font-bold text-lg hover:bg-[#128C7E] transition-all shadow-lg"
+            className="inline-block bg-[#25D366] text-[#052e16] px-8 py-4 rounded-lg font-bold text-lg hover:bg-[#1EBE5A] transition-all shadow-lg"
           >
             Ask to Join
           </a>

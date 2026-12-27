@@ -68,7 +68,7 @@ const categories: Category[] = [
   {
     id: 'vehicles',
     name: 'Vehicles',
-    description: 'Cars, EVs and commercial vehicles',
+    description: 'Electric cars and SUVs',
     icon: '🚘',
   },
   {
@@ -174,7 +174,7 @@ function getVehicleType(vehicle: VehicleRecord) {
 }
 
 function getVehicleYear(vehicle: VehicleRecord) {
-  return Number(vehicle.year) || 2025;
+  return Number(vehicle.year) || 2026;
 }
 
 function formatUsd(value: number) {
@@ -214,7 +214,9 @@ function VehicleImage({
 
       {!failed && getVehicleImagePath(vehicle) && (
         <img
-          src={getVehicleImagePath(vehicle)}
+          src={getVehicleImagePath(vehicle).replace('.webp', '-960.webp')}
+          srcSet={`${getVehicleImagePath(vehicle).replace('.webp', '-480.webp')} 480w, ${getVehicleImagePath(vehicle).replace('.webp', '-960.webp')} 960w`}
+          sizes="(min-width: 1280px) 400px, (min-width: 640px) 50vw, 100vw"
           alt={getVehicleDisplayName(vehicle)}
           loading="lazy"
           className="absolute inset-0 h-full w-full object-cover"
@@ -568,7 +570,7 @@ export default function LandedCostCalculator({
             What are you importing?
           </h2>
 
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-slate-600">
             Select a product category to start your
             landed-cost estimate.
           </p>
@@ -599,7 +601,7 @@ export default function LandedCostCalculator({
                       {item.name}
                     </div>
 
-                    <div className="mt-1 text-xs text-slate-500">
+                    <div className="mt-1 text-xs text-slate-600">
                       {item.description}
                     </div>
                   </div>
@@ -621,9 +623,9 @@ export default function LandedCostCalculator({
                       Choose vehicles
                     </h2>
 
-                    <p className="mt-1 text-sm text-slate-500">
-                      Select one or multiple vehicles to
-                      compare or calculate.
+                    <p className="mt-1 text-sm text-slate-600">
+                      Starting prices in China, checked in
+                      December 2026. Choose one or more.
                     </p>
                   </div>
 
@@ -638,10 +640,12 @@ export default function LandedCostCalculator({
                     onChange={(e) =>
                       setVehicleSearch(e.target.value)
                     }
+                    aria-label="Search vehicle or model"
                     placeholder="Search vehicle or model..."
                   />
 
                   <Select
+                    aria-label="Filter by brand"
                     value={vehicleBrand}
                     onChange={(e) =>
                       setVehicleBrand(e.target.value)
@@ -710,15 +714,15 @@ export default function LandedCostCalculator({
                         </div>
 
                         {vehicle.variant && (
-                          <div className="mt-1 line-clamp-1 text-xs text-slate-500">
+                          <div className="mt-1 line-clamp-1 text-xs text-slate-600">
                             {vehicle.variant}
                           </div>
                         )}
 
                         <div className="mt-4 grid grid-cols-2 gap-2 text-xs">
                           <div className="rounded-lg bg-slate-50 p-2">
-                            <div className="text-slate-400">
-                              FOB estimate
+                            <div className="text-slate-600">
+                              China price from
                             </div>
 
                             <div className="mt-1 font-semibold text-slate-800">
@@ -729,7 +733,7 @@ export default function LandedCostCalculator({
                           </div>
 
                           <div className="rounded-lg bg-slate-50 p-2">
-                            <div className="text-slate-400">
+                            <div className="text-slate-600">
                               Weight
                             </div>
 
@@ -764,7 +768,7 @@ export default function LandedCostCalculator({
                           className={`mt-4 text-sm font-semibold ${
                             selected
                               ? 'text-blue-600'
-                              : 'text-slate-500 group-hover:text-blue-600'
+                              : 'text-slate-600 group-hover:text-blue-600'
                           }`}
                         >
                           {selected
@@ -783,7 +787,7 @@ export default function LandedCostCalculator({
                     No vehicles found
                   </div>
 
-                  <p className="mt-1 text-sm text-slate-500">
+                  <p className="mt-1 text-sm text-slate-600">
                     Try another model name or brand.
                   </p>
                 </div>
@@ -845,7 +849,7 @@ export default function LandedCostCalculator({
                       selected
                     </div>
 
-                    <div className="mt-0.5 line-clamp-1 text-xs text-slate-500">
+                    <div className="mt-0.5 line-clamp-1 text-xs text-slate-600">
                       {selectedVehicles
                         .map(({ vehicle }) =>
                           getVehicleDisplayName(
@@ -951,7 +955,7 @@ function VehicleShipmentDetails({
             Shipment details
           </h2>
 
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-slate-600">
             Adjust the shipment assumptions before
             calculating your landed cost.
           </p>
@@ -1013,7 +1017,7 @@ function VehicleShipmentDetails({
                         {getVehicleModel(vehicle)}
                       </div>
 
-                      <div className="text-xs text-slate-500">
+                      <div className="text-xs text-slate-600">
                         Qty: {quantity}
                       </div>
                     </div>
@@ -1043,14 +1047,14 @@ function VehicleShipmentDetails({
               </h3>
 
               {selectedVehicle.variant && (
-                <p className="mt-1 text-sm text-slate-500">
+                <p className="mt-1 text-sm text-slate-600">
                   {selectedVehicle.variant}
                 </p>
               )}
 
               <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
                 <div>
-                  <div className="text-xs text-slate-400">
+                  <div className="text-xs text-slate-600">
                     China FOB
                   </div>
 
@@ -1062,7 +1066,7 @@ function VehicleShipmentDetails({
                 </div>
 
                 <div>
-                  <div className="text-xs text-slate-400">
+                  <div className="text-xs text-slate-600">
                     Weight
                   </div>
 
@@ -1075,7 +1079,7 @@ function VehicleShipmentDetails({
                 </div>
 
                 <div>
-                  <div className="text-xs text-slate-400">
+                  <div className="text-xs text-slate-600">
                     Volume
                   </div>
 
@@ -1085,7 +1089,7 @@ function VehicleShipmentDetails({
                 </div>
 
                 <div>
-                  <div className="text-xs text-slate-400">
+                  <div className="text-xs text-slate-600">
                     Powertrain
                   </div>
 
@@ -1105,7 +1109,7 @@ function VehicleShipmentDetails({
         <h3 className="text-lg font-bold text-slate-900">
           Shipment assumptions
         </h3>
-        <p className="mt-1 text-sm text-slate-500">
+        <p className="mt-1 text-sm text-slate-600">
           Sea freight to Djibouti is estimated from the car&apos;s volume.
         </p>
 
@@ -1141,7 +1145,7 @@ function VehicleShipmentDetails({
               onChange={(e) =>
                 updateDetails({
                   year:
-                    Number(e.target.value) || 2025,
+                    Number(e.target.value) || 2026,
                 })
               }
             >
@@ -1150,7 +1154,7 @@ function VehicleShipmentDetails({
             </Select>
           </Field>
 
-          <Field label="China FOB estimate (USD)">
+          <Field label="Price in China (USD)">
             <Input
               type="number"
               min={0}
@@ -1163,7 +1167,7 @@ function VehicleShipmentDetails({
               }
             />
 
-            <p className="mt-1 text-xs text-slate-400">
+            <p className="mt-1 text-xs text-slate-600">
               Have a supplier price? Enter it here.
             </p>
           </Field>
@@ -1333,7 +1337,7 @@ function GenericCategoryCalculator({
                     )}
                   </div>
 
-                  <div className="mt-1 text-sm text-slate-500">
+                  <div className="mt-1 text-sm text-slate-600">
                     {String(
                       item.model ||
                         item.name ||
@@ -1559,7 +1563,7 @@ function CalculationResultView({
           {formatUsd(breakdown.totalUsd)}
         </div>
 
-        <div className="mt-1 text-sm text-slate-400">
+        <div className="mt-1 text-sm text-slate-600">
 ≈ {formatNumber(etb)} ETB
         </div>
 
@@ -1575,7 +1579,7 @@ function CalculationResultView({
             }
             className="w-28 rounded-lg border border-slate-600 bg-slate-800 px-3 py-1.5 text-white"
           />
-          <span className="text-xs text-slate-400">
+          <span className="text-xs text-slate-600">
             Starts at the CBE cash selling rate of 22 Dec 2026
           </span>
         </label>
@@ -1669,7 +1673,7 @@ function CalculationResultView({
           ].join('\n')}
         />
 
-        <div className="mt-6 text-sm text-slate-500">
+        <div className="mt-6 text-sm text-slate-600">
           Estimate only. Send it to us and we will prepare
           an exact quote.
         </div>

@@ -63,7 +63,7 @@ export default function ToolsPage() {
                 className={`whitespace-nowrap border-b-2 px-1 pb-3 text-sm font-semibold transition ${
                   activeTab === tab.id
                     ? 'border-blue-600 text-blue-600'
-                    : 'border-transparent text-slate-500 hover:border-slate-300 hover:text-slate-700'
+                    : 'border-transparent text-slate-600 hover:border-slate-300 hover:text-slate-700'
                 }`}
               >
                 {tab.label}

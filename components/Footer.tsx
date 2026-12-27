@@ -11,7 +11,7 @@ export default function Footer() {
           {/* Brand Column */}
           <div className="space-y-4">
             <h3 className="text-2xl font-bold text-white">Beyliana</h3>
-            <p className="text-sm leading-relaxed text-gray-400">
+            <p className="text-sm leading-relaxed text-gray-300">
               We source products in China for Ethiopian businesses, from finding the factory to checking the quality and delivering your order.
             </p>
           </div>
@@ -41,20 +41,20 @@ export default function Footer() {
           <div>
             <h4 className="text-white font-bold mb-4 uppercase tracking-wider text-sm">Resources</h4>
             <ul className="space-y-3 text-sm">
-              <li><Link href="/blog" className="hover:text-[#F05A28] transition-colors">Blog & Insights</Link></li>
+              <li><Link href="/blog" className="hover:text-[#F05A28] transition-colors">Import Guides</Link></li>
               <li><Link href="/faq" className="hover:text-[#F05A28] transition-colors">FAQ</Link></li>
             </ul>
             
             <div className="mt-6 space-y-3">
               <h4 className="text-white font-bold uppercase tracking-wider text-sm">Contact</h4>
-              <p className="text-sm text-gray-400">
+              <p className="text-sm text-gray-300">
                 <span className="font-semibold text-white">China:</span> {site.chinaAddress}
               </p>
-              <p className="text-sm text-gray-400">
+              <p className="text-sm text-gray-300">
                 <span className="font-semibold text-white">Ethiopia:</span> {site.ethiopiaAddress}
               </p>
-              <p className="text-sm text-gray-400">{site.phoneDisplay}</p>
-              <a href={`mailto:${site.email}`} className="block text-sm text-gray-400 break-all hover:text-[#F05A28]">{site.email}</a>
+              <p className="text-sm text-gray-300">{site.phoneDisplay}</p>
+              <a href={`mailto:${site.email}`} className="block text-sm text-gray-300 break-all hover:text-[#F05A28]">{site.email}</a>
             </div>
           </div>
         </div>
@@ -66,8 +66,8 @@ export default function Footer() {
         </nav>
 
         <div className="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-xs text-gray-500">© 2026 Yiwu Beyliana Trading Company Limited. All rights reserved.</p>
-          <div className="flex gap-6 text-xs text-gray-500">
+          <p className="text-xs text-gray-300">© 2026 Yiwu Beyliana Trading Company Limited. All rights reserved.</p>
+          <div className="flex gap-6 text-xs text-gray-300">
             <Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
             <Link href="/terms" className="hover:text-white transition-colors">Terms of Service</Link>
           </div>

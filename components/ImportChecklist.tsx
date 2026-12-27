@@ -17,7 +17,7 @@ export default function ImportChecklist() {
         <h2 className="text-xl font-bold text-slate-900">Import Checklist</h2>
         <span className="text-sm font-semibold text-blue-700" aria-live="polite">{done.length} of {total} done</span>
       </div>
-      <p className="mt-1 text-sm text-slate-500">Your ticks are cleared when you leave this page. Print it to keep a copy.</p>
+      <p className="mt-1 text-sm text-slate-600">Your ticks are cleared when you leave this page. Print it to keep a copy.</p>
       <div className="mt-6 grid gap-8 lg:grid-cols-3">
         {groups.map((group) => (
           <fieldset key={group.title}>

@@ -23,19 +23,8 @@ const organization = {
     { "@type": "PostalAddress", streetAddress: "Kidus Complex, Room KR-G2-07, Kirkos Sub-City", addressLocality: "Addis Ababa", addressCountry: "ET" },
   ],
 };
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { site } from "@/lib/site";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -50,7 +39,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html 
       lang="en" 
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className="h-full antialiased"
       suppressHydrationWarning // 👈 This fixes the hydration warning
     >
       <body className="min-h-full flex flex-col bg-white">

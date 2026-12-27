@@ -95,7 +95,7 @@ export default function AboutPage() {
       <section className="py-20 border-b border-gray-100">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto">
-            <span className="text-[#F05A28] font-bold tracking-widest uppercase text-xs">Our Beginnings</span>
+            <span className="text-[#C93C0A] font-bold tracking-widest uppercase text-xs">Our Beginnings</span>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-[#002060] mt-2 mb-6">
               Our Story
             </h2>
@@ -121,13 +121,13 @@ export default function AboutPage() {
                   BM
                 </div>
                 <h3 className="text-2xl font-bold text-[#002060]">Beyene Tilahun Mulugeta</h3>
-                <p className="text-[#F05A28] font-semibold text-sm mb-4">Founder & Managing Director</p>
+                <p className="text-[#C93C0A] font-semibold text-sm mb-4">Founder & Managing Director</p>
               </div>
             </div>
 
             {/* Founder Narrative */}
             <div className="lg:col-span-7">
-              <span className="text-[#F05A28] font-bold tracking-widest uppercase text-xs">The Visionary</span>
+              <span className="text-[#C93C0A] font-bold tracking-widest uppercase text-xs">The Visionary</span>
               <h2 className="text-3xl font-extrabold text-[#002060] mt-2 mb-6">
                 Our Founder
               </h2>
@@ -154,7 +154,7 @@ export default function AboutPage() {
       <section className="py-20 bg-white border-b border-gray-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <span className="text-[#F05A28] font-bold tracking-widest uppercase text-xs">Behind The Operations</span>
+            <span className="text-[#C93C0A] font-bold tracking-widest uppercase text-xs">Behind The Operations</span>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-[#002060] mt-2 mb-4">Meet Our Team</h2>
             <p className="text-gray-600">
               A bi-national team operating in sync across Yiwu, Guangzhou, and Addis Ababa.
@@ -170,8 +170,8 @@ export default function AboutPage() {
                 </div>
                 <div className="text-center">
                   <h3 className="text-lg font-bold text-[#002060]">{member.name}</h3>
-                  <p className="text-[#F05A28] text-xs font-semibold mb-1">{member.role}</p>
-                  <p className="text-gray-400 text-xs font-medium mb-3">📍 {member.location}</p>
+                  <p className="text-[#C93C0A] text-xs font-semibold mb-1">{member.role}</p>
+                  <p className="text-gray-600 text-xs font-medium mb-3">📍 {member.location}</p>
                   <p className="text-gray-600 text-sm leading-relaxed">{member.bio}</p>
                 </div>
               </div>
@@ -204,13 +204,13 @@ export default function AboutPage() {
       <section className="py-20 bg-gray-50 border-b border-gray-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <span className="text-[#F05A28] font-bold tracking-widest uppercase text-xs">The Beyliana Standard</span>
+            <span className="text-[#C93C0A] font-bold tracking-widest uppercase text-xs">The Beyliana Standard</span>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-[#002060] mt-2 mb-4">What Makes Us Different</h2>
           </div>
 
           <div className="grid md:grid-cols-3 gap-8">
             <div className="bg-white p-8 rounded-2xl border border-gray-200 shadow-sm">
-              <div className="w-12 h-12 bg-[#F05A28]/10 text-[#F05A28] rounded-xl flex items-center justify-center font-bold text-xl mb-6">
+              <div className="w-12 h-12 bg-[#F05A28]/10 text-[#C93C0A] rounded-xl flex items-center justify-center font-bold text-xl mb-6">
                 01
               </div>
               <h3 className="text-xl font-bold text-[#002060] mb-3">Direct Industrial Hub Access</h3>
@@ -220,7 +220,7 @@ export default function AboutPage() {
             </div>
 
             <div className="bg-white p-8 rounded-2xl shadow-sm border border-gray-200">
-              <div className="w-12 h-12 bg-[#F05A28]/10 text-[#F05A28] rounded-xl flex items-center justify-center font-bold text-xl mb-6">
+              <div className="w-12 h-12 bg-[#F05A28]/10 text-[#C93C0A] rounded-xl flex items-center justify-center font-bold text-xl mb-6">
                 02
               </div>
               <h3 className="text-xl font-bold text-[#002060] mb-3">Local Regulatory Expertise</h3>
@@ -230,7 +230,7 @@ export default function AboutPage() {
             </div>
 
             <div className="bg-white p-8 rounded-2xl shadow-sm border border-gray-200">
-              <div className="w-12 h-12 bg-[#F05A28]/10 text-[#F05A28] rounded-xl flex items-center justify-center font-bold text-xl mb-6">
+              <div className="w-12 h-12 bg-[#F05A28]/10 text-[#C93C0A] rounded-xl flex items-center justify-center font-bold text-xl mb-6">
                 03
               </div>
               <h3 className="text-xl font-bold text-[#002060] mb-3">Clear Pricing</h3>
@@ -252,7 +252,7 @@ export default function AboutPage() {
           <div className="flex flex-col sm:flex-row justify-center gap-4">
             <Link 
               href="/contact" 
-              className="bg-[#F05A28] text-white px-8 py-4 rounded-xl font-bold text-base hover:bg-[#d94e1f] transition-all shadow-md"
+              className="bg-[#C93C0A] text-white px-8 py-4 rounded-xl font-bold text-base hover:bg-[#A83208] transition-all shadow-md"
             >
               Contact Our Team
             </Link>

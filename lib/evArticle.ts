@@ -1,6 +1,6 @@
 export const evArticle = {
   slug: 'ethiopia-ev-import-boom-2026',
-  title: 'The EV Revolution: Why Ethiopian Importers Are Flocking to BYD, Leopard & Zeekr',
+  title: 'The EV Revolution: Why Ethiopian Importers Are Flocking to BYD & Zeekr',
   author: 'Beyliana Trade Desk',
   date: 'September 20, 2026',
   readTime: '12 min read',
@@ -12,7 +12,7 @@ export const evArticle = {
 
     <div class="my-10 rounded-xl overflow-hidden shadow-lg">
      <img src="/images/zeekr-001.webp" alt="Zeekr 001" class="w-full h-64 md:h-80 object-cover" />
-      <p class="text-sm text-gray-500 mt-2 italic text-center">Addis Ababa's roads are rapidly filling with electric vehicles as fuel prices climb</p>
+      <p class="text-sm text-gray-600 mt-2 italic text-center">Addis Ababa's roads are rapidly filling with electric vehicles as fuel prices climb</p>
     </div>
 
     <h2 class="text-2xl font-bold text-[#002060] mt-10 mb-4">The Policy Push: Why Ethiopia is Embracing Electric Vehicles</h2>
@@ -100,7 +100,7 @@ export const evArticle = {
       <div class="p-6">
         <h3 class="text-2xl font-bold text-[#002060] mb-3">1. BYD Atto 3 (Yuan Plus) - The All-Rounder</h3>
         <ul class="list-disc pl-6 space-y-2 text-gray-700">
-          <li><strong>Price Range:</strong> $21,500-$24,000 USD (FOB China)</li>
+          <li><strong>Price Range:</strong> from about $18,500 in China</li>
           <li><strong>Range:</strong> 420-480 km (NEDC)</li>
           <li><strong>Best For:</strong> Families, ride-hailing services, small businesses</li>
           <li><strong>Why It Works:</strong> Ground clearance of 170mm handles Ethiopian roads well. Proven reliability with over 50,000 units sold in similar markets.</li>
@@ -113,7 +113,7 @@ export const evArticle = {
       <div class="p-6">
         <h3 class="text-2xl font-bold text-[#002060] mb-3">2. BYD Seagull - The Budget Champion</h3>
         <ul class="list-disc pl-6 space-y-2 text-gray-700">
-          <li><strong>Price Range:</strong> $10,800-$12,500 USD (FOB China)</li>
+          <li><strong>Price Range:</strong> from about $9,800 in China</li>
           <li><strong>Range:</strong> 300-400 km (NEDC)</li>
           <li><strong>Best For:</strong> Urban commuters, young professionals, delivery services</li>
           <li><strong>Why It Works:</strong> Unbeatable price point. Perfect for city driving where range anxiety is minimal.</li>
@@ -122,24 +122,11 @@ export const evArticle = {
     </div>
 
     <div class="my-10 rounded-xl overflow-hidden shadow-lg border-l-4 border-[#F05A28]">
-<img src="/images/leopard-5-suv.webp" alt="Leopard 5 SUV" class="w-full h-64 md:h-80 object-cover" />
-      <div class="p-6">
-        <h3 class="text-2xl font-bold text-[#002060] mb-3">3. Leopard 5 (Bao 5) - The Off-Road Beast</h3>
-        <ul class="list-disc pl-6 space-y-2 text-gray-700">
-          <li><strong>Price Range:</strong> $39,500-$45,000 USD (FOB China)</li>
-          <li><strong>Powertrain:</strong> Plug-in Hybrid (PHEV)</li>
-          <li><strong>Best For:</strong> Contractors, rural businesses, adventure enthusiasts</li>
-          <li><strong>Why It Works:</strong> Combines electric efficiency with a gasoline backup for long-distance travel to areas with limited charging infrastructure.</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="my-10 rounded-xl overflow-hidden shadow-lg border-l-4 border-[#F05A28]">
     <img src="/images/zeekr-001.webp" alt="Zeekr 001" class="w-full h-64 md:h-80 object-cover" />
       <div class="p-6">
-        <h3 class="text-2xl font-bold text-[#002060] mb-3">4. Zeekr 001 - The Luxury Statement</h3>
+        <h3 class="text-2xl font-bold text-[#002060] mb-3">3. Zeekr 001 - The Luxury Statement</h3>
         <ul class="list-disc pl-6 space-y-2 text-gray-700">
-          <li><strong>Price Range:</strong> $39,500-$48,000 USD (FOB China)</li>
+          <li><strong>Price Range:</strong> from about $40,300 in China</li>
           <li><strong>Range:</strong> 600-700 km (NEDC)</li>
           <li><strong>Best For:</strong> Executives, hotels, high-end ride services</li>
           <li><strong>Why It Works:</strong> Premium interior, cutting-edge tech, and a shooting brake design that turns heads in Addis.</li>
@@ -197,17 +184,17 @@ export const evArticle = {
        <div class="bg-gradient-to-br from-[#002060] to-[#003080] text-white p-10 rounded-2xl mt-12">
       <h3 class="text-3xl font-bold mb-4">Ready to Import Your First EV?</h3>
       <p class="text-gray-300 mb-8 max-w-2xl mx-auto">
-        Don't navigate this complex landscape alone. Use our free <strong>Landed Cost Calculator</strong> to get an instant estimate for any BYD, Leopard, or Zeekr model—including accurate calculations for customs, freight, and Ethiopian taxes.
+        Don't navigate this complex landscape alone. Use our free <strong>Landed Cost Calculator</strong> to get an instant estimate for any BYD or Zeekr model—including accurate calculations for customs, freight, and Ethiopian taxes.
       </p>
       <div class="flex flex-col sm:flex-row justify-center gap-4">
-        <a href="/tools" class="bg-[#F05A28] text-white px-8 py-4 rounded-lg font-bold text-lg hover:bg-[#d94e1f] transition-all shadow-lg text-center">
+        <a href="/tools" class="bg-[#C93C0A] text-white px-8 py-4 rounded-lg font-bold text-lg hover:bg-[#A83208] transition-all shadow-lg text-center">
           Try the EV Calculator →
         </a>
         <a href="/contact" class="bg-white/10 border-2 border-white/30 text-white px-8 py-4 rounded-lg font-bold text-lg hover:bg-white/20 transition-all text-center">
           Contact Our Team
         </a>
       </div>
-      <p class="text-xs text-gray-400 mt-6 text-center">Free consultation • No obligation • Response within 24 hours</p>
+      <p class="text-xs text-gray-600 mt-6 text-center">Free consultation • No obligation • Response within 24 hours</p>
     </div>
   `
 };

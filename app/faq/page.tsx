@@ -1,183 +1,67 @@
-import PageHero from '@/components/PageHero';
+import type { Metadata } from 'next';
 import Link from 'next/link';
+import JsonLd from '@/components/JsonLd';
+import PageHero from '@/components/PageHero';
+import { faqGroups, faqSources } from '@/lib/faqs';
+import { whatsappLink } from '@/lib/site';
 
-export const metadata = { alternates: { canonical: '/faq' },
-  title: 'Importing From China to Ethiopia: Questions Answered | Beyliana',
-  description: 'Frequently asked questions about importing from China to Ethiopia. Learn how to find suppliers, check quality, work out costs and get products delivered.',
+export const metadata: Metadata = {
+  title: 'Importing From China to Ethiopia: FAQ (2026) | Beyliana',
+  description: 'Clear answers on importing from China to Ethiopia: import licence, Alibaba and 1688, bank payment, import tax, electric car prices, permits and delivery.',
+  alternates: { canonical: '/faq' },
 };
 
-const faqCategories = [
-  {
-    title: 'Finding Suppliers & Checking Quality',
-    icon: '🛡️',
-    questions: [
-      {
-        q: 'How do I find a reliable supplier in China?',
-        a: 'Supplier verification is critical. Before placing a large order, check the supplier\'s business license, confirm they actually manufacture the product, request detailed specifications, ask for samples, and consider a video factory inspection or independent audit. A low product price is not a bargain if the quality is poor. Beyliana does these checks for you in China.'
-      },
-      {
-        q: 'Can I buy products from Alibaba and import them to Ethiopia?',
-        a: 'Yes, but buying online is only one part of the process. Do not assume an Alibaba supplier\'s quoted price includes transportation, Ethiopian customs clearance, taxes, or delivery to Addis Ababa. Always verify the supplier, confirm Incoterms, and calculate your complete landed cost before making any payment.'
-      },
-      {
-        q: 'What is the difference between FOB, CIF, EXW, and DDP?',
-        a: 'These are Incoterms defining buyer/seller responsibilities. EXW means you handle everything from the factory door. FOB means the seller loads it onto the ship, and you handle the rest. CIF means the seller pays for freight and insurance to the destination port, but you handle import clearance. DDP means the seller handles everything, including delivery and duties (rare for Ethiopia). Understanding these is vital for comparing quotes.'
-      },
-      {
-        q: 'Should I inspect products in China before shipping them to Ethiopia?',
-        a: 'For any significant commercial order, yes. Pre-shipment inspection checks quantity, dimensions, materials, functionality, and packaging. Returning defective products from Ethiopia to China is expensive and complicated. Catching issues in China saves time, money, and stress.'
-      },
-      {
-        q: 'What are the biggest mistakes first-time importers make?',
-        a: 'Common mistakes include: looking only at the supplier\'s product price, ignoring Ethiopian customs taxes, using the wrong HS code, failing to check import restrictions, choosing unverified suppliers, and underestimating inland transportation from Djibouti. The golden rule is: Know your landed cost before you place the order.'
-      }
-    ]
-  },
-  {
-    title: 'The Import Process & Regulations',
-    icon: '📋',
-    questions: [
-      {
-        q: 'How can I import products from China to Ethiopia?',
-        a: 'The typical process involves: 1) Finding and verifying a Chinese supplier, 2) Confirming product specifications and HS codes, 3) Agreeing on Incoterms and payment, 4) Checking Ethiopian import requirements, 5) Arranging payment through approved banking channels, 6) Inspecting goods in China, 7) Shipping via air or sea, and 8) Clearing customs in Ethiopia. Beyliana handles this entire end-to-end process for you.'
-      },
-      {
-        q: 'What documents do I need to import goods from China to Ethiopia?',
-        a: 'Common import documentation includes a commercial invoice, packing list, bill of lading or airway bill, certificate of origin, and customs declaration. Additional permits may be required depending on the product (e.g., electronics, vehicles, or chemicals). The Ethiopian Customs Commission Trade Portal allows you to check specific requirements by HS code.'
-      },
-      {
-        q: 'Do I need an import license to import from China to Ethiopia?',
-        a: 'Yes, commercial imports generally require formal registration, a valid import license, and adherence to National Bank of Ethiopia foreign-exchange procedures. Requirements vary by product, so we always recommend verifying current regulations with your bank and the relevant authorities before placing a significant order.'
-      },
-      {
-        q: 'What products can I import from China to Ethiopia?',
-        a: 'China is a major source for Ethiopian businesses, supplying machinery, electronics, furniture, construction materials, vehicle parts, and textiles. However, not every product can be imported under the same conditions. Some items are restricted or require specific conformity certificates. Always verify the product\'s HS code and regulatory status before ordering.'
-      }
-    ]
-  },
-  {
-    title: 'Costs, Taxes & Calculations',
-    icon: '💰',
-    questions: [
-      {
-        q: 'How much does it cost to ship from China to Ethiopia?',
-        a: 'There is no single price. Costs depend on the shipping method, weight, volume (CBM), product type, origin city in China, and destination in Ethiopia. Published rates fluctuate based on global fuel prices and capacity. We highly recommend using our free Landed Cost Calculator or contacting us for a shipment-specific quotation.'
-      },
-      {
-        q: 'How much is import duty in Ethiopia for goods from China?',
-        a: 'There is no single rate. Customs duty is 0%, 5%, 15%, 25% or 35%, depending on the product. You also pay 15% VAT and 3% withholding tax, plus either a 10% surtax or a 3% social welfare levy. For example, tiles and furniture are in the 35% band, while phones and laptops are in the 15% band.'
-      },
-      {
-        q: 'How do I calculate the total landed cost of importing?',
-        a: 'A simplified formula is: Product Cost + China-side Charges + International Freight + Insurance + Customs Duty + Applicable Taxes + Djibouti/Inland Transportation + Clearing Charges + Local Delivery = Landed Cost. A $1,000 product in China can cost significantly more by the time it reaches your warehouse in Addis Ababa.'
-      },
-      {
-        q: 'What is the cheapest way to import from China to Ethiopia?',
-        a: 'The cheapest method depends on your cargo volume and weight. For small shipments, LCL sea freight is often most economical. For large volumes, FCL (Full Container Load) reduces the cost per cubic meter. Always compare the final delivered cost in Ethiopia, not just the Chinese supplier\'s FOB price.'
-      }
-    ]
-  },
-  {
-    title: 'Shipping & Logistics',
-    icon: '🚢',
-    questions: [
-      {
-        q: 'How long does shipping from China to Ethiopia take?',
-        a: 'Transit time depends on the method. For sea freight, cargo travels from China to the Port of Djibouti, then overland to Ethiopia. This sea leg typically takes 20–35 days, with total door-to-door time being longer once production and customs clearance are included. Air freight is much faster, typically taking 3–8 days from departure to Bole International Airport.'
-      },
-      {
-        q: 'Is it cheaper to ship from China to Ethiopia by air or sea?',
-        a: 'For most large and heavy commercial shipments, sea freight is significantly cheaper per unit of cargo. Air freight is faster but more expensive, making it suitable for smaller, lightweight, high-value, or urgently required shipments. Always compare the total landed cost, not just the freight rate.'
-      },
-      {
-        q: 'Does all sea freight from China to Ethiopia go through Djibouti?',
-        a: 'Yes. Because Ethiopia is landlocked, sea cargo destined for Ethiopia must enter through an external port. Djibouti is the principal maritime gateway for Ethiopian trade, with cargo then transported inland by road or rail to Modjo Dry Port and finally to Addis Ababa or your specific location.'
-      },
-      {
-        q: 'Can I ship small quantities (LCL) from China to Ethiopia?',
-        a: 'Absolutely. You do not need a full container to import. Less than Container Load (LCL) sea freight allows you to share container space with other cargo, making it highly economical for smaller shipments. Air freight and express courier are also viable options for samples or very small, urgent orders.'
-      }
-    ]
-  }
-];
+const slug = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 export default function FAQPage() {
   return (
-    <div>
-      <PageHero 
-        title="Frequently Asked Questions"
-        subtitle="Expert answers to the most common questions about importing from China to Ethiopia. Clear answers on suppliers, quality, prices and delivery."
-        breadcrumb="FAQ"
-      />
-
-      {/* CTA BANNER FOR CALCULATOR */}
-      <section className="py-12 bg-[#002060] text-white">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-2xl md:text-3xl font-bold mb-4">Know Your Cost Before You Order</h2>
-          <p className="text-gray-300 mb-6 max-w-2xl mx-auto">
-            Use our free calculator to estimate what a product will cost you in Ethiopia.
-          </p>
-          <Link 
-            href="/tools" 
-            className="inline-block bg-[#F05A28] text-white px-8 py-3 rounded-lg font-bold text-lg hover:bg-[#d94e1f] transition-all shadow-lg"
-          >
-            Try the Free Calculator →
-          </Link>
-        </div>
-      </section>
-
-      {/* FAQ ACCORDION */}
-      <section className="py-20 bg-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          {faqCategories.map((category, catIndex) => (
-            <div key={catIndex} className="mb-12">
-              <div className="flex items-center gap-3 mb-6">
-                <span className="text-3xl">{category.icon}</span>
-                <h2 className="text-2xl font-bold text-[#002060]">{category.title}</h2>
-              </div>
-              
-              <div className="space-y-4">
-                {category.questions.map((item, qIndex) => (
-                  <details 
-                    key={qIndex} 
-                    className="group bg-gray-50 rounded-xl border border-gray-200 open:bg-white open:shadow-md open:border-[#F05A28]/30 transition-all duration-300"
-                  >
-                    <summary className="flex items-center justify-between p-5 cursor-pointer list-none">
-                      <span className="font-bold text-[#002060] text-lg pr-4">{item.q}</span>
-                      <span className="flex-shrink-0 ml-4 text-[#F05A28] transition-transform duration-300 group-open:rotate-180">
-                        <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                        </svg>
-                      </span>
+    <>
+      <JsonLd data={{ '@context': 'https://schema.org', '@type': 'FAQPage', dateModified: '2026-12-27', mainEntity: faqGroups.flatMap((group) => group.questions.map((item) => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } }))) }} />
+      <PageHero title="Importing From China to Ethiopia: Your Questions Answered" subtitle="Straight answers about suppliers, licences, payment, tax, electric cars and delivery." breadcrumb="FAQ" />
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:grid lg:grid-cols-[15rem_1fr] lg:gap-14">
+        <nav aria-label="Question topics" className="mb-12 lg:mb-0">
+          <div className="lg:sticky lg:top-28">
+            <h2 className="font-bold text-[#002060] mb-3">Topics</h2>
+            <ul className="space-y-1">
+              {faqGroups.map((group) => <li key={group.id}><a href={`#${group.id}`} className="block py-1.5 text-gray-700 hover:text-[#C93C0A] hover:underline">{group.title}</a></li>)}
+            </ul>
+            <p className="mt-5 text-sm text-gray-600">Updated 27 December 2026</p>
+          </div>
+        </nav>
+        <div>
+          {faqGroups.map((group) => (
+            <section key={group.id} id={group.id} className="mb-14 scroll-mt-24">
+              <h2 className="text-2xl md:text-3xl font-bold text-[#002060] mb-4">{group.title}</h2>
+              <div className="divide-y divide-gray-200 border-y border-gray-200">
+                {group.questions.map((item) => (
+                  <details key={item.q} id={slug(item.q)} className="group scroll-mt-24">
+                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 [&::-webkit-details-marker]:hidden">
+                      <h3 className="text-lg font-bold text-[#002060] group-hover:text-[#C93C0A]">{item.q}</h3>
+                      <svg aria-hidden="true" className="h-5 w-5 flex-shrink-0 text-[#C93C0A] transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
                     </summary>
-                    <div className="px-5 pb-5 text-gray-600 leading-relaxed border-t border-gray-100 pt-4">
-                      {item.a}
+                    <div className="pb-5 pr-8 leading-relaxed text-gray-700">
+                      <p>{item.a}</p>
+                      {item.link && <Link href={item.link.href} className="mt-2 inline-block py-1 font-semibold text-[#002060] underline">{item.link.text}</Link>}
                     </div>
                   </details>
                 ))}
               </div>
-            </div>
+            </section>
           ))}
+          <section className="rounded-2xl bg-[#002060] p-8 text-white sm:p-10">
+            <h2 className="text-3xl font-bold">Did not find your question?</h2>
+            <p className="mt-3 text-gray-200">Ask our team in Yiwu or Addis Ababa.</p>
+            <div className="mt-6 flex flex-col gap-4 sm:flex-row">
+              <a href={whatsappLink('Hi Beyliana, I have a question about importing from China.')} target="_blank" rel="noopener noreferrer" className="rounded-lg bg-[#C93C0A] px-6 py-3 text-center font-bold hover:bg-[#A83208]">Ask on WhatsApp</a>
+              <Link href="/contact" className="rounded-lg border border-white/50 px-6 py-3 text-center font-bold hover:bg-white/10">Contact us</Link>
+            </div>
+          </section>
+          <section className="mt-12 text-sm text-gray-700">
+            <h2 className="text-lg font-bold text-[#002060] mb-2">Sources</h2>
+            <ul className="space-y-1">{faqSources.map((source) => <li key={source.url}><a href={source.url} target="_blank" rel="noopener noreferrer" className="inline-block py-1 underline hover:text-[#C93C0A]">{source.label}</a></li>)}</ul>
+          </section>
         </div>
-      </section>
-
-      {/* FINAL CTA */}
-      <section className="py-20 bg-gray-50 border-t border-gray-200">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl font-bold text-[#002060] mb-4">Still Have Questions?</h2>
-          <p className="text-gray-600 text-lg mb-8 max-w-2xl mx-auto">
-            Our team in Yiwu and Addis Ababa has 12 years of experience solving complex import challenges. Reach out to us for a free, no-obligation consultation.
-          </p>
-          <div className="flex flex-col sm:flex-row justify-center gap-4">
-            <Link href="/contact" className="bg-[#F05A28] text-white px-8 py-4 rounded-lg font-bold text-lg hover:bg-[#d94e1f] transition-all shadow-lg">
-              Contact Our Team
-            </Link>
-            <a href="https://wa.me/8615258994802" target="_blank" rel="noopener noreferrer" className="bg-white border-2 border-[#002060] text-[#002060] px-8 py-4 rounded-lg font-bold text-lg hover:bg-[#002060] hover:text-white transition-all">
-              Chat on WhatsApp
-            </a>
-          </div>
-        </div>
-      </section>
-    </div>
+      </div>
+    </>
   );
 }

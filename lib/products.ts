@@ -11,7 +11,7 @@ export type Product = {
 
 export const products: Product[] = [
   {
-    slug: 'electric-vehicles', taxes: [{ item: 'New electric car', duty: '15%', other: '3% levy', total: 'About 39%' }], icon: '🚘', name: 'Electric vehicles', short: 'BYD, Zeekr, Volkswagen ID, Deepal and more', amharic: 'ኤሌክትሪክ መኪናዎች',
+    slug: 'electric-vehicles', taxes: [{ item: 'New electric car', duty: '15%', other: '3% levy', total: 'About 39%' }], icon: '🚘', name: 'Electric vehicles', short: 'BYD, Toyota, Volkswagen, Zeekr and more', amharic: 'ኤሌክትሪክ መኪናዎች',
     title: 'Import Electric Cars From China to Ethiopia',
     description: 'We source BYD, Zeekr, Volkswagen ID and other electric cars in China for buyers in Ethiopia. See models, estimated prices and what to check.',
     heading: 'Electric cars from China for Ethiopia',
@@ -23,10 +23,10 @@ export const products: Product[] = [
     ],
     send: ['Brand, model and year', 'New or used', 'Battery size or driving range', 'Colour and number of cars', 'Your target price'],
     checks: ['VIN on the car matches the papers', 'Battery condition and charging test', 'Mileage, paint and body', 'Software language and charging port type', 'Keys, charger and documents'],
-    ethiopia: ['Choose battery-electric models. Plug-in hybrids still have a petrol engine, so ask us about the current rule first.', 'Chinese cars are left-hand drive, which suits Ethiopian roads.', 'Many cars built for China use the GB/T charging port. Plan your home or business charger to match.', 'Ask about spare parts before you choose a brand. Popular models are easier to maintain.'],
+    ethiopia: ['Choose battery-electric models. Published guidance on hybrids is mixed, so confirm with customs before you order one.', 'Chinese cars are left-hand drive, which suits Ethiopian roads.', 'Many cars built for China use the GB/T charging port. Plan your home or business charger to match.', 'Ask about spare parts before you choose a brand. Popular models are easier to maintain.'],
     faqs: [
       { q: 'Can I buy just one car?', a: 'Yes, you can ask us about a single car. The cost per car is usually lower when several cars share a container or shipment.' },
-      { q: 'Which electric cars are popular in Ethiopia?', a: 'BYD models such as the Seagull, Dolphin, Yuan Up and Atto 3 are among the best known. We can also look for Volkswagen ID, Zeekr, Deepal and others.' },
+      { q: 'Which electric cars are popular in Ethiopia?', a: 'BYD models such as the Seagull, Dolphin, Yuan Up and Atto 3 are among the best known. We can also look for Toyota bZ, Volkswagen ID, Geely, Zeekr and others.' },
       { q: 'How much will the car cost in Ethiopia?', a: 'Add the car price, freight, customs duty, taxes and local costs. Our calculator gives you a first estimate, and we then prepare a quote for the exact car.' },
     ],
   },

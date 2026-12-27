@@ -55,12 +55,12 @@ export default async function ProductPage({ params }: Props) {
         {cars.length > 0 && (
           <section>
             <h2 className="text-3xl font-bold text-[#002060] mb-3">Electric models we can look for</h2>
-            <p className="mb-6">Estimated prices in China, before transport and taxes. We confirm the price for the exact car.</p>
+            <p className="mb-6">Starting list prices in China, checked in December 2026. Transport and taxes are extra. We confirm the price for the exact version.</p>
             <div className="overflow-x-auto rounded-2xl border border-gray-200">
               <table className="w-full text-left text-base">
-                <thead className="bg-gray-50 text-[#002060]"><tr><th className="p-4">Model</th><th className="p-4">Type</th><th className="p-4">Seats</th><th className="p-4 text-right">Estimate</th></tr></thead>
+                <thead className="bg-gray-50 text-[#002060]"><tr><th className="p-4">Model</th><th className="p-4">Type</th><th className="p-4">Seats</th><th className="p-4 text-right">Price from</th></tr></thead>
                 <tbody className="divide-y divide-gray-200">
-                  {cars.map((car) => <tr key={car.id}><td className="p-4 font-semibold">{car.model.startsWith(car.make) ? car.model : `${car.make} ${car.model}`}</td><td className="p-4">{car.vehicleType}</td><td className="p-4">{car.seats}</td><td className="p-4 text-right">{usd(car.basePriceUsd)}</td></tr>)}
+                  {cars.map((car) => <tr key={car.id}><td className="p-4 font-semibold">{car.model.startsWith(car.make) ? car.model : `${car.make} ${car.model}`}</td><td className="p-4">{car.vehicleType}</td><td className="p-4">{car.seats ?? '–'}</td><td className="p-4 text-right">{usd(car.basePriceUsd)}</td></tr>)}
                 </tbody>
               </table>
             </div>
@@ -102,7 +102,7 @@ export default async function ProductPage({ params }: Props) {
           <h2 className="text-3xl font-bold">Tell us what you need</h2>
           <p className="mt-3 text-gray-200">Send a photo or a link and we will start looking in China.</p>
           <div className="mt-6 flex flex-col sm:flex-row gap-4">
-            <Link href="/quote" className="rounded-lg bg-[#F05A28] px-6 py-3 text-center font-bold hover:bg-[#d94e1f]">Request a Product</Link>
+            <Link href="/quote" className="rounded-lg bg-[#C93C0A] px-6 py-3 text-center font-bold hover:bg-[#A83208]">Request a Product</Link>
             <a href={whatsappLink(`Hi Beyliana, I am looking for: ${item.name}.`)} target="_blank" rel="noopener noreferrer" className="rounded-lg border border-white/40 px-6 py-3 text-center font-bold hover:bg-white/10">Ask on WhatsApp</a>
           </div>
         </section>
