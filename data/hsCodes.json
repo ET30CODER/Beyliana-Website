@@ -203,7 +203,36 @@
       "photovoltaic",
       "renewable energy"
     ],
-    "duty": 0,
+    "duty": 5,
+    "excise": 0,
+    "surtax": 0,
+    "levy": 3,
+    "vat": 15,
+    "category": "electronics",
+    "wht": 3
+  },
+  {
+    "hsCode": "8504.40",
+    "itemName": "Solar inverters and electric car chargers",
+    "keywords": [
+      "inverter",
+      "charger"
+    ],
+    "duty": 5,
+    "excise": 0,
+    "surtax": 0,
+    "levy": 3,
+    "vat": 15,
+    "category": "electronics",
+    "wht": 3
+  },
+  {
+    "hsCode": "8507.60",
+    "itemName": "Lithium batteries for solar systems",
+    "keywords": [
+      "battery"
+    ],
+    "duty": 5,
     "excise": 0,
     "surtax": 0,
     "levy": 3,
@@ -253,7 +282,7 @@
       "machinery",
       "digger"
     ],
-    "duty": 0,
+    "duty": 5,
     "excise": 0,
     "surtax": 0,
     "levy": 3,
@@ -269,7 +298,7 @@
       "machinery",
       "shovel loader"
     ],
-    "duty": 0,
+    "duty": 5,
     "excise": 0,
     "surtax": 0,
     "levy": 3,
@@ -284,7 +313,63 @@
       "bulldozer",
       "machinery"
     ],
-    "duty": 0,
+    "duty": 5,
+    "excise": 0,
+    "surtax": 0,
+    "levy": 3,
+    "vat": 15,
+    "category": "machinery",
+    "wht": 3
+  },
+  {
+    "hsCode": "8422.30",
+    "itemName": "Filling and packing machines",
+    "keywords": [
+      "packing"
+    ],
+    "duty": 5,
+    "excise": 0,
+    "surtax": 0,
+    "levy": 3,
+    "vat": 15,
+    "category": "machinery",
+    "wht": 3
+  },
+  {
+    "hsCode": "8438.10",
+    "itemName": "Bakery and pasta machines",
+    "keywords": [
+      "bakery"
+    ],
+    "duty": 5,
+    "excise": 0,
+    "surtax": 0,
+    "levy": 3,
+    "vat": 15,
+    "category": "machinery",
+    "wht": 3
+  },
+  {
+    "hsCode": "8477.10",
+    "itemName": "Plastic injection machines",
+    "keywords": [
+      "plastic"
+    ],
+    "duty": 5,
+    "excise": 0,
+    "surtax": 0,
+    "levy": 3,
+    "vat": 15,
+    "category": "machinery",
+    "wht": 3
+  },
+  {
+    "hsCode": "8452.21",
+    "itemName": "Industrial sewing machines",
+    "keywords": [
+      "sewing"
+    ],
+    "duty": 5,
     "excise": 0,
     "surtax": 0,
     "levy": 3,

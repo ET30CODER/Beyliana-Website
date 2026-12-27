@@ -89,7 +89,7 @@ export default async function ProductPage({ params }: Props) {
         {item.taxes && (
           <section>
             <h2 className="text-3xl font-semibold tracking-tight text-[#1d1d1f] md:text-4xl mb-3">Import tax in Ethiopia</h2>
-            <p className="mb-6">Rates checked in December 2026. The last number is all taxes together, compared with the price of the goods and transport.</p>
+            <p className="mb-6">Rates checked in December 2026, including the new tariff that starts in early January 2027. The last number is all taxes together, compared with the price of the goods and transport.</p>
             <div className="overflow-x-auto rounded-2xl border border-gray-200">
               <table className="w-full text-left text-base">
                 <thead className="bg-[#f5f5f7] text-[#1d1d1f]"><tr><th className="p-4">Product</th><th className="p-4">Duty</th><th className="p-4">Also</th><th className="p-4">All taxes</th></tr></thead>

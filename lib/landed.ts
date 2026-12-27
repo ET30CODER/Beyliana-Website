@@ -1,4 +1,4 @@
-/* Cost estimate for Ethiopia. Rates checked December 2026. */
+/* Cost estimate for Ethiopia. Rates checked December 2026, with the Ministry of Finance tariff letter of 22 December 2026. */
 import type { IconName } from '@/components/Icon';
 
 export const USD_TO_ETB = 164.69; // CBE cash selling rate, 22 December 2026
@@ -11,9 +11,9 @@ export const goods: Goods[] = [
   { id: 'clothes', icon: 'shirt', en: 'Clothes', am: 'ልብስ', duty: 35, excise: 5, surtax: 10 },
   { id: 'phones', icon: 'phone', en: 'Phones and laptops', am: 'ስልክና ላፕቶፕ', duty: 15, excise: 0, surtax: 0 },
   { id: 'appliances', icon: 'fridge', en: 'Small home appliances', am: 'አነስተኛ የቤት ውስጥ የኤሌክትሪክ ዕቃ', duty: 35, excise: 0, surtax: 10 },
-  { id: 'solar', icon: 'sun', en: 'Solar panels', am: 'ሶላር ፓነል', duty: 0, excise: 0, surtax: 0 },
+  { id: 'solar', icon: 'sun', en: 'Solar panels and batteries', am: 'ሶላር ፓነልና ባትሪ', duty: 5, excise: 0, surtax: 0 },
   { id: 'parts', icon: 'parts', en: 'Car spare parts', am: 'የመኪና መለዋወጫ', duty: 25, excise: 0, surtax: 10 },
-  { id: 'machines', icon: 'machine', en: 'Excavators and loaders', am: 'ኤክስካቫተርና ሎደር', duty: 0, excise: 0, surtax: 0 },
+  { id: 'machines', icon: 'machine', en: 'Factory and building machines', am: 'የፋብሪካና የግንባታ ማሽነሪ', duty: 5, excise: 0, surtax: 0 },
   { id: 'other', icon: 'box', en: 'Something else', am: 'ሌላ ዕቃ', duty: 35, excise: 0, surtax: 10 },
 ];
 

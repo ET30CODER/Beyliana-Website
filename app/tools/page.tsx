@@ -29,7 +29,7 @@ export default function ToolsPage() {
 
         <section id="rates" className="scroll-mt-24 py-20">
           <h2 className={h2}>How much tax for each product?</h2>
-          <p className="mt-3 text-lg text-[#424245]">For every 100 birr of goods and transport, this is the tax you pay. Checked in December 2026.</p>
+          <p className="mt-3 text-lg text-[#424245]">For every 100 birr of goods and transport, this is the tax you pay. This includes the new rates that start in early January 2027.</p>
           <div className="mt-8 overflow-x-auto">
             <table className="w-full text-left text-[17px]">
               <thead className="border-b border-gray-300 text-base text-[#5f5f64]"><tr><th className="py-3 pr-4 font-medium">Product</th><th className="py-3 pr-4 font-medium">Customs duty</th><th className="py-3 text-right font-medium">All taxes</th></tr></thead>
@@ -40,7 +40,7 @@ export default function ToolsPage() {
               </tbody>
             </table>
           </div>
-          <p className="mt-6"><Link href="/blog/ethiopian-customs-duty-reforms-2026" className={textLink}>Understand the taxes ›</Link></p>
+          <p className="mt-6 flex flex-col gap-2 sm:flex-row sm:gap-7"><Link href="/blog/ethiopia-new-customs-tariff-2027" className={textLink}>What changed in January 2027 ›</Link><Link href="/blog/ethiopian-customs-duty-reforms-2026" className={textLink}>Understand the taxes ›</Link></p>
         </section>
 
         <section className="pb-24">

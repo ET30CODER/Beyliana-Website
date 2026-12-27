@@ -24,6 +24,28 @@ const author = 'Beyliana Team';
 
 export const posts: Post[] = [
   {
+    slug: 'ethiopia-new-customs-tariff-2027', category: 'Customs & Tax', tag: 'Customs', categoryColor: 'bg-amber-100 text-amber-800',
+    title: 'New Customs Tariff in Ethiopia: What Importers Pay From January 2027',
+    excerpt: 'The Ministry of Finance signed new customs duty rates on 22 December 2026. See the rates for machines, solar, electric cars, steel, plastic and washing machines.',
+    author, date: 'December 27, 2026', readTime: '4 min read', icon: '📋',
+    sections: [
+      { heading: 'The short answer', paragraphs: ['On 22 December 2026 (13 Tahsas 2019 in the Ethiopian calendar) the Ministry of Finance signed a 35-page letter with new customs duty rates. The aim is to help local factories and assemblers. Parts and materials for local production pay less, and finished goods pay more.', 'Many machines and solar products pay 5%. New electric cars pay 15%. Washing machines pay 25%. New hybrid cars pay 35%.'] },
+      { heading: 'When does it start?', paragraphs: ['The new rates apply to customs declarations accepted after ten working days from the day of signing. That is early January 2027. What counts is the day customs accepts your declaration, not the day you paid the supplier. Goods now on the way from China will probably pay the new rates.'] },
+      { heading: 'Machines: 5%', bullets: ['Excavators, loaders, bulldozers, graders and road rollers', 'Cranes and forklifts', 'Filling, packing and wrapping machines', 'Bakery ovens, bakery machines and food processing machines', 'Plastic injection, extrusion and blow moulding machines', 'Sewing, knitting, weaving and textile machines', 'Woodworking and metalworking machines, including CNC', 'Printing machines for offset work, and paper and carton machines'] },
+      { heading: 'Solar and electric charging: 5%', bullets: ['Solar panels', 'Inverters designed for solar systems', 'Batteries designed for solar systems', 'Solar water heaters', 'Electric car chargers and charging stations'] },
+      { heading: 'Cars', bullets: ['Fully electric, new and fully built: 15%', 'Fully electric, used: 25%', 'Fully electric, in parts for local assembly: 5% for semi-knocked-down kits, free for completely knocked-down kits', 'Electric with a small engine that charges the battery, new and fully built: 25%', 'Hybrid and plug-in hybrid, new or used, fully built: 35%'], paragraphs: ['A duty rate is not an import permit. Confirm that the car can be imported before you order.'] },
+      { heading: 'Steel', bullets: ['Hot-rolled steel in coils: 5%', 'Hot-rolled steel sheets, not in coils: 15%', 'U, I, H, L and T sections: 25%', 'Steel wire: 25%', 'Narrow flat steel coated with zinc, tin or paint: 35%'], paragraphs: ['Rates depend on the width, thickness and type of steel, so always check the full HS code. Rebar in straight bars is not in this letter.'] },
+      { heading: 'Plastic rolls, packaging and glass', bullets: ['Plastic film in rolls, not printed: 5%', 'Large tarpaulin rolls, not printed: 15%', 'Banner and sticker rolls, not printed: 25%', 'Other plastic sheet and film in these groups: 35%', 'Plastic bottles for medicine: free. Unfinished bottles for cosmetics and toothpaste: 15%. Other bottles: 35%', 'Glass for making phone screens and screen protectors: 15%. Other glass in the same groups: 35%'] },
+      { heading: 'Washing machines', bullets: ['Finished machines: 25%', 'Semi-knocked-down kits for local assembly: 15%', 'Completely knocked-down kits for local assembly: 5%'] },
+      { heading: 'Duty is not the only tax', paragraphs: ['These are customs duty rates. VAT, withholding tax, and the 10% surtax or the 3% social welfare levy are added. For example, a machine with 5% duty pays about 27% in total, and a new electric car with 15% duty pays about 39%.', 'The letter also ends an earlier excise tax exemption for sugar.'] },
+      { heading: 'What to do now', bullets: ['Find the full eight-digit Ethiopian HS code of your product.', 'Ask your customs broker which rate applies on your arrival date.', 'Calculate your selling price again if your goods are already on the way.', 'If you plan to assemble in Ethiopia, compare the price of kits with finished goods.'] },
+    ],
+    sources: [
+      { label: 'Capital: MoF rolls out tiered customs duties', url: 'https://capitalethiopia.com/2026/12/26/mof-rolls-out-tiered-customs-duties-to-shield-domestic-industry-grants-duty-free-lpg-exemptions/' },
+      { label: 'Ethiopian Business Review: Finance Ministry redraws customs tariffs', url: 'https://ethiopianbusinessreview.net/finance-ministry-redraws-customs-tariffs-to-favour-local-assembly-and-manufacturing/' },
+    ],
+  },
+  {
     slug: 'how-to-verify-chinese-supplier', category: 'Sourcing', tag: 'Sourcing', categoryColor: 'bg-purple-100 text-purple-800',
     title: 'How to Check a Chinese Supplier Before You Order',
     excerpt: 'Read a Chinese business licence, look the company up in the official register, tell a factory from a trader, and check the product itself.',
@@ -281,15 +303,15 @@ export const posts: Post[] = [
       },
       {
         heading: 'Rates for common products',
-        paragraphs: ['Checked in December 2026. The last figure is the total of all taxes as a share of the CIF value, including withholding tax.'],
+        paragraphs: ['Checked in December 2026. The list includes the new rates that start in early January 2027. The last figure is the total of all taxes as a share of the CIF value, including withholding tax.'],
         bullets: [
           'Tiles, toilets, basins and rebar: 35% duty, 10% surtax. About 74% in total.',
           'Wooden and metal furniture: 35% duty, 10% surtax. About 74% in total.',
           'Cotton T-shirts: 35% duty, 5% excise, 10% surtax. About 82% in total.',
           'Vehicle spare parts and PVC pipes: 25% duty, 10% surtax. About 61% in total.',
           'Smartphones and laptops: 15% duty, 3% levy. About 39% in total.',
-          'New electric cars: 15% duty in most published sources, 3% levy. About 39% in total.',
-          'Excavators, loaders and solar panels: 0% duty, 3% levy. About 21% in total.',
+          'New electric cars: 15% duty, 3% levy. About 39% in total.',
+          'Excavators, loaders, many factory machines and solar panels: 5% duty, 3% levy. About 27% in total.',
         ],
       },
       {
@@ -305,11 +327,11 @@ export const posts: Post[] = [
       {
         heading: 'Example 2: an excavator with a CIF value of $10,000',
         bullets: [
-          'Customs duty: 0% = $0',
+          'Customs duty: 5% of $10,000 = $500',
           'Social welfare levy: 3% of $10,000 = $300',
-          'VAT: 15% of $10,300 = $1,545',
+          'VAT: 15% of $10,800 = $1,620',
           'Withholding tax: 3% of $10,000 = $300',
-          'Total taxes: $2,145',
+          'Total taxes: $2,720',
         ],
       },
       {

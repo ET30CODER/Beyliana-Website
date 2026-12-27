@@ -13,7 +13,7 @@ export type Product = {
 
 export const products: Product[] = [
   {
-    slug: 'electric-vehicles', taxes: [{ item: 'New electric car', duty: '15%', other: '3% levy', total: 'About 39%' }], icon: 'car', name: 'Electric vehicles', short: 'BYD, Toyota, Volkswagen, Zeekr and more', amharic: 'ኤሌክትሪክ መኪናዎች',
+    slug: 'electric-vehicles', taxes: [{ item: 'New electric car, fully built', duty: '15%', other: '3% levy', total: 'About 39%' }], icon: 'car', name: 'Electric vehicles', short: 'BYD, Toyota, Volkswagen, Zeekr and more', amharic: 'ኤሌክትሪክ መኪናዎች',
     title: 'Import Electric Cars From China to Ethiopia',
     description: 'We source BYD, Zeekr, Volkswagen ID and other electric cars in China for buyers in Ethiopia. See models, estimated prices and what to check.',
     heading: 'Electric cars from China for Ethiopia',
@@ -74,7 +74,7 @@ export const products: Product[] = [
     ],
   },
   {
-    slug: 'machinery', taxes: [{ item: 'Excavators, loaders, bulldozers', duty: '0%', other: '3% levy', total: 'About 21%' }], icon: 'machine', name: 'Machinery', short: 'Construction, factory and packaging machines', amharic: 'ማሽነሪዎች',
+    slug: 'machinery', taxes: [{ item: 'Excavators, loaders, bulldozers', duty: '5%', other: '3% levy', total: 'About 27%' }, { item: 'Packing, bakery and plastic machines', duty: '5%', other: '3% levy', total: 'About 27%' }, { item: 'Industrial sewing machines', duty: '5%', other: '3% levy', total: 'About 27%' }], icon: 'machine', name: 'Machinery', short: 'Construction, factory and packaging machines', amharic: 'ማሽነሪዎች',
     title: 'Import Machinery From China to Ethiopia',
     description: 'Construction, food processing, packaging and small factory machines sourced in China for Ethiopian businesses, with test videos and inspection before shipping.',
     heading: 'Machinery from China for Ethiopian businesses',
@@ -95,7 +95,7 @@ export const products: Product[] = [
     ],
   },
   {
-    slug: 'electronics', taxes: [{ item: 'Smartphones and laptops', duty: '15%', other: '3% levy', total: 'About 39%' }, { item: 'Solar panels', duty: '0%', other: '3% levy', total: 'About 21%' }, { item: 'Small home appliances', duty: '35%', other: '10% surtax', total: 'About 74%' }], icon: 'phone', name: 'Electronics and appliances', short: 'Phones, solar, home appliances, equipment', amharic: 'ኤሌክትሮኒክስ',
+    slug: 'electronics', taxes: [{ item: 'Smartphones and laptops', duty: '15%', other: '3% levy', total: 'About 39%' }, { item: 'Solar panels, solar inverters and solar batteries', duty: '5%', other: '3% levy', total: 'About 27%' }, { item: 'Small home appliances', duty: '35%', other: '10% surtax', total: 'About 74%' }], icon: 'phone', name: 'Electronics and appliances', short: 'Phones, solar, home appliances, equipment', amharic: 'ኤሌክትሮኒክስ',
     title: 'Import Electronics From China to Ethiopia',
     description: 'Source phones and accessories, solar products and home appliances in China for shops and distributors in Ethiopia, with function tests before shipping.',
     heading: 'Electronics and appliances from China',

@@ -20,7 +20,7 @@ export const evArticle = {
       The Ethiopian government's recent policies are not arbitrary; they are a strategic response to multiple economic pressures. With foreign currency reserves stretched thin and the global price of petroleum products remaining volatile, the shift toward electric mobility is both an economic necessity and an environmental opportunity.
     </p>
     <p class="text-[#424245] leading-relaxed mb-6">
-      New battery-electric cars are in a lower tax band than most consumer goods. Published sources mostly give <strong>15% customs duty</strong> for a fully built electric car, with no excise tax and no surtax. The importer also pays 15% VAT, a 3% social welfare levy and 3% withholding tax. Together this comes to about 39% of the CIF value.
+      New battery-electric cars are in a lower tax band than most consumer goods. The Ministry of Finance tariff of December 2026 sets <strong>15% customs duty</strong> for a new, fully built electric car, with no excise tax and no surtax. The importer also pays 15% VAT, a 3% social welfare levy and 3% withholding tax. Together this comes to about 39% of the CIF value.
     </p>
     <p class="text-[#424245] leading-relaxed mb-6">
       For a car with a CIF value of $25,000, that is about <strong>$9,700</strong> in taxes. Our calculator lets you try the same sum for other models and prices.
