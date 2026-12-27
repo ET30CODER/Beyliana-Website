@@ -8,7 +8,7 @@ import { whatsappLink } from '@/lib/site';
 export const metadata: Metadata = {
   title: 'Importing From China to Ethiopia: FAQ (2026) | Beyliana',
   description: 'Clear answers on importing from China to Ethiopia: import licence, Alibaba and 1688, bank payment, import tax, electric car prices, permits and delivery.',
-  alternates: { canonical: '/faq' },
+  alternates: { canonical: '/faq', languages: { en: '/faq', am: '/am/faq' } },
 };
 
 const slug = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -18,6 +18,7 @@ export default function FAQPage() {
     <>
       <JsonLd data={{ '@context': 'https://schema.org', '@type': 'FAQPage', dateModified: '2026-12-27', mainEntity: faqGroups.flatMap((group) => group.questions.map((item) => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } }))) }} />
       <PageHero title="Importing from China to Ethiopia: questions and answers" subtitle="Straight answers about suppliers, licences, payment, tax, electric cars and delivery." />
+      <p className="-mt-8 mb-12 text-center"><Link href="/am/faq" lang="am" className="font-medium text-[#0B4AB3] hover:underline">በአማርኛ ያንብቡ ›</Link></p>
       <div className="max-w-6xl mx-auto px-5 pb-24 sm:px-8 lg:grid lg:grid-cols-[15rem_1fr] lg:gap-14">
         <nav aria-label="Question topics" className="mb-12 lg:mb-0">
           <div className="lg:sticky lg:top-28">

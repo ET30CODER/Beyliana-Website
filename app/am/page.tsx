@@ -51,6 +51,7 @@ export default function AmharicPage() {
           </div>
           <p className="mt-8 text-lg"><Link href={guideHref} className="font-medium text-[#0B4AB3] hover:underline">ከቻይና ዕቃ እንዴት ማስመጣት ይቻላል? መመሪያውን ያንብቡ ›</Link></p>
           <p className="mt-3 text-lg"><Link href="/am/calculator" className="font-medium text-[#0B4AB3] hover:underline">ጠቅላላ ወጪውን በብር ያስሉ ›</Link></p>
+          <p className="mt-3 text-lg"><Link href="/am/faq" className="font-medium text-[#0B4AB3] hover:underline">ተደጋግመው የሚጠየቁ ጥያቄዎች ›</Link></p>
         </div>
       </section>
       <section className="py-20 bg-[#f5f5f7]">

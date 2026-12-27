@@ -11,7 +11,7 @@ export const metadata: Metadata = { title: `${title} | Beyliana`, description, a
 const steps = [
   { title: '1. ምርቱን በግልጽ ይወስኑ', text: ['የምርቱን ፎቶ፣ መጠን፣ ቁሳቁስ፣ ቀለምና ብዛት ይጻፉ። “ጥሩ ጥራት” ከማለት ይልቅ የሚፈልጉትን በቁጥር ይግለጹ። ይህ ከተለያዩ ፋብሪካዎች የሚመጣን ዋጋ በትክክል ለማወዳደር ይረዳል።'] },
   { title: '2. አቅራቢ ይምረጡ', text: ['አሊባባ፣ 1688፣ የዪው ገበያ እና የካንቶን ንግድ ትርዒት የተለመዱ አማራጮች ናቸው። 1688 በቻይንኛ የሚሠራና ለአገር ውስጥ ገበያ የተዘጋጀ ስለሆነ ብዙ ጊዜ በቻይና የሚገኝ ወኪል ያስፈልገዋል።', 'የንግድ ፈቃዱን ይመልከቱ፣ ምርቱን ራሱ እንደሚያመርት ይጠይቁ፣ ናሙናም ይዘዙ።'] },
-  { title: '3. ሙሉ ወጪውን ያስሉ', text: ['የምርቱ ዋጋ ብቻ በቂ አይደለም። የመጓጓዣ፣ የመድን፣ የቀረጥ፣ የቫት፣ የሱር ታክስ፣ የወደብና የአገር ውስጥ ማጓጓዣ ወጪዎችን ይጨምሩ።', 'የጉምሩክ ቀረጥ እንደ ምርቱ ዓይነት 0%፣ 5%፣ 15%፣ 25% ወይም 35% ነው። ቫት 15%፣ ቅድመ ግብር ደግሞ 3% ነው። በተጨማሪም 10% ሱር ታክስ ወይም 3% የማኅበራዊ ልማት ቀረጥ ይከፈላል። ለምሳሌ ለሴራሚክና ለፈርኒቸር ቀረጡ 35% ሲሆን፣ ለሶላር ፓነል 0% ነው።'] },
+  { title: '3. ሙሉ ወጪውን ያስሉ', text: ['የምርቱ ዋጋ ብቻ በቂ አይደለም። የመጓጓዣ፣ የመድን፣ የቀረጥ፣ የቫት፣ የሱር ታክስ፣ የወደብና የአገር ውስጥ ማጓጓዣ ወጪዎችን ይጨምሩ።', 'የጉምሩክ ቀረጥ እንደ ምርቱ ዓይነት 0%፣ 5%፣ 15%፣ 25% ወይም 35% ነው። ቫት 15%፣ ቅድመ ግብር ደግሞ 3% ነው። በተጨማሪም 10% ሱር ታክስ ወይም 3% የማኅበራዊ ልማት ቀረጥ ይከፈላል። ለምሳሌ ለሴራሚክና ለፈርኒቸር ቀረጡ 35% ሲሆን፣ ለሶላር ፓነል 5% ነው።'] },
   { title: '4. ከባንክዎ ጋር ይነጋገሩ', text: ['ዕቃው ከመጫኑ በፊት የግዢ ትዕዛዙ በባንክ መጽደቅ አለበት። ባንኩ አብዛኛውን ጊዜ የንግድ ፈቃድ፣ ፕሮፎርማ ኢንቮይስና የአገር ውስጥ የመድን ሰነድ ይጠይቃል።', 'የተለመዱ የክፍያ መንገዶች ሌተር ኦፍ ክሬዲት (LC) እና ካሽ አጌንስት ዶክመንትስ (CAD) ናቸው።'] },
   { title: '5. ከመጫኑ በፊት ጥራቱን ያስመርምሩ', text: ['ብዛቱን፣ መጠኑን፣ ቀለሙን፣ አሠራሩንና ማሸጊያውን ያረጋግጡ። ችግር ካለ በቻይና እያለ ማስተካከል ቀላል ነው።'] },
   { title: '6. መጓጓዣውን ይምረጡ', text: ['ለከባድና ለብዙ ዕቃ የባሕር ጭነት ዋጋው ዝቅተኛ ነው። ዕቃው በጅቡቲ በኩል ወደ ሞጆ ደረቅ ወደብ ይመጣል። ለአስቸኳይና ለቀላል ዕቃ የአየር ጭነት ይመረጣል።', 'ኮንቴይነር የማይሞላ ዕቃ ካለዎት ከሌሎች ጋር በጋራ (LCL) መጫን ይችላሉ።'] },
@@ -35,7 +35,7 @@ export default function AmharicGuide() {
           <p>Beyliana በቻይና ዪው ከተማ ቢሮ አለው። ምርቱን እንፈልጋለን፣ ፋብሪካውን እናጣራለን፣ በዋጋ እንደራደራለን፣ ጥራቱን እንመረምራለን፣ ወደ ኢትዮጵያ እንዲደርስም እናደርጋለን።</p>
           <a href={whatsappLink('ሰላም Beyliana፣ ከቻይና ዕቃ ማስመጣት እፈልጋለሁ።')} target="_blank" rel="noopener noreferrer" className="mt-5 inline-block rounded-full bg-[#C93C0A] px-6 py-3 font-medium text-white">በዋትስአፕ ይጠይቁን</a>
         </section>
-        <p className="mt-8"><Link href="/am" className="text-[#0B4AB3] hover:underline">ስለ አገልግሎታችን በአማርኛ</Link> · <Link href="/blog/how-to-import-from-china-to-ethiopia" className="text-[#0B4AB3] hover:underline" lang="en">Read in English</Link></p>
+        <p className="mt-8"><Link href="/am/faq" className="text-[#0B4AB3] hover:underline">ተደጋግመው የሚጠየቁ ጥያቄዎች</Link> · <Link href="/am" className="text-[#0B4AB3] hover:underline">ስለ አገልግሎታችን በአማርኛ</Link> · <Link href="/blog/how-to-import-from-china-to-ethiopia" className="text-[#0B4AB3] hover:underline" lang="en">Read in English</Link></p>
       </div>
     </article>
   );
