@@ -9,7 +9,7 @@ import { site, whatsappLink } from '@/lib/site';
 type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
-  return posts.map(({ slug }) => ({ slug }));
+  return posts.filter((post) => !post.ownPage).map(({ slug }) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

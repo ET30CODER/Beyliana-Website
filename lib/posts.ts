@@ -14,6 +14,7 @@ export type Post = {
   readTime: string;
   icon: string;
   featured?: boolean;
+  ownPage?: boolean; // has its own file in app/blog, so the shared template skips it
   html?: string;
   sections?: Section[];
   sources?: { label: string; url: string }[];
@@ -26,24 +27,8 @@ export const posts: Post[] = [
   {
     slug: 'ethiopia-new-customs-tariff-2027', category: 'Customs & Tax', tag: 'Customs', categoryColor: 'bg-amber-100 text-amber-800',
     title: 'New Customs Tariff in Ethiopia: What Importers Pay From January 2027',
-    excerpt: 'The Ministry of Finance signed new customs duty rates on 22 December 2026. See the rates for machines, solar, electric cars, steel, plastic and washing machines.',
-    author, date: 'December 27, 2026', readTime: '4 min read', icon: '📋',
-    sections: [
-      { heading: 'The short answer', paragraphs: ['On 22 December 2026 (13 Tahsas 2019 in the Ethiopian calendar) the Ministry of Finance signed a 35-page letter with new customs duty rates. The aim is to help local factories and assemblers. Parts and materials for local production pay less, and finished goods pay more.', 'Many machines and solar products pay 5%. New electric cars pay 15%. Washing machines pay 25%. New hybrid cars pay 35%.'] },
-      { heading: 'When does it start?', paragraphs: ['The new rates apply to customs declarations accepted after ten working days from the day of signing. That is early January 2027. What counts is the day customs accepts your declaration, not the day you paid the supplier. Goods now on the way from China will probably pay the new rates.'] },
-      { heading: 'Machines: 5%', bullets: ['Excavators, loaders, bulldozers, graders and road rollers', 'Cranes and forklifts', 'Filling, packing and wrapping machines', 'Bakery ovens, bakery machines and food processing machines', 'Plastic injection, extrusion and blow moulding machines', 'Sewing, knitting, weaving and textile machines', 'Woodworking and metalworking machines, including CNC', 'Printing machines for offset work, and paper and carton machines'] },
-      { heading: 'Solar and electric charging: 5%', bullets: ['Solar panels', 'Inverters designed for solar systems', 'Batteries designed for solar systems', 'Solar water heaters', 'Electric car chargers and charging stations'] },
-      { heading: 'Cars', bullets: ['Fully electric, new and fully built: 15%', 'Fully electric, used: 25%', 'Fully electric, in parts for local assembly: 5% for semi-knocked-down kits, free for completely knocked-down kits', 'Electric with a small engine that charges the battery, new and fully built: 25%', 'Hybrid and plug-in hybrid, new or used, fully built: 35%'], paragraphs: ['A duty rate is not an import permit. Confirm that the car can be imported before you order.'] },
-      { heading: 'Steel', bullets: ['Hot-rolled steel in coils: 5%', 'Hot-rolled steel sheets, not in coils: 15%', 'U, I, H, L and T sections: 25%', 'Steel wire: 25%', 'Narrow flat steel coated with zinc, tin or paint: 35%'], paragraphs: ['Rates depend on the width, thickness and type of steel, so always check the full HS code. Rebar in straight bars is not in this letter.'] },
-      { heading: 'Plastic rolls, packaging and glass', bullets: ['Plastic film in rolls, not printed: 5%', 'Large tarpaulin rolls, not printed: 15%', 'Banner and sticker rolls, not printed: 25%', 'Other plastic sheet and film in these groups: 35%', 'Plastic bottles for medicine: free. Unfinished bottles for cosmetics and toothpaste: 15%. Other bottles: 35%', 'Glass for making phone screens and screen protectors: 15%. Other glass in the same groups: 35%'] },
-      { heading: 'Washing machines', bullets: ['Finished machines: 25%', 'Semi-knocked-down kits for local assembly: 15%', 'Completely knocked-down kits for local assembly: 5%'] },
-      { heading: 'Duty is not the only tax', paragraphs: ['These are customs duty rates. VAT, withholding tax, and the 10% surtax or the 3% social welfare levy are added. For example, a machine with 5% duty pays about 27% in total, and a new electric car with 15% duty pays about 39%.', 'The letter also ends an earlier excise tax exemption for sugar.'] },
-      { heading: 'What to do now', bullets: ['Find the full eight-digit Ethiopian HS code of your product.', 'Ask your customs broker which rate applies on your arrival date.', 'Calculate your selling price again if your goods are already on the way.', 'If you plan to assemble in Ethiopia, compare the price of kits with finished goods.'] },
-    ],
-    sources: [
-      { label: 'Capital: MoF rolls out tiered customs duties', url: 'https://capitalethiopia.com/2026/12/26/mof-rolls-out-tiered-customs-duties-to-shield-domestic-industry-grants-duty-free-lpg-exemptions/' },
-      { label: 'Ethiopian Business Review: Finance Ministry redraws customs tariffs', url: 'https://ethiopianbusinessreview.net/finance-ministry-redraws-customs-tariffs-to-favour-local-assembly-and-manufacturing/' },
-    ],
+    excerpt: 'Search your product and see the new customs duty. Machines, solar, electric and hybrid cars, steel, plastic and washing machines, with a free PDF.',
+    author, date: 'December 27, 2026', readTime: '4 min read', icon: '📋', ownPage: true,
   },
   {
     slug: 'how-to-verify-chinese-supplier', category: 'Sourcing', tag: 'Sourcing', categoryColor: 'bg-purple-100 text-purple-800',

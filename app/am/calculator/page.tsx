@@ -17,6 +17,7 @@ export default function AmharicCalculator() {
       <div className={`${wrap} pb-24`}>
         <CostCalculator lang="am" />
         <p className="mt-10"><Link href="/am/import-from-china" className={textLink}>ከቻይና ዕቃ እንዴት ማስመጣት ይቻላል? ›</Link></p>
+        <p className="mt-2"><Link href="/am/customs-tariff-2027" className={textLink}>አዲሱ የጉምሩክ ታሪፍ፦ ዕቃዎን ይፈልጉ ›</Link></p>
       </div>
     </div>
   );
