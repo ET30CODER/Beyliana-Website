@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import JsonLd from '@/components/JsonLd';
 import PageHero from '@/components/PageHero';
+import Photo from '@/components/Photo';
+import { photos } from '@/lib/photos';
 import { site } from '@/lib/site';
 import { button, h2, textLink } from '@/lib/ui';
 import { t, pageMeta } from '@/lib/i18n';
@@ -19,6 +21,9 @@ export default function AboutPage({ lang }: { lang: Lang }) {
       <JsonLd data={{ '@context': 'https://schema.org', '@type': 'Person', '@id': `${site.url}/#founder`, name: 'Beyene Tilahun Mulugeta', jobTitle: 'Founder & Managing Director', worksFor: { '@id': `${site.url}/#organization` } }} />
       <PageHero title={t('Someone on your side in China.', lang)} subtitle={t('Beyliana helps Ethiopian businesses buy well in China.', lang)} />
       <div className="mx-auto max-w-3xl space-y-20 px-5 pb-24 sm:px-8">
+        <div className="grid grid-cols-2 gap-4">
+          {[photos.office, photos.team].map((item) => <Photo key={item.file} photo={item} lang={lang} eager sizes="(min-width: 768px) 350px, 45vw" className="aspect-square w-full rounded-3xl" />)}
+        </div>
         <section>
           <h2 className={h2}>{t('Why we started', lang)}</h2>
           <div className={`${body} mt-6`}>

@@ -15,6 +15,7 @@ const organization = {
   email: site.email,
   telephone: `+${site.whatsappNumber}`,
   areaServed: ["Ethiopia", "China"],
+  sameAs: ["https://www.instagram.com/beyliana_group_trading/", "https://www.tiktok.com/@beyliana_group_trading"],
   address: [
     { "@type": "PostalAddress", streetAddress: "Room 2601-51, Zhongfu Building 4, Futian", addressLocality: "Yiwu", addressRegion: "Zhejiang", addressCountry: "CN" },
     { "@type": "PostalAddress", streetAddress: "Kidus Complex, Room KR-G2-07, Kirkos Sub-City", addressLocality: "Addis Ababa", addressCountry: "ET" },

@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import PageHero from '@/components/PageHero';
+import Photo from '@/components/Photo';
+import { productPhotos } from '@/lib/photos';
 import JsonLd from '@/components/JsonLd';
 import { products } from '@/lib/products';
 import { button, buttonLight } from '@/lib/ui';
@@ -41,6 +43,11 @@ export default function ProductPage({ slug, lang }: { slug: string; lang: Lang }
         {slug === 'electric-vehicles' && (
           // eslint-disable-next-line @next/next/no-img-element
           <img src="/images/byd-atto3-hero-720.webp" srcSet="/images/byd-atto3-hero-720.webp 720w, /images/byd-atto3-hero.webp 1200w" sizes="(min-width: 1024px) 576px, 90vw" alt={t('Blue BYD Atto 3 electric car', lang)} width={1200} height={675} className="h-auto w-full" />
+        )}
+        {slug !== 'electric-vehicles' && productPhotos[slug] && (
+          <div className={`grid gap-4 ${productPhotos[slug].length > 1 ? 'grid-cols-2' : ''}`}>
+            {productPhotos[slug].map((item, i) => <Photo key={item.file} photo={item} lang={lang} eager={i < 2} sizes={productPhotos[slug].length > 1 ? '(min-width: 900px) 400px, 45vw' : '(min-width: 900px) 830px, 90vw'} className={`w-full rounded-3xl ${productPhotos[slug].length > 1 ? 'aspect-square' : 'aspect-[3/2]'}`} />)}
+          </div>
         )}
         <section>
           <h2 className="text-3xl font-semibold tracking-tight text-[#1d1d1f] md:text-4xl mb-6">{t(slug === 'yiwu-market' ? 'What you can buy in Yiwu' : slug === 'electric-vehicles' ? 'Where we find your car' : 'Where we source them in China', lang)}</h2>

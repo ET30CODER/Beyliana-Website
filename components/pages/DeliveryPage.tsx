@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import Photo from '@/components/Photo';
+import { photos } from '@/lib/photos';
 import PageHero from '@/components/PageHero';
 import RequestForm, { type RequestField } from '@/components/RequestForm';
 import { site } from '@/lib/site';
@@ -42,6 +44,7 @@ export default function DeliveryPage({ lang }: { lang: Lang }) {
             <RequestForm lang={lang} heading={t('Your order details', lang)} intro={t('Hi Beyliana, I would like a shipping quote.', lang)} fields={translateFields(fields, lang)} />
           </div>
           <aside className="lg:col-span-2">
+            <Photo photo={photos.bales} lang={lang} sizes="(min-width: 1024px) 420px, 90vw" className="mb-10 aspect-[4/3] w-full rounded-3xl" />
             <h2 className="text-2xl font-semibold text-[#1d1d1f] mb-6">{t('Have these ready if you can', lang)}</h2>
             <ol className="space-y-6">
               {steps.map((step, index) => (

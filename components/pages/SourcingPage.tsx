@@ -2,6 +2,8 @@ import Link from 'next/link';
 import Icon from '@/components/Icon';
 import JsonLd from '@/components/JsonLd';
 import PageHero from '@/components/PageHero';
+import Photo from '@/components/Photo';
+import { photos, productPhotos } from '@/lib/photos';
 import { products } from '@/lib/products';
 import { site } from '@/lib/site';
 import { button, h2, textLink, wrap } from '@/lib/ui';
@@ -32,8 +34,10 @@ export default function SourcingPage({ lang }: { lang: Lang }) {
         <ul className="mt-10 grid gap-4 md:grid-cols-2">
           {products.map((item) => (
             <li key={item.slug}>
-              <Link href={to(`/sourcing/${item.slug}`, lang)} className="flex h-full items-center gap-5 rounded-3xl bg-[#f5f5f7] p-6 hover:bg-[#ececef] md:p-8">
-                <Icon name={item.icon} className="h-10 w-10 flex-shrink-0 text-[#1d1d1f]" />
+              <Link href={to(`/sourcing/${item.slug}`, lang)} className="flex h-full items-center gap-5 rounded-3xl bg-[#f5f5f7] p-4 hover:bg-[#ececef] md:p-5">
+                {productPhotos[item.slug]
+                  ? <Photo photo={productPhotos[item.slug][0]} lang={lang} sizes="112px" className="h-24 w-24 flex-shrink-0 rounded-2xl md:h-28 md:w-28" />
+                  : <span className="flex h-24 w-24 flex-shrink-0 items-center justify-center rounded-2xl bg-[#e8e8ed] md:h-28 md:w-28"><Icon name={item.icon} className="h-10 w-10 text-[#1d1d1f]" /></span>}
                 <span className="flex-1"><span className="block text-xl font-semibold text-[#1d1d1f]">{t(item.name, lang)}</span><span className="mt-1 block text-[17px] text-[#424245]">{t(item.short, lang)}</span></span>
                 <span aria-hidden="true" className="text-2xl text-[#5f5f64]">›</span>
               </Link>
@@ -43,6 +47,9 @@ export default function SourcingPage({ lang }: { lang: Lang }) {
       </section>
       <section id="services" className={`${wrap} scroll-mt-20 py-20 md:py-28`}>
         <h2 className={h2}>{t('How we help', lang)}</h2>
+        <div className="mt-10 grid gap-4 sm:grid-cols-3">
+          {[photos.team, photos.crates, photos.bales].map((item, i) => <Photo key={item.file} photo={item} lang={lang} sizes="(min-width: 640px) 350px, 90vw" className={`aspect-[4/3] w-full rounded-3xl sm:aspect-square ${i ? 'max-sm:hidden' : ''}`} />)}
+        </div>
         <div className="mt-10 grid gap-x-12 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((item) => (
             <div key={item.id} id={item.id} className="scroll-mt-24 border-t border-gray-300 pt-5">
