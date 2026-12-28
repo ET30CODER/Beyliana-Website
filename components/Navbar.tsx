@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
+import { rememberChoice } from '@/components/LanguageHint';
 import { to, toEnglish, translated, type Lang } from '@/lib/i18n/routes';
 import { ui } from '@/lib/i18n/ui';
 import { site, whatsappLink } from '@/lib/site';
@@ -28,7 +29,6 @@ export default function Navbar({ lang }: { lang: Lang }) {
   const pathname = usePathname();
   const close = () => setIsOpen(false);
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
-  // The guides are not in Chinese, so the Chinese menu leaves them out.
   const links = menu.filter((link) => translated(link.href, lang)).map((link) => ({ name: ui(link.name, lang), href: to(link.href, lang) }));
   // The language switch opens the same page in the other language. Without one, it opens the home page.
   const english = toEnglish(pathname);
@@ -65,7 +65,7 @@ export default function Navbar({ lang }: { lang: Lang }) {
         <div className="hidden flex-shrink-0 items-center gap-5 lg:flex">
           <nav aria-label={ui('Language', lang)} className="flex items-center text-sm">
             {languages.map((item) => (
-              <Link key={item.lang} href={inLanguage(item.code)} lang={item.lang} hrefLang={item.lang} aria-label={item.name} aria-current={lang === item.code ? 'true' : undefined} className={`px-2 py-2 first:pl-0 ${lang === item.code ? 'font-bold text-[#1d1d1f]' : 'text-gray-600 hover:text-[#C93C0A]'}`}>{item.short}</Link>
+              <Link key={item.lang} href={inLanguage(item.code)} lang={item.lang} hrefLang={item.lang} onClick={rememberChoice} aria-label={item.name} aria-current={lang === item.code ? 'true' : undefined} className={`px-2 py-2 first:pl-0 ${lang === item.code ? 'font-bold text-[#1d1d1f]' : 'text-gray-600 hover:text-[#C93C0A]'}`}>{item.short}</Link>
             ))}
           </nav>
           <Link href={to('/quote', lang)} className="whitespace-nowrap rounded-full bg-[#C93C0A] px-4 py-2 text-[15px] font-medium text-white hover:bg-[#A83208]">{ui('Request a Product', lang)}</Link>
@@ -85,7 +85,7 @@ export default function Navbar({ lang }: { lang: Lang }) {
           </nav>
           <nav aria-label={ui('Language', lang)} className="mt-5 grid grid-cols-3 rounded-lg border border-gray-300 text-center">
             {languages.map((item) => (
-              <Link key={item.lang} href={inLanguage(item.code)} lang={item.lang} hrefLang={item.lang} onClick={close} aria-current={lang === item.code ? 'true' : undefined} className={`border-l border-gray-300 py-3 first:border-l-0 ${lang === item.code ? 'font-bold text-[#1d1d1f] bg-gray-100' : 'text-gray-700'}`}>{item.name}</Link>
+              <Link key={item.lang} href={inLanguage(item.code)} lang={item.lang} hrefLang={item.lang} onClick={() => { rememberChoice(); close(); }} aria-current={lang === item.code ? 'true' : undefined} className={`border-l border-gray-300 py-3 first:border-l-0 ${lang === item.code ? 'font-bold text-[#1d1d1f] bg-gray-100' : 'text-gray-700'}`}>{item.name}</Link>
             ))}
           </nav>
           <div className="mt-auto space-y-3 pt-6">
