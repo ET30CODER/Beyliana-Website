@@ -16,7 +16,7 @@ export function guides(lang: Lang): Post[] {
     if (!local || local.sections.length !== post.sections?.length) throw new Error(`Guide incomplete in ${lang}: ${post.slug}`);
     const sections = local.sections.map((section, i) => {
       const english = post.sections![i];
-      if (section.paragraphs?.length !== english.paragraphs?.length || section.bullets?.length !== english.bullets?.length) throw new Error(`Guide section differs in ${lang}: ${post.slug} / ${english.heading}`);
+      if (section.paragraphs?.length !== english.paragraphs?.length || section.bullets?.length !== english.bullets?.length || section.table?.rows.length !== english.table?.rows.length || section.links?.length !== english.links?.length) throw new Error(`Guide section differs in ${lang}: ${post.slug} / ${english.heading}`);
       return { ...section, image: english.image && { src: english.image.src, alt: section.heading } };
     });
     return { ...post, ...local, sections };

@@ -1,6 +1,7 @@
 import { evArticle } from '@/lib/evArticle';
+import { importBusiness, shippingCost, topImports } from '@/lib/searchGuides';
 
-export type Section = { heading: string; paragraphs?: string[]; bullets?: string[]; image?: { src: string; alt: string } };
+export type Section = { heading: string; paragraphs?: string[]; bullets?: string[]; image?: { src: string; alt: string }; table?: { head: string[]; rows: string[][] }; links?: { href: string; text: string }[] };
 
 export type Post = {
   slug: string;
@@ -23,6 +24,18 @@ const published = 'December 22, 2026';
 const author = 'Beyliana Team';
 
 export const posts: Post[] = [
+  {
+    slug: shippingCost.slug, category: 'Import Guide', tag: 'Logistics', categoryColor: 'bg-blue-100 text-blue-800', ...shippingCost.en,
+    author, date: 'December 28, 2026', icon: '🚢', sources: shippingCost.sources,
+  },
+  {
+    slug: importBusiness.slug, category: 'Import Guide', tag: 'Sourcing', categoryColor: 'bg-blue-100 text-blue-800', ...importBusiness.en,
+    author, date: 'December 28, 2026', icon: '🏪', sources: importBusiness.sources,
+  },
+  {
+    slug: topImports.slug, category: 'Import Guide', tag: 'Sourcing', categoryColor: 'bg-blue-100 text-blue-800', ...topImports.en,
+    author, date: 'December 28, 2026', icon: '📊', sources: topImports.sources,
+  },
   {
     slug: 'ethiopia-new-customs-tariff-2027', category: 'Customs & Tax', tag: 'Customs', categoryColor: 'bg-amber-100 text-amber-800',
     title: 'New Customs Tariff in Ethiopia: What Importers Pay From January 2027',
@@ -105,6 +118,11 @@ export const posts: Post[] = [
       { heading: '7. Choose sea or air', paragraphs: ['Sea transport suits heavy and large orders. The goods land in Djibouti and usually continue to Modjo Dry Port. If you cannot fill a container, you can share one. Air transport suits urgent, light or high-value goods.'] },
       { heading: '8. Pay duty and taxes', paragraphs: ['Customs duty is 0%, 5%, 15%, 25% or 35%, depending on the HS code. Most commercial goods also pay 15% VAT and 3% withholding tax, plus either a 10% surtax or a 3% social welfare levy. Some products pay excise tax too. Our calculator adds these in the right order.'] },
       { heading: '9. Clear customs and deliver', paragraphs: ['The commercial invoice, packing list, transport document and certificate of origin must show the same names, weights and quantities. Send copies to your clearing agent before the ship arrives.'] },
+      { heading: 'How much does it cost?', paragraphs: ['Four things make the price: the goods, the transport, the import tax and local costs. These are usual numbers in December 2026.'],
+        table: { head: ['Part of the cost', 'Usual amount'], rows: [['Air cargo, over 100 kg', '$4 to $10 per kg'], ['Shared container', '$220 to $370 per CBM'], ['20ft container to Addis Ababa', '$5,000 to $7,800'], ['Import tax on machines and solar panels', 'about 27%'], ['Import tax on phones and laptops', 'about 39%'], ['Import tax on tiles and furniture', 'about 74%']] },
+        links: [{ href: '/blog/shipping-cost-china-to-ethiopia', text: 'All transport prices' }, { href: '/tools', text: 'Calculate your product in birr' }] },
+      { heading: 'Can I import from China without a licence?', paragraphs: ['Goods for sale need an importer with a valid licence. Personal items, gifts and samples follow other rules and have limits. If you want to sell, get your own licence or work with a company that has one.'],
+        links: [{ href: '/blog/import-business-ethiopia', text: 'How to start an import business' }] },
       { heading: 'How long does it take?', paragraphs: ['Allow time for production, inspection, booking, the sea journey, Djibouti, inland transport and clearance. For a first sea order, plan in months rather than weeks. Air is much faster once the goods are ready.'] },
     ],
     sources: [

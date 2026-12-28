@@ -206,8 +206,9 @@ export const pageText: Record<string, [string, string]> = {
 
   // Delivery only
   'Delivery only': ['ማጓጓዝ ብቻ', '仅运输服务'],
-  'Delivery From Your Supplier in China | Beyliana': ['በቻይና ካለው አቅራቢዎ ዕቃውን እናምጣ | Beyliana', '从您的中国供应商处提货运输 | Beyliana'],
-  'Already have a supplier in China? Beyliana can arrange delivery to Ethiopia.': ['በቻይና አቅራቢ አለዎት? Beyliana ዕቃውን ወደ ኢትዮጵያ ያደርሳል።', '已有中国供应商？Beyliana 可安排运往埃塞俄比亚。'],
+  'Shipping Agent From China to Ethiopia | Beyliana': ['ከቻይና ወደ ኢትዮጵያ የካርጎ ወኪል | Beyliana', '中国到埃塞俄比亚货运代理 | Beyliana'],
+  'Already bought in China? We collect from your supplier, check the goods and ship them to Ethiopia by sea or air. Ask for a price to Addis Ababa or your city.': ['በቻይና ዕቃ ገዝተዋል? ከአቅራቢዎ ተረክበን፣ መርምረን በባሕር ወይም በአየር ወደ ኢትዮጵያ እንልካለን። እስከ አዲስ አበባ ወይም እስከ ከተማዎ ዋጋ ይጠይቁ።', '已在中国买好货？我们从供应商处提货、验货，再以海运或空运送往埃塞俄比亚。欢迎询问到亚的斯亚贝巴或您所在城市的价格。'],
+  'Shipping prices from China': ['ከቻይና የመጓጓዣ ዋጋዎች', '中国运输价格'],
   'Already have a supplier?': ['አቅራቢ አለዎት?', '已经有供应商了？'],
   'Tell us what you bought. We will arrange the delivery to Ethiopia.': ['የገዙትን ይንገሩን። ወደ ኢትዮጵያ እናደርሳለን።', '告诉我们您买了什么，我们安排运到埃塞俄比亚。'],
   'Your order details': ['የትዕዛዝዎ ዝርዝር', '您的订单信息'],

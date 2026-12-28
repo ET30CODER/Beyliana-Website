@@ -1,9 +1,11 @@
 /* The guides in Amharic. Each slug is the same as the English guide in lib/posts.ts. */
+import { searchGuides } from '@/lib/searchGuides';
 import type { Section } from '@/lib/posts';
 
 export type LocalPost = { slug: string; title: string; excerpt: string; readTime: string; sections: Section[] };
 
 export const postsAm: LocalPost[] = [
+  ...searchGuides.map((guide) => ({ slug: guide.slug, ...guide.am })),
   {
     slug: 'how-to-import-from-china-to-ethiopia', readTime: 'የ6 ደቂቃ ንባብ',
     title: 'ከቻይና ዕቃ እንዴት ማስመጣት ይቻላል? ደረጃ በደረጃ መመሪያ',
@@ -19,6 +21,11 @@ export const postsAm: LocalPost[] = [
       { heading: '7. ባሕር ወይም አየር ይምረጡ', paragraphs: ['የባሕር መጓጓዣ ለከባድና ለትልቅ ትዕዛዝ ይስማማል። ዕቃው ጅቡቲ ይደርሳል፤ ብዙ ጊዜም ወደ ሞጆ ደረቅ ወደብ ይቀጥላል። ኮንቴይነር መሙላት ካልቻሉ መጋራት ይችላሉ። የአየር መጓጓዣ ለአስቸኳይ፣ ለቀላል ወይም ውድ ለሆነ ዕቃ ይስማማል።'] },
       { heading: '8. ቀረጥና ግብር ይክፈሉ', paragraphs: ['የጉምሩክ ቀረጥ እንደ HS ኮዱ 0%፣ 5%፣ 15%፣ 25% ወይም 35% ነው። አብዛኞቹ የንግድ ዕቃዎች 15% ቫትና 3% ቅድመ ግብር፣ እንዲሁም 10% ሱር ታክስ ወይም 3% የማኅበራዊ ልማት ቀረጥ ይከፍላሉ። አንዳንዶቹ ኤክሳይዝ ታክስም አለባቸው። ማስያችን እነዚህን በትክክለኛው ቅደም ተከተል ይደምራል።'] },
       { heading: '9. ከጉምሩክ አውጥተው ይረከቡ', paragraphs: ['ኮሜርሻል ኢንቮይስ፣ ፓኪንግ ሊስት፣ የመጓጓዣ ሰነድና የሥሪት አገር ምስክር ወረቀት ተመሳሳይ ስም፣ ክብደትና ብዛት ማሳየት አለባቸው። መርከቡ ከመድረሱ በፊት ቅጂዎቹን ለጉምሩክ አስተላላፊዎ ይላኩ።'] },
+      { heading: 'ስንት ያስከፍላል?', paragraphs: ['ዋጋውን የሚወስኑት አራት ነገሮች ናቸው፦ ዕቃው፣ መጓጓዣው፣ የገቢ ግብሩና የአገር ውስጥ ወጪ። በታኅሣሥ 2019 ዓ.ም. የተለመዱት መጠኖች እነዚህ ናቸው።'],
+        table: { head: ['የወጪው ክፍል', 'የተለመደ መጠን'], rows: [['የአየር ካርጎ፣ ከ100 ኪሎ በላይ', 'በኪሎ $4–$10'], ['የጋራ ኮንቴይነር', 'በCBM $220–$370'], ['ባለ 20 ጫማ ኮንቴይነር እስከ አዲስ አበባ', '$5,000–$7,800'], ['የማሽነሪና የሶላር ፓነል ግብር', '27% ያህል'], ['የስልክና የላፕቶፕ ግብር', '39% ያህል'], ['የሴራሚክና የፈርኒቸር ግብር', '74% ያህል']] },
+        links: [{ href: '/blog/shipping-cost-china-to-ethiopia', text: 'ሁሉንም የመጓጓዣ ዋጋዎች ይመልከቱ' }, { href: '/tools', text: 'የእርስዎን ዕቃ በብር ያስሉ' }] },
+      { heading: 'ያለ ፈቃድ ከቻይና ማስመጣት እችላለሁ?', paragraphs: ['ለሽያጭ የሚሆን ዕቃ የጸና ፈቃድ ያለው አስመጪ ያስፈልገዋል። የግል ዕቃ፣ ስጦታና ናሙና ሌላ ደንብና ገደብ አላቸው። መሸጥ ከፈለጉ የራስዎን ፈቃድ ያውጡ ወይም ፈቃድ ካለው ድርጅት ጋር ይሥሩ።'],
+        links: [{ href: '/blog/import-business-ethiopia', text: 'የአስመጪነት ንግድ እንዴት ይጀመራል?' }] },
       { heading: 'ስንት ጊዜ ይወስዳል?', paragraphs: ['ለምርት፣ ለምርመራ፣ ለመርከብ ቦታ መያዝ፣ ለባሕር ጉዞ፣ ለጅቡቲ፣ ለውስጥ መጓጓዣና ለጉምሩክ ሂደት ጊዜ ይስጡ። ለመጀመሪያው የባሕር ትዕዛዝ በሳምንታት ሳይሆን በወራት ያቅዱ። ዕቃው ከተዘጋጀ በኋላ አየር በጣም ይፈጥናል።'] },
     ],
   },

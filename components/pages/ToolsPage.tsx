@@ -39,7 +39,7 @@ export default function ToolsPage({ lang }: { lang: Lang }) {
               </tbody>
             </table>
           </div>
-          <p className="mt-6 flex flex-col gap-2 sm:flex-row sm:gap-7"><Link href={to('/blog/ethiopia-new-customs-tariff-2027', lang)} className={textLink}>{t('What changed in January 2027', lang)} ›</Link><Link href={to('/blog/ethiopian-customs-duty-reforms-2026', lang)} className={textLink}>{t('Understand the taxes', lang)} ›</Link></p>
+          <p className="mt-6 flex flex-col gap-2 sm:flex-row sm:gap-7"><Link href={to('/blog/ethiopia-new-customs-tariff-2027', lang)} className={textLink}>{t('What changed in January 2027', lang)} ›</Link><Link href={to('/blog/ethiopian-customs-duty-reforms-2026', lang)} className={textLink}>{t('Understand the taxes', lang)} ›</Link><Link href={to('/blog/shipping-cost-china-to-ethiopia', lang)} className={textLink}>{t('Shipping prices from China', lang)} ›</Link></p>
         </section>
 
         <section className="pb-24">

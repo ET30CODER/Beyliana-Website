@@ -1,12 +1,14 @@
+import Link from 'next/link';
 import PageHero from '@/components/PageHero';
 import RequestForm, { type RequestField } from '@/components/RequestForm';
 import { site } from '@/lib/site';
 import { t, pageMeta, translateFields } from '@/lib/i18n';
-import type { Lang } from '@/lib/i18n/routes';
+import { to, type Lang } from '@/lib/i18n/routes';
+import { textLink } from '@/lib/ui';
 
 const path = '/shipping-request';
-const title = 'Delivery From Your Supplier in China | Beyliana';
-const description = 'Already have a supplier in China? Beyliana can arrange delivery to Ethiopia.';
+const title = 'Shipping Agent From China to Ethiopia | Beyliana';
+const description = 'Already bought in China? We collect from your supplier, check the goods and ship them to Ethiopia by sea or air. Ask for a price to Addis Ababa or your city.';
 export const deliveryPageMeta = (lang: Lang) => pageMeta(path, lang, t(title, lang), t(description, lang));
 
 const fields: RequestField[] = [
@@ -52,6 +54,7 @@ export default function DeliveryPage({ lang }: { lang: Lang }) {
                 </li>
               ))}
             </ol>
+            <p className="mt-8"><Link href={to('/blog/shipping-cost-china-to-ethiopia', lang)} className={textLink}>{t('Shipping prices from China', lang)} ›</Link></p>
             <p className="mt-8 text-[#424245]">
               {t('Prefer email? Write to', lang)}{' '}
               <a href={`mailto:${site.email}`} className="font-semibold text-[#1d1d1f] underline break-all">{site.email}</a>

@@ -6,6 +6,7 @@ import { guides, translationDate } from '@/lib/guides';
 import { t, pageMeta } from '@/lib/i18n';
 import { htmlLang, to, type Lang } from '@/lib/i18n/routes';
 import { site, whatsappLink } from '@/lib/site';
+import { textLink } from '@/lib/ui';
 
 export function articlePageMeta(slug: string, lang: Lang) {
   const post = guides(lang).find((item) => item.slug === slug);
@@ -48,6 +49,17 @@ export default function ArticlePage({ slug, lang }: { slug: string; lang: Lang }
                   {section.bullets.map((text) => <li key={text}>{text}</li>)}
                 </ul>
               )}
+              {section.table && (
+                <div tabIndex={0} role="region" aria-label={section.heading} className="mt-5 overflow-x-auto rounded-2xl border border-gray-200">
+                  <table className="w-full text-left text-base sm:text-[17px]">
+                    <thead className="bg-[#f5f5f7] text-sm text-[#1d1d1f] sm:text-base"><tr>{section.table.head.map((cell) => <th key={cell} className="px-2.5 py-3 font-semibold first:pl-4 sm:px-4">{cell}</th>)}</tr></thead>
+                    <tbody className="divide-y divide-gray-200">
+                      {section.table.rows.map((row) => <tr key={row[0]}>{row.map((cell, n) => <td key={n} className={`px-2.5 py-3.5 first:pl-4 sm:px-4 ${n ? 'font-semibold text-[#1d1d1f]' : 'text-[#424245]'}`}>{cell}</td>)}</tr>)}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+              {section.links && <p className="mt-5 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:gap-x-7">{section.links.map((link) => <Link key={link.href} href={to(link.href, lang)} className={textLink}>{link.text} ›</Link>)}</p>}
             </section>
           ))}
           {post.sources && (

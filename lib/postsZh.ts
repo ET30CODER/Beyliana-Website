@@ -1,7 +1,9 @@
 /* The guides in Chinese. Each slug is the same as the English guide in lib/posts.ts. */
+import { searchGuides } from '@/lib/searchGuides';
 import type { LocalPost } from '@/lib/postsAm';
 
 export const postsZh: LocalPost[] = [
+  ...searchGuides.map((guide) => ({ slug: guide.slug, ...guide.zh })),
   {
     slug: 'how-to-import-from-china-to-ethiopia', readTime: '阅读约 6 分钟',
     title: '如何从中国进口到埃塞俄比亚：分步指南（2026）',
@@ -17,6 +19,11 @@ export const postsZh: LocalPost[] = [
       { heading: '7. 选择海运或空运', paragraphs: ['海运适合重货和大订单。货物到吉布提后通常继续运往 Modjo 陆港。装不满一柜可以拼箱。空运适合急货、轻货或高值货物。'] },
       { heading: '8. 缴纳关税和税费', paragraphs: ['根据 HS 编码，关税为 0%、5%、15%、25% 或 35%。多数商业货物还需缴纳 15% 增值税和 3% 预扣税，以及 10% 附加税或 3% 社会福利税。部分产品还有消费税。我们的计算器会按正确顺序相加。'] },
       { heading: '9. 清关并交货', paragraphs: ['商业发票、装箱单、运输单据和原产地证上的名称、重量和数量必须一致。请在船到港前把副本发给清关代理。'] },
+      { heading: '需要多少费用？', paragraphs: ['价格由四部分构成：货物、运输、进口税和当地费用。以下是 2026 年 12 月的常见数字。'],
+        table: { head: ['费用部分', '常见金额'], rows: [['空运，100 公斤以上', '每公斤 $4–$10'], ['拼箱', '每立方米 $220–$370'], ['20 尺柜到亚的斯亚贝巴', '$5,000–$7,800'], ['机械和太阳能板的进口税费', '约 27%'], ['手机和笔记本电脑的进口税费', '约 39%'], ['瓷砖和家具的进口税费', '约 74%']] },
+        links: [{ href: '/blog/shipping-cost-china-to-ethiopia', text: '全部运输价格' }, { href: '/tools', text: '用比尔计算您的产品' }] },
+      { heading: '没有许可证可以从中国进口吗？', paragraphs: ['用于销售的货物需要持有有效许可证的进口商。个人物品、礼品和样品适用其他规定并有限额。如果要销售，请办理自己的许可证，或与持证公司合作。'],
+        links: [{ href: '/blog/import-business-ethiopia', text: '如何开展进口业务' }] },
       { heading: '需要多长时间？', paragraphs: ['请为生产、验货、订舱、海运、吉布提中转、内陆运输和清关预留时间。第一次海运订单请按月而不是按周规划。货物备好后空运快得多。'] },
     ],
   },

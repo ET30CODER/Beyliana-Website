@@ -15,6 +15,9 @@ const special: Record<string, string> = {
 
 /* The other guides, at /am/blog/... and /zh/blog/... Texts: lib/postsAm.ts and lib/postsZh.ts. */
 export const guideSlugs = [
+  'shipping-cost-china-to-ethiopia',
+  'import-business-ethiopia',
+  'what-ethiopia-imports-from-china',
   'how-to-verify-chinese-supplier',
   'exw-fob-cif-ddp-explained',
   'ethiopia-import-permits-certificates',
