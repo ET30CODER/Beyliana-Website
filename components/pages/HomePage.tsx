@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Container from '@/components/Container';
 import Icon from '@/components/Icon';
+import JsonLd from '@/components/JsonLd';
 import { products } from '@/lib/products';
 import { site, whatsappLink } from '@/lib/site';
 import { t, pageMeta } from '@/lib/i18n';
@@ -22,6 +23,8 @@ const steps = [
 export default function HomePage({ lang }: { lang: Lang }) {
   return (
     <>
+      {/* The name Google shows above our results. It is read from the English home page. */}
+      {lang === 'en' && <JsonLd data={{ '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${site.url}/#website`, name: 'Beyliana', alternateName: ['Beyliana Trading', 'beyliana.com'], url: `${site.url}/`, publisher: { '@id': `${site.url}/#organization` } }} />}
       <section className="isolate overflow-hidden bg-[#0a1020] bg-[radial-gradient(ellipse_at_70%_60%,#24365c,#0a1020_65%)] text-white">
         <div className="mx-auto grid max-w-6xl items-center gap-6 px-5 pb-10 pt-14 sm:px-8 md:pt-20 lg:min-h-[640px] lg:grid-cols-[1.05fr_1fr] lg:py-16">
           <div className="text-center lg:text-left">

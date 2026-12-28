@@ -20,7 +20,7 @@ export function pageMeta(path: string, lang: Lang, title: string, description: s
   for (const item of langs) { const url = translated(path, item); if (url) languages[htmlLang[item]] = url; }
   if (Object.keys(languages).length > 1) languages['x-default'] = path;
   const url = translated(path, lang) ?? path;
-  return { title, description, alternates: { canonical: url, languages }, openGraph: { title, description, url, images: ['/images/share-card.png'] } };
+  return { title, description, alternates: { canonical: url, languages }, openGraph: { siteName: 'Beyliana', title, description, url, images: ['/images/share-card.png'] } };
 }
 
 export const translateFields = (fields: RequestField[], lang: Lang): RequestField[] => fields.map((field) => ({
