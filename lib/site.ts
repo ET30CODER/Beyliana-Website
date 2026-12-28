@@ -4,8 +4,8 @@
 export const site = {
   name: 'Beyliana',
   legalName: 'Yiwu Beyliana Trading Company Limited',
-  // Change this when a custom domain (e.g. https://beyliana.com) is connected.
-  url: 'https://beyliana-website.vercel.app',
+  // The one place the public address is set. next.config.ts sends the old vercel.app address here.
+  url: 'https://beyliana.com',
   email: 'BeylianaTrading@gmail.com',
   phoneDisplay: '+86 152 5899 4802',
   whatsappNumber: '8615258994802',
