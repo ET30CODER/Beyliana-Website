@@ -10,7 +10,7 @@ const src = (photo: Photo) => `/images/real/${photo.file}-${photo.large ? 960 : 
 const pageImages: Record<string, string[]> = {
   '': ['/images/share-card.png', '/images/beyliana-import-sourcing-logo.svg', ...[photos.bales, photos.crates, photos.loading, photos.tubes].map(src)],
   '/sourcing/electric-vehicles': ['/images/byd-atto3-hero.webp'],
-  '/about-us': [src(photos.office), src(photos.team)],
+  '/about-us': [src(photos.office), src(photos.crates)],
   '/shipping-request': [src(photos.bales)],
   ...Object.fromEntries(Object.entries(productPhotos).filter(([slug]) => slug !== 'electric-vehicles').map(([slug, list]) => [`/sourcing/${slug}`, list.map(src)])),
 };
