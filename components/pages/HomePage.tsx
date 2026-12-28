@@ -23,7 +23,6 @@ const work = [
   { photo: photos.loading, text: 'Loading a container' },
   { photo: photos.tubes, text: 'Steel in the warehouse' },
   { photo: photos.jewellery, text: 'Choosing in Yiwu' },
-  { photo: photos.decorations, text: 'At a trade fair' },
 ];
 
 const steps = [
@@ -85,16 +84,15 @@ export default function HomePage({ lang }: { lang: Lang }) {
         </div>
       </section>
 
-      <section className="pt-20 md:pt-28">
-        <div className={wrap}>
-          <h2 className={h2}>{t('From our work', lang)}</h2>
-          <p className="mt-3 text-lg text-[#424245] md:text-[21px]">{t('Real photos. Real goods.', lang)}</p>
-        </div>
-        <ul tabIndex={0} aria-label={t('From our work', lang)} className="strip mt-10 flex snap-x gap-4 overflow-x-auto pb-4">
-          {work.map((item) => (
-            <li key={item.text} className="w-[72vw] max-w-[300px] flex-shrink-0 snap-start">
-              <Photo photo={item.photo} lang={lang} sizes="300px" className="aspect-[4/5] w-full rounded-3xl" />
-              <p className="mt-3 text-[17px] font-medium text-[#1d1d1f]">{t(item.text, lang)}</p>
+      <section className={`${wrap} pt-20 md:pt-28`}>
+        <h2 className={h2}>{t('From our work', lang)}</h2>
+        <p className="mt-3 text-lg text-[#424245] md:text-[21px]">{t('Real photos. Real goods.', lang)}</p>
+        {/* One large photo and four small ones. Everything is visible, nothing scrolls sideways. */}
+        <ul className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
+          {work.map((item, i) => (
+            <li key={item.text} className={`relative aspect-square overflow-hidden rounded-2xl md:rounded-3xl ${i ? '' : 'col-span-2 md:row-span-2'}`}>
+              <Photo photo={item.photo} lang={lang} sizes={i ? '(min-width: 768px) 270px, 45vw' : '(min-width: 768px) 560px, 90vw'} className="h-full w-full" />
+              <p className={`absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent px-4 pb-3 pt-12 font-medium text-white ${i ? 'text-[15px] leading-snug' : 'text-lg md:px-6 md:pb-5 md:text-xl'}`}>{t(item.text, lang)}</p>
             </li>
           ))}
         </ul>

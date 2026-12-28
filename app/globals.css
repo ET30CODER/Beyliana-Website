@@ -97,10 +97,6 @@ h1, h2, h3 { text-wrap: balance; }
 
 @media (prefers-reduced-motion: reduce) { .box-stage *, .box-stage { animation: none !important; transition: none !important; } .box-crane { display: none; } }
 
-/* Photo strip that starts in line with the text above it and runs to the edge of the screen. */
-.strip { --edge: max(1.25rem, calc((100vw - 72rem) / 2 + 2rem)); padding-inline: var(--edge); scroll-padding-inline: var(--edge); }
-@media (min-width: 640px) { .strip { --edge: max(2rem, calc((100vw - 72rem) / 2 + 2rem)); } }
-
 /* Amharic and Chinese letters need more room between lines and no tight spacing. */
 :lang(am) :is(h1, h2, h3), :lang(zh) :is(h1, h2, h3) { letter-spacing: 0; }
 :lang(am) h1 { line-height: 1.25; }
