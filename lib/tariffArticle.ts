@@ -1,3 +1,4 @@
+import type { Lang } from '@/lib/i18n/routes';
 import { taxes, USD_TO_ETB } from '@/lib/landed';
 
 const short = (value: number) => Math.round(value / 1000).toLocaleString('en-US');
@@ -15,10 +16,10 @@ export type Block = { h: string; p?: string[]; ul?: string[]; table?: { head: st
 export type TariffText = {
   title: string; meta: string; subtitle: string; byline: string; searchTitle: string;
   pdfTitle: string; pdfText: string; blocks: Block[]; faqTitle: string; faqs: { q: string; a: string }[];
-  askTitle: string; askText: string; wa: string; waMessage: string; wechatTitle: string; wechatText: string; calc: string; sources: string; other: { href: string; text: string };
+  askTitle: string; askText: string; wa: string; waMessage: string; wechatTitle: string; wechatText: string; calc: string; sources: string;
 };
 
-export const tariffText: Record<'en' | 'am', TariffText> = {
+export const tariffText: Record<Lang, TariffText> = {
   en: {
     title: 'New Customs Tariff in Ethiopia: What Importers Pay From January 2027',
     meta: 'Search your product and see the new customs duty in Ethiopia from January 2027: machines, solar, electric and hybrid cars, steel, plastic, washing machines.',
@@ -56,7 +57,6 @@ export const tariffText: Record<'en' | 'am', TariffText> = {
     ],
     askTitle: 'Not sure about your product?', askText: 'Send a photo. We will help you find the right code, and a good supplier in China.', wa: 'Ask on WhatsApp', waMessage: 'Hi Beyliana, I read about the new customs tariff. My product is: ',
     wechatTitle: 'Scan with WeChat', wechatText: 'On a phone: save this code, open WeChat, tap Scan and choose it from your photos.', calc: 'Calculate your full cost in birr', sources: 'Sources',
-    other: { href: '/am/customs-tariff-2027', text: 'በአማርኛ ያንብቡ ›' },
   },
   am: {
     title: 'አዲሱ የኢትዮጵያ የጉምሩክ ታሪፍ 2019፦ ለዕቃዎ ስንት ይከፍላሉ?',
@@ -91,10 +91,48 @@ export const tariffText: Record<'en' | 'am', TariffText> = {
       { q: 'ቫት ወይም ሱር ታክስ ተቀይሯል?', a: 'አልተቀየረም። በደብዳቤው ያሉት መጠኖች የጉምሩክ ቀረጥ ናቸው። ቫት የሚሰላው ከቀረጥ በኋላ ስለሆነ፣ ቀረጡ ሲጨምር ቫቱም ይጨምራል።' },
       { q: 'ዕቃዬ በደብዳቤው ውስጥ የለም። ስንት እከፍላለሁ?', a: 'ደብዳቤው አይቀይረውም። በነባሩ የታሪፍ መጽሐፍ ያለው መጠን ይቀጥላል።' },
       { q: 'የኢንቨስትመንት ፈቃድ አለኝ። ለማሽን 5% እከፍላለሁ?', a: 'ኢንቨስተሮች ለካፒታል ዕቃዎች የተለየ የቀረጥ ነፃ መብት ሊኖራቸው ይችላል። ደብዳቤው አንዳንድ ዕቃዎችን “Classified List” ከሚለው ዝርዝር ወደ መደበኛው ዝርዝር አዛውሯል። ዕቃው ከመጫኑ በፊት የኢትዮጵያ ኢንቨስትመንት ኮሚሽንን ወይም የጉምሩክ አስተላላፊዎን ይጠይቁ።' },
+      { q: 'ሙሉውን ደብዳቤ የት ማየት እችላለሁ?', a: 'ከገንዘብ ሚኒስቴር ለገቢዎች ሚኒስቴርና ለጉምሩክ ኮሚሽን የተጻፈ ባለ 35 ገጽ ደብዳቤ ነው፤ ቁጥሩ J/26/19 ነው። በዚህ ገጽ ያለው የመፈለጊያ ሳጥን በውስጡ ያሉትን HS ኮዶች በሙሉ ይሸፍናል።' },
     ],
     askTitle: 'ስለ ዕቃዎ እርግጠኛ አይደሉም?', askText: 'ፎቶ ይላኩልን። ትክክለኛውን ኮድና በቻይና ጥሩ አቅራቢ እንዲያገኙ እንረዳዎታለን።', wa: 'በዋትስአፕ ይጠይቁን', waMessage: 'ሰላም Beyliana፣ ስለ አዲሱ የጉምሩክ ታሪፍ አንብቤያለሁ። የእኔ ዕቃ፦ ',
     wechatTitle: 'በዊቻት ስካን ያድርጉ', wechatText: 'በስልክ ላይ ከሆኑ፦ ይህን ኮድ ያስቀምጡ፣ ዊቻትን ይክፈቱ፣ Scan የሚለውን ይንኩና ከፎቶዎችዎ ይምረጡት።', calc: 'ጠቅላላ ወጪዎን በብር ያስሉ', sources: 'ምንጮች',
-    other: { href: '/blog/ethiopia-new-customs-tariff-2027', text: 'Read in English ›' },
+  },
+  zh: {
+    title: '埃塞俄比亚新关税：2027 年 1 月起进口商要交多少？',
+    meta: '搜索您的产品，查看 2027 年 1 月起埃塞俄比亚的新关税：机械、太阳能、电动汽车和混合动力车、钢材、塑料和洗衣机。',
+    subtitle: '搜索产品，查看新税率。财政部信函中的全部 614 个 HS 编码，用简单的语言说明。',
+    byline: 'Beyliana 团队。更新于 2026 年 12 月 28 日。',
+    searchTitle: '我的产品要交多少税？',
+    pdfTitle: '下载简短版', pdfText: '共两页，免费，方便在微信、Telegram 和 WhatsApp 上分享。',
+    blocks: [
+      { h: '简短回答', p: ['2026 年 12 月 22 日（埃塞俄比亚历 2019 年 Tahsas 月 13 日），财政部签署了新的关税税率，2027 年 1 月初开始实施。目的是支持在埃塞俄比亚境内生产和组装的企业。用于本地生产的机械和材料税率低，制成品税率较高。'],
+        table: { head: ['产品', '新关税'], rows: [['许多工厂和建筑机械', '5%'], ['太阳能板、太阳能逆变器和太阳能电池', '5%'], ['电动汽车，全新', '15%'], ['电动汽车，二手', '25%'], ['混合动力车，全新或二手', '35%'], ['洗衣机', '25%'], ['热轧钢卷', '5%'], ['未印刷的塑料薄膜卷', '5%'], ['电脑显示器、键盘和硬盘', '5%']] } },
+      { h: '新税率何时开始？', p: ['信函签署后十个工作日。按我们的计算约为 2027 年 1 月 6 日。确切日期请向报关行确认。', '关键是海关接受申报的日期，而不是您向供应商付款或船离开中国的日期。如果货物现在在海上，请按新税率规划。'] },
+      { h: '以比尔计算的实例', p: [`关税只是一部分。最后一列包括增值税、预扣税，以及社会福利税或附加税。汇率：1 美元兑 ${USD_TO_ETB} 比尔。“价值”指货物加运费和保险。`],
+        table: { head: ['产品', '价值', '关税', '全部税费（比尔）'], rows: [['一台挖掘机', digger.cif, '5%', digger.birr], ['100 块太阳能板', panels.cif, '5%', panels.birr], ['一辆全新电动汽车', car.cif, '15%', car.birr], ['一批洗衣机', washer.cif, '25%', washer.birr]] } },
+      { h: '到底改变了什么？', p: ['信函只列出新税率，没有列出旧税率。因此对“全部上涨”或“全部下降”的说法要谨慎。以下是我们能够比较的部分：'], ul: ['电动汽车：新车没有变化。整车 15%、SKD 套件 5%、CKD 套件免税，此前已经实行。', '太阳能板、挖掘机、装载机和推土机：我们 12 月初查看的公开税率表显示为 0%，新税率为 5%。', '食糖：此前的消费税豁免已经结束。', '仅用于把燃油车改装为液化气 (LPG) 的货物：经工业部批准，免关税和一切税费。'] },
+      { h: '汽车：我的车适用哪个税率？', p: ['看车辆靠什么驱动、怎样充电，这决定税率。'], table: { head: ['车辆类型', '全新整车', '二手'], rows: [['只有电池，没有发动机。例如比亚迪海鸥、元 PLUS (Atto 3)', '15%', '25%'], ['电机驱动，小发动机只给电池充电（增程式）', '25%', '35%'], ['混合动力或插电混动：发动机和电机都能驱动', '35%', '35%']] } },
+      { h: '有税率不等于允许进口', p: ['汽油车和柴油车仍不允许进口。信函列出了混合动力车的税率，但这不代表您的混动车一定能进口。付款前请取得海关的书面答复。'] },
+      { h: 'SKD 和 CKD：为什么套件交得少', p: ['CKD 指产品完全拆散运来，SKD 指部分组装好运来，两者都由埃塞俄比亚本地企业组装。这是信函最重要的信息：在这里组装，少交税。'], table: { head: ['产品', 'CKD', 'SKD', '成品'], rows: [['电动汽车', '免税', '5%', '15%'], ['增程式电动车', '5%', '15%', '25%'], ['混合动力车', '15%', '25%', '35%'], ['洗衣机', '5%', '15%', '25%']] } },
+      { h: '钢材：形状决定税率', p: ['钢材最容易出错。同样的金属，税率可能是 5%，也可能是 35%。'], ul: ['热轧卷：5%。同样的钢切成板：15%', '冷轧卷：15%。切成板：25%', 'U、I、H、L 和 T 型钢：25%', '钢丝：25%', '镀锌、镀锡或涂漆的窄扁钢：35%', '直条螺纹钢不在此信中'] },
+      { h: '塑料卷材和包装', p: ['这里印刷与否很重要。供本地包装厂使用的未印刷薄膜卷为 5%，已印刷的属于 35% 一类。'], ul: ['未印刷薄膜卷：5%', '大型篷布卷：15%', '喷绘布和不干胶卷：25%', '其他片材、胶带和已印刷薄膜：35%', '药瓶：免税。其他塑料瓶：35%'] },
+      { h: '从关税到税费合计', p: ['用此表快速估算，适用于没有消费税的一般货物。汽车可能不同。'], table: { head: ['关税', '全部税费合计'], rows: [['免税', '约 21%'], ['5%', '约 27%'], ['15%', '约 39%'], ['25%', '约 61%'], ['35%', '约 74%']] } },
+      { h: '现在该做什么', ul: ['在上方搜索产品，记下八位 HS 编码。', '请报关行确认该编码是否适合您的货物。', '如果货物在途，请重新计算售价。', '如果供应商可以按卷状、未印刷或散件发货，请比较总成本。', '不要为了低税率而更改发票上的品名。海关会查验货物，错误的描述可能导致货物被扣。'] },
+    ],
+    faqTitle: '常见问题',
+    faqs: [
+      { q: '埃塞俄比亚新关税何时开始？', a: '2026 年 12 月 22 日之后十个工作日，即 2027 年 1 月初。适用于该日之后海关接受的申报。' },
+      { q: '我的货已经在路上，按旧税率还是新税率？', a: '取决于海关接受申报的日期。如果在实施日之后，即使您早已付款给供应商，也适用新税率。' },
+      { q: '现在电动汽车的关税是多少？', a: '全新整车关税为 15%，二手车为 25%。加上增值税和其他税费，全新电动汽车约为含运费价值的 39%。' },
+      { q: '混合动力车的关税是多少？', a: '全新和二手的混合动力整车均为 35%。订购前请向海关确认车辆可以进口。' },
+      { q: '太阳能板在埃塞俄比亚还免关税吗？', a: '不再免税。新信函中太阳能板关税为 5%，太阳能系统专用逆变器和电池也是 5%。加上其他税费合计约 27%。' },
+      { q: '手机、服装、瓷砖或家具的税有变化吗？', a: '此信没有改变。手机和笔记本电脑仍为 15%，瓷砖、家具和多数服装仍为 35%。' },
+      { q: '信函改变了增值税或附加税吗？', a: '没有。信中的税率是关税。增值税、预扣税、附加税和社会福利税按各自规定执行。由于增值税在关税之后计算，关税越高，增值税也越高。' },
+      { q: '我的产品不在信中，该交多少？', a: '那么此信没有改变它，继续适用现行税则中的税率。' },
+      { q: '我有投资许可，机械还要交 5% 吗？', a: '投资者对资本货物可能另有免税权利。信函还把部分产品从特别的 Classified List 移到普通清单。发货前请咨询埃塞俄比亚投资委员会或报关行。' },
+      { q: '在哪里可以看到完整信函？', a: '这是财政部致税务部和海关委员会的 35 页信函，编号 J/26/19。本页的搜索框涵盖其中全部 HS 编码。' },
+    ],
+    askTitle: '不确定您的产品？', askText: '发一张照片，我们帮您找到正确的编码，以及中国的好供应商。', wa: '通过 WhatsApp 咨询', waMessage: '您好 Beyliana，我看了新关税的文章。我的产品是：',
+    wechatTitle: '微信扫一扫', wechatText: '手机用户：保存此二维码，打开微信，点“扫一扫”，从相册中选择。', calc: '用比尔计算总成本', sources: '资料来源',
   },
 };
 

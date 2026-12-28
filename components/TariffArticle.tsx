@@ -2,6 +2,7 @@ import Link from 'next/link';
 import JsonLd from '@/components/JsonLd';
 import PageHero from '@/components/PageHero';
 import TariffSearch from '@/components/TariffSearch';
+import { htmlLang, to, type Lang } from '@/lib/i18n/routes';
 import { site, whatsappLink } from '@/lib/site';
 import { tariffSources, tariffText } from '@/lib/tariffArticle';
 import { buttonWhatsApp, textLink } from '@/lib/ui';
@@ -13,16 +14,16 @@ const pdfs = [
 ];
 const heading = 'text-2xl font-semibold tracking-tight text-[#1d1d1f] md:text-3xl';
 
-export default function TariffArticle({ lang, path }: { lang: 'en' | 'am'; path: string }) {
+export default function TariffArticle({ lang, path }: { lang: Lang; path: string }) {
   const t = tariffText[lang];
-  const body = lang === 'am' ? 'leading-loose' : 'leading-relaxed';
+  const body = 'leading-relaxed';
   return (
-    <article lang={lang}>
-      <JsonLd data={{ '@context': 'https://schema.org', '@type': 'BlogPosting', headline: t.title, description: t.meta, inLanguage: lang, datePublished: '2026-12-27', dateModified: '2026-12-27', author: { '@id': `${site.url}/#organization` }, publisher: { '@id': `${site.url}/#organization` }, image: `${site.url}/images/share-card.png`, mainEntityOfPage: `${site.url}${path}` }} />
-      <JsonLd data={{ '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: lang, mainEntity: t.faqs.map((item) => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } })) }} />
+    <article>
+      <JsonLd data={{ '@context': 'https://schema.org', '@type': 'BlogPosting', headline: t.title, description: t.meta, inLanguage: htmlLang[lang], datePublished: '2026-12-27', dateModified: '2026-12-27', author: { '@id': `${site.url}/#organization` }, publisher: { '@id': `${site.url}/#organization` }, image: `${site.url}/images/share-card.png`, mainEntityOfPage: `${site.url}${path}` }} />
+      <JsonLd data={{ '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: htmlLang[lang], mainEntity: t.faqs.map((item) => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } })) }} />
       <PageHero title={t.title} subtitle={t.subtitle} />
       <div className="mx-auto max-w-3xl px-5 pb-24 sm:px-8">
-        <p className="mb-10 flex flex-wrap justify-between gap-3 border-b border-gray-200 pb-5 text-[#5f5f64]"><span>{t.byline}</span><Link href={t.other.href} lang={lang === 'am' ? 'en' : 'am'} className="font-medium text-[#0B4AB3] hover:underline">{t.other.text}</Link></p>
+        <p className="mb-10 border-b border-gray-200 pb-5 text-[#5f5f64]">{t.byline}</p>
 
         <section id="search" className="scroll-mt-24">
           <h2 className={`${heading} mb-5`}>{t.searchTitle}</h2>
@@ -54,7 +55,7 @@ export default function TariffArticle({ lang, path }: { lang: 'en' | 'am'; path:
             )}
           </section>
         ))}
-        <p className="mt-10"><Link href={lang === 'am' ? '/am/calculator' : '/tools'} className={textLink}>{t.calc} ›</Link></p>
+        <p className="mt-10"><Link href={to('/tools', lang)} className={textLink}>{t.calc} ›</Link></p>
 
         <section className="mt-14">
           <h2 className={heading}>{t.faqTitle}</h2>

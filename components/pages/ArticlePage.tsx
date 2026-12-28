@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import JsonLd from '@/components/JsonLd';
 import PageHero from '@/components/PageHero';
-import { amharicDate, guides } from '@/lib/guides';
+import { guides, translationDate } from '@/lib/guides';
 import { t, pageMeta } from '@/lib/i18n';
 import { htmlLang, to, type Lang } from '@/lib/i18n/routes';
 import { site, whatsappLink } from '@/lib/site';
@@ -18,7 +18,8 @@ export default function ArticlePage({ slug, lang }: { slug: string; lang: Lang }
   const post = guides(lang).find((item) => item.slug === slug);
   if (!post) notFound();
   const here = to(`/blog/${slug}`, lang);
-  const date = lang === 'am' ? amharicDate : { iso: new Date(`${post.date} 12:00 UTC`).toISOString().slice(0, 10), text: post.date };
+  const date = lang !== 'en' ? translationDate[lang] : { iso: new Date(`${post.date} 12:00 UTC`).toISOString().slice(0, 10), text: post.date };
+  const byline = lang === 'en' ? `${post.author}, ${date.text}. ${post.readTime}.` : lang === 'am' ? `${t('Beyliana Team', lang)}፣ ${date.text} ${post.readTime}` : `${t('Beyliana Team', lang)}，${date.text}。${post.readTime}。`;
 
   return (
     <div>
@@ -30,14 +31,15 @@ export default function ArticlePage({ slug, lang }: { slug: string; lang: Lang }
 
       <article className="pb-24">
         <div className="mx-auto max-w-3xl px-5 sm:px-8">
-          <p className="mb-10 border-b border-gray-200 pb-5 text-[#5f5f64]">{lang === 'en' ? post.author : t('Beyliana Team', lang)}{lang === 'am' ? '፣' : ','} {date.text}{lang === 'am' ? '' : '.'} {post.readTime}{lang === 'am' ? '' : '.'}</p>
+          <p className="mb-10 border-b border-gray-200 pb-5 text-[#5f5f64]">{byline}</p>
 
-          {post.html && (
-            <div dangerouslySetInnerHTML={{ __html: post.html }} />
-          )}
-          {post.sections?.map((section) => (
+          {post.sections?.map((section, i) => (
             <section key={section.heading} className="mb-10">
               <h2 className="text-2xl md:text-3xl font-semibold text-[#1d1d1f] mb-4">{section.heading}</h2>
+              {section.image && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={section.image.src} alt={section.image.alt} width={800} height={450} loading={i ? 'lazy' : 'eager'} fetchPriority={i ? 'auto' : 'high'} className="mb-5 aspect-video w-full rounded-2xl object-cover" />
+              )}
               {section.paragraphs?.map((text) => (
                 <p key={text} className="text-[19px] leading-relaxed text-[#424245] mb-4">{text}</p>
               ))}

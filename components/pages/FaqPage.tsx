@@ -2,8 +2,8 @@ import Link from 'next/link';
 import JsonLd from '@/components/JsonLd';
 import PageHero from '@/components/PageHero';
 import { faqGroups, faqSources } from '@/lib/faqs';
-import { faqGroupsAm, type LocalFaqGroup as Group } from '@/lib/faqsAm';
-import { faqGroupsZh } from '@/lib/faqsZh';
+import { faqsAm } from '@/lib/faqsAm';
+import { faqsZh } from '@/lib/faqsZh';
 import { t, pageMeta } from '@/lib/i18n';
 import { htmlLang, to, type Lang } from '@/lib/i18n/routes';
 import { whatsappLink } from '@/lib/site';
@@ -12,10 +12,27 @@ const title = 'Importing From China to Ethiopia: FAQ (2026) | Beyliana';
 const description = 'Clear answers on importing from China to Ethiopia: import licence, Alibaba and 1688, bank payment, import tax, electric car prices, permits and delivery.';
 export const faqPageMeta = (lang: Lang) => pageMeta('/faq', lang, t(title, lang), t(description, lang));
 
+/* The same questions in every language. The build stops when one is missing. */
+function translatedFaqs(lang: Lang) {
+  const local = lang === 'am' ? faqsAm : lang === 'zh' ? faqsZh : null;
+  return faqGroups.map((group, g) => {
+    if (local && local[g]?.items.length !== group.questions.length) throw new Error(`Questions missing in ${lang}: ${group.title}`);
+    return {
+      id: group.id, title: local ? local[g].title : group.title,
+      items: group.questions.map((item, i) => {
+        const [q, a, text] = local ? local[g].items[i] : [item.q, item.a, item.link?.text];
+        if (item.link && !text) throw new Error(`Link text missing in ${lang}: ${q}`);
+        // Keep the English question as the address (#...), so shared links work in every language.
+        return { key: slug(item.q), q, a, link: item.link && text ? { href: to(item.link.href, lang), text } : undefined };
+      }),
+    };
+  });
+}
+
 const slug = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 export default function FaqPage({ lang }: { lang: Lang }) {
-  const groups: Group[] = lang === 'am' ? faqGroupsAm : lang === 'zh' ? faqGroupsZh : faqGroups.map((group) => ({ id: group.id, title: group.title, items: group.questions }));
+  const groups = translatedFaqs(lang);
   return (
     <>
       <JsonLd data={{ '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: htmlLang[lang], dateModified: '2026-12-27', mainEntity: groups.flatMap((group) => group.items.map((item) => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } }))) }} />
@@ -36,7 +53,7 @@ export default function FaqPage({ lang }: { lang: Lang }) {
               <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-[#1d1d1f] mb-5">{group.title}</h2>
               <div className="divide-y divide-gray-200 border-y border-gray-200">
                 {group.items.map((item) => (
-                  <details key={item.q} id={slug(item.q) || undefined} className="group scroll-mt-24">
+                  <details key={item.q} id={item.key} className="group scroll-mt-24">
                     <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 [&::-webkit-details-marker]:hidden">
                       <h3 className="text-lg font-semibold text-[#1d1d1f] group-hover:text-[#C93C0A]">{item.q}</h3>
                       <svg aria-hidden="true" className="h-5 w-5 flex-shrink-0 text-[#C93C0A] transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>

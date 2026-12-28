@@ -35,7 +35,7 @@ export default function Footer({ lang }: { lang: Lang }) {
         </div>
         <div className="mt-10 flex flex-wrap justify-between gap-x-8 gap-y-2 border-t border-gray-300 pt-6 text-sm">
           <p className="py-1.5">© 2026 {site.legalName}</p>
-          <p className="flex gap-6"><Link href="/privacy" className={item}>{t('Privacy', lang)}</Link><Link href="/terms" className={item}>{t('Terms', lang)}</Link></p>
+          <p className="flex gap-6"><Link href={to('/privacy', lang)} className={item}>{t('Privacy', lang)}</Link><Link href={to('/terms', lang)} className={item}>{t('Terms', lang)}</Link></p>
         </div>
       </div>
     </footer>

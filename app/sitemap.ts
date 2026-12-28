@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { htmlLang, langs, translated, type Lang } from '@/lib/i18n/routes';
-import { posts } from '@/lib/posts';
+import { posts, type Post } from '@/lib/posts';
 import { products } from '@/lib/products';
 import { site } from '@/lib/site';
 
@@ -11,7 +11,7 @@ const pageImages: Record<string, string[]> = {
 };
 
 const images = (list: string[] = []) => (list.length ? { images: list.map((src) => `${site.url}${src}`) } : {});
-const inHtml = (html = '') => [...new Set([...html.matchAll(/<img src="([^"]+)"/g)].map((match) => match[1]))];
+const inPost = (post: Post) => (post.sections ?? []).flatMap((section) => (section.image ? [section.image.src] : []));
 
 /* Each page with its other languages, so search engines show people the right one. */
 function entry(path: string, lang: Lang, lastModified: string | Date, pictures: string[] = []) {
@@ -23,14 +23,15 @@ function entry(path: string, lang: Lang, lastModified: string | Date, pictures: 
 const full = (path: string) => `${site.url}${path === '/' ? '' : path}`;
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pages = ['', '/sourcing', ...products.map((item) => `/sourcing/${item.slug}`), '/tools', '/blog', '/faq', '/about-us', '/contact', '/quote', '/shipping-request'];
+  const pages = ['', '/sourcing', ...products.map((item) => `/sourcing/${item.slug}`), '/tools', '/blog', '/faq', '/about-us', '/contact', '/quote', '/shipping-request', '/privacy', '/terms'];
   const downloads = ['english', 'amharic', 'chinese'].map((lang) => `/downloads/beyliana-customs-tariff-2027-${lang}.pdf`);
   return [
     ...langs.flatMap((lang) => pages.flatMap((path) => entry(path, lang, site.updated, pageImages[path]))),
     ...posts.flatMap((post) => [
-      ...entry(`/blog/${post.slug}`, 'en', new Date(`${post.date} 12:00 UTC`), inHtml(post.html)),
-      ...entry(`/blog/${post.slug}`, 'am', site.updated),
+      ...entry(`/blog/${post.slug}`, 'en', new Date(`${post.date} 12:00 UTC`), inPost(post)),
+      ...entry(`/blog/${post.slug}`, 'am', site.updated, inPost(post)),
+      ...entry(`/blog/${post.slug}`, 'zh', site.updated, inPost(post)),
     ]),
-    ...['/privacy', '/terms', ...downloads].map((path) => ({ url: full(path), lastModified: site.updated })),
+    ...downloads.map((path) => ({ url: full(path), lastModified: site.updated })),
   ];
 }

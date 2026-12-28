@@ -1,6 +1,6 @@
 import { evArticle } from '@/lib/evArticle';
 
-export type Section = { heading: string; paragraphs?: string[]; bullets?: string[] };
+export type Section = { heading: string; paragraphs?: string[]; bullets?: string[]; image?: { src: string; alt: string } };
 
 export type Post = {
   slug: string;
@@ -15,7 +15,6 @@ export type Post = {
   icon: string;
   featured?: boolean;
   ownPage?: boolean; // has its own file in app/blog, so the shared template skips it
-  html?: string;
   sections?: Section[];
   sources?: { label: string; url: string }[];
 };
@@ -143,18 +142,9 @@ export const posts: Post[] = [
     ],
   },
   {
-    slug: evArticle.slug,
-    category: 'Electric Vehicles',
-    tag: 'EVs',
-    categoryColor: 'bg-green-100 text-green-800',
-    title: evArticle.title,
-    excerpt:
-      "Ethiopia's ban on petrol and diesel car imports has pushed buyers toward Chinese electric vehicles. We look at the market, running costs and the models Ethiopian importers ask about.",
-    author: evArticle.author,
-    date: evArticle.date,
-    readTime: evArticle.readTime,
-    icon: '⚡',
-    html: evArticle.content,
+    slug: evArticle.slug, category: 'Electric Vehicles', tag: 'EVs', categoryColor: 'bg-green-100 text-green-800',
+    title: evArticle.title, excerpt: evArticle.excerpt, author, date: evArticle.date, readTime: evArticle.readTime, icon: '⚡',
+    sections: evArticle.sections,
   },
   {
     slug: 'yiwu-market-sourcing-guide-ethiopian-traders',

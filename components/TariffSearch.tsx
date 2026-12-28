@@ -2,8 +2,9 @@
 
 import { useDeferredValue, useState } from 'react';
 import data from '@/data/tariff2027.json';
+import type { Lang } from '@/lib/i18n/routes';
 
-type Row = { g: string; en: string; am: string; k: string; r: [number, string[]][] };
+type Row = { g: string; en: string; am: string; zh: string; k: string; r: [number, string[]][] };
 const rows = data as unknown as Row[];
 
 const words = {
@@ -19,6 +20,12 @@ const words = {
     none: 'ይህን ዕቃ በደብዳቤው ውስጥ አላገኘነውም። በደብዳቤው የሌሉ ዕቃዎች በቀድሞው መጠን ይቀጥላሉ። ፎቶውን በዋትስአፕ ይላኩልን፤ እናረጋግጥልዎታለን።',
     groups: { machines: 'ማሽነሪዎች', solar: 'ሶላርና ኤሌክትሪክ', cars: 'መኪናና የጭነት ተሽከርካሪ', steel: 'ብረት', plastic: 'ፕላስቲክ፣ ማሸጊያና መስታወት', home: 'ማጠቢያ ማሽን፣ የኮምፒውተር ዕቃና መሣሪያ', same: 'በዚህ ደብዳቤ የሌሉ የተለመዱ ዕቃዎች' } as Record<string, string>,
   },
+  zh: {
+    label: '输入产品名称或 HS 编码', placeholder: '例如：太阳能、挖掘机、8429', try: '试试：', tries: ['太阳能', '挖掘机', '电动汽车', '混合动力', '洗衣机', '缝纫', '钢', '手机'],
+    free: '免税', depends: '视类型而定', same: '信中没有该产品，因此税率不因此信改变', codes: 'HS 编码', found: '项结果', show: '查看信中的全部产品',
+    none: '在信中没有找到该产品。未列入信中的产品维持原税率。请通过微信或 WhatsApp 发来照片，我们帮您查。',
+    groups: { machines: '机械', solar: '太阳能和电气', cars: '汽车和卡车', steel: '钢材', plastic: '塑料、包装和玻璃', home: '洗衣机、电脑产品和工具', same: '不在信中的常见产品' } as Record<string, string>,
+  },
 };
 
 /* Amharic letters that sound the same are treated as one, so different spellings still match. */
@@ -30,22 +37,22 @@ const plain = (text: string) => Array.from(text.toLowerCase()).map((letter) => {
   if (code === 0x12a3) code = 0x12a0;
   return String.fromCharCode(code);
 }).join('');
-const index = rows.map((row) => ({ row, text: ` ${plain(`${row.en} ${row.am} ${row.k}`).replace(/[(),:፣፦-]/g, ' ')}`, name: { en: plain(row.en), am: plain(row.am) }, codes: row.r.flatMap(([, codes]) => codes) }));
+const index = rows.map((row) => ({ row, text: ` ${plain(`${row.en} ${row.am} ${row.zh} ${row.k}`).replace(/[(),:፣፦、：，（）-]/g, ' ')}`, name: { en: plain(row.en), am: plain(row.am), zh: plain(row.zh) }, codes: row.r.flatMap(([, codes]) => codes) }));
 const dotted = (code: string) => `${code.slice(0, 4)}.${code.slice(4)}`;
 
 /* English words match from their first letter, so "tile" does not find "textile". Amharic words can have a prefix, so they match anywhere. */
 const has = (text: string, part: string) => text.includes(/^[a-z0-9]/.test(part) ? ` ${part}` : part);
 
-function search(query: string, lang: 'en' | 'am') {
+function search(query: string, lang: Lang) {
   const digits = query.replace(/[.\s-]/g, '');
   if (/^\d{4,}$/.test(digits)) return index.filter((item) => item.codes.some((code) => code.startsWith(digits) || digits.startsWith(code))).map((item) => item.row);
-  const parts = plain(query).split(/[\s,፣]+/).filter(Boolean).map((part) => (part.length > 4 && /^[a-z]+s$/.test(part) ? part.slice(0, -1) : part));
+  const parts = plain(query).split(/[\s,፣、，]+/).filter(Boolean).map((part) => (part.length > 4 && /^[a-z]+s$/.test(part) ? part.slice(0, -1) : part));
   if (!parts.length) return [];
   const place = (name: string) => { const at = name.indexOf(parts[0]); return at < 0 ? 999 : at; };
   return index.filter((item) => parts.every((part) => has(item.text, part))).sort((a, b) => place(a.name[lang]) - place(b.name[lang])).map((item) => item.row);
 }
 
-export default function TariffSearch({ lang = 'en' }: { lang?: 'en' | 'am' }) {
+export default function TariffSearch({ lang = 'en' }: { lang?: Lang }) {
   const t = words[lang];
   const [query, setQuery] = useState('');
   const asked = useDeferredValue(query).trim();
@@ -80,7 +87,7 @@ export default function TariffSearch({ lang = 'en' }: { lang?: 'en' | 'am' }) {
           {t.tries.map((word) => <button key={word} type="button" onClick={() => setQuery(word)} className="min-h-10 rounded-full bg-white px-4 text-base text-[#1d1d1f] hover:bg-gray-200">{word}</button>)}
         </div>
         <div aria-live="polite">
-          {asked.length > 1 && (results.length
+          {(asked.length > 1 || (lang === 'zh' && results.length > 0)) && (results.length
             ? <><p className="mt-6 text-base text-[#424245]">{results.length} {t.found}</p><ul className="mt-1 divide-y divide-gray-300">{results.slice(0, 25).map((row) => line(row, true))}</ul></>
             : <p className="mt-6 text-[17px] leading-relaxed text-[#1d1d1f]">{t.none}</p>)}
         </div>
