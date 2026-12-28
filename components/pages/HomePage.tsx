@@ -1,0 +1,100 @@
+import Link from 'next/link';
+import Container from '@/components/Container';
+import Icon from '@/components/Icon';
+import { products } from '@/lib/products';
+import { site, whatsappLink } from '@/lib/site';
+import { t, pageMeta } from '@/lib/i18n';
+import { to, type Lang } from '@/lib/i18n/routes';
+import { button, buttonWhatsApp, h2, textLink, wrap } from '@/lib/ui';
+
+const path = '/';
+const title = 'China Sourcing Agent for Ethiopia | Beyliana';
+const description = 'Beyliana sources products in China for Ethiopian businesses. Office in Yiwu and Addis Ababa. Factory search, price negotiation, quality checks and delivery.';
+export const homePageMeta = (lang: Lang) => pageMeta(path, lang, t(title, lang), t(description, lang));
+
+const steps = [
+  { title: 'Tell us what you need', text: 'Send a photo, a link, or just explain it.' },
+  { title: 'We find it in China', text: 'We compare factories and get you a good price.' },
+  { title: 'You say yes', text: 'You see photos, samples and the price first.' },
+  { title: 'We check and deliver', text: 'We check the goods, then send them to Ethiopia.' },
+];
+
+export default function HomePage({ lang }: { lang: Lang }) {
+  return (
+    <>
+      <section className="isolate overflow-hidden bg-[#0a1020] bg-[radial-gradient(ellipse_at_70%_60%,#24365c,#0a1020_65%)] text-white">
+        <div className="mx-auto grid max-w-6xl items-center gap-6 px-5 pb-10 pt-14 sm:px-8 md:pt-20 lg:min-h-[640px] lg:grid-cols-[1.05fr_1fr] lg:py-16">
+          <div className="text-center lg:text-left">
+            <p className="text-sm font-semibold uppercase tracking-[.14em] text-gray-300">{t('China sourcing agent for Ethiopia', lang)}</p>
+            <h1 className="mt-5 text-[42px] font-semibold leading-[1.05] tracking-tight sm:text-6xl xl:text-[64px]">{t('We source it in China. You sell it in Ethiopia.', lang)}</h1>
+            <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-gray-300 md:text-xl lg:mx-0">{t('We find the factory, get you a good price, check the quality and bring the goods to you.', lang)}</p>
+            <div className="mt-8 flex flex-col items-center gap-4 sm:flex-row sm:justify-center lg:justify-start">
+              <Link href={to('/quote', lang)} className={button}>{t('Request a Product', lang)}</Link>
+              <Link href={to('/sourcing', lang)} className="inline-flex items-center justify-center rounded-full border border-white/50 px-7 py-3.5 text-[17px] font-medium text-white hover:bg-white hover:text-[#0a1020]">{t('See what we do', lang)}</Link>
+            </div>
+          </div>
+          <Container />
+        </div>
+      </section>
+
+      <section className={`${wrap} py-20 md:py-28`}>
+        <h2 className={`${h2} text-center`}>{t('What can we find for you?', lang)}</h2>
+        <ul className="mt-12 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
+          {products.map((item) => (
+            <li key={item.slug}>
+              <Link href={to(`/sourcing/${item.slug}`, lang)} className="flex h-full flex-col rounded-3xl bg-[#f5f5f7] p-5 hover:bg-[#ececef] md:p-7">
+                <Icon name={item.icon} className="h-9 w-9 text-[#1d1d1f]" />
+                <span className="mt-6 text-lg font-semibold leading-snug text-[#1d1d1f] md:mt-10">{t(item.name, lang)}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="bg-[#f5f5f7] py-20 md:py-28">
+        <div className={wrap}>
+          <h2 className={`${h2} text-center`}>{t('How it works', lang)}</h2>
+          <ol className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+            {steps.map((step, index) => (
+              <li key={step.title}>
+                <span className="text-5xl font-semibold text-[#C93C0A]">{index + 1}</span>
+                <h3 className="mt-3 text-xl font-semibold text-[#1d1d1f]">{t(step.title, lang)}</h3>
+                <p className="mt-1.5 text-[17px] leading-relaxed text-[#424245]">{t(step.text, lang)}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className={`${wrap} pt-20 md:pt-28`}>
+        <div className="flex flex-col items-start gap-7 rounded-3xl bg-[#0a1020] p-8 text-white md:flex-row md:items-center md:justify-between md:p-14">
+          <div>
+            <h2 className="text-3xl font-semibold tracking-tight md:text-[40px] md:leading-[1.1]">{t('Know the full cost first', lang)}</h2>
+            <p className="mt-3 max-w-xl text-balance text-lg leading-relaxed text-gray-300">{t('See an estimate of the price, transport and tax in birr, before you buy.', lang)}</p>
+          </div>
+          <Link href={to('/tools', lang)} className="inline-flex flex-shrink-0 items-center justify-center rounded-full bg-white px-7 py-3.5 text-[17px] font-medium text-[#0a1020] hover:bg-gray-200">{t('Open the calculator', lang)}</Link>
+        </div>
+      </section>
+
+      <section className={`${wrap} py-20 md:py-28`}>
+        <div className="grid gap-12 md:grid-cols-2">
+          <h2 className={h2}>{t('A real office in China. A real office in Addis Ababa.', lang)}</h2>
+          <div className="space-y-7 text-[17px] leading-relaxed text-[#424245]">
+            <p><strong className="block text-xl font-semibold text-[#1d1d1f]">{t('Yiwu, China', lang)}</strong>{site.chinaAddress}</p>
+            <p><strong className="block text-xl font-semibold text-[#1d1d1f]">{t('Addis Ababa, Ethiopia', lang)}</strong>{site.ethiopiaAddress}</p>
+            <Link href={to('/about-us', lang)} className={textLink}>{t('About Beyliana', lang)} ›</Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-t border-gray-200 px-5 py-20 text-center md:py-28">
+        <h2 className={h2}>{t('What are you looking for?', lang)}</h2>
+        <p className="mt-4 text-lg text-[#424245] md:text-[21px]">{t('Send us a photo. We will start looking.', lang)}</p>
+        <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
+          <a href={whatsappLink(t('Hi Beyliana, I am looking for a product from China.', lang))} target="_blank" rel="noopener noreferrer" className={buttonWhatsApp}>{t('Send on WhatsApp', lang)}</a>
+          <Link href={to('/contact', lang)} className={textLink}>{t('WeChat, phone and email', lang)} ›</Link>
+        </div>
+      </section>
+    </>
+  );
+}

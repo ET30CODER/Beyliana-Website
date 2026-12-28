@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Icon from '@/components/Icon';
 import catalogue from '@/data/specificProducts.json';
+import type { Lang } from '@/lib/i18n/routes';
 import { goods, kinds, sizes, suggest, taxes, USD_TO_ETB } from '@/lib/landed';
 import { whatsappLink } from '@/lib/site';
 import { buttonWhatsApp } from '@/lib/ui';
@@ -20,7 +21,7 @@ const words = {
     total: 'Total cost in Ethiopia', about: 'About', birr: 'birr', wait: 'Write the price in China to see the total.', waitMany: 'Now write how many you want to buy.', waitSize: 'Now choose how big the order is.',
     china: 'Price in China', transport: 'Transport', tax: 'Tax in Ethiopia',
     how: 'See how the tax is worked out', base: 'Goods and sea transport', duty: 'Customs duty', excise: 'Excise tax', surtax: 'Surtax', levy: 'Social welfare levy', vat: 'VAT', withholding: 'Withholding tax', rate: 'Birr for one dollar',
-    note: 'This is an estimate. Send it to us and we will find the real price for you.', other: 'We used the highest duty rate. Your product may pay less.', ask: 'Send to us on WhatsApp',
+    note: 'This is an estimate. Send it to us and we will find the real price for you.', other: 'We used the highest duty rate. Your product may pay less.', ask: 'Send to us on WhatsApp', hello: 'Hi Beyliana, I would like a real price for this.',
   },
   am: {
     q1: 'ምን መግዛት ይፈልጋሉ?', q2: 'በቻይና ዋጋው ስንት ነው?', q2car: 'የትኛውን መኪና?', q3: 'ዕቃው ምን ያህል ቦታ ይይዛል?',
@@ -34,7 +35,21 @@ const words = {
     total: 'ኢትዮጵያ እስኪደርስ ጠቅላላ ወጪ', about: 'በግምት', birr: 'ብር', wait: 'ጠቅላላውን ለማየት በቻይና ያለውን ዋጋ ያስገቡ።', waitMany: 'አሁን ብዛቱን ያስገቡ።', waitSize: 'አሁን ዕቃው የሚይዘውን ቦታ ይምረጡ።',
     china: 'በቻይና ያለው ዋጋ', transport: 'መጓጓዣ', tax: 'በኢትዮጵያ የሚከፈል ቀረጥና ግብር',
     how: 'ቀረጡ እንዴት እንደተሰላ ይመልከቱ', base: 'ዕቃውና የባሕር መጓጓዣ', duty: 'የጉምሩክ ቀረጥ', excise: 'ኤክሳይዝ ታክስ', surtax: 'ሱር ታክስ', levy: 'የማኅበራዊ ልማት ቀረጥ', vat: 'ቫት', withholding: 'ቅድመ ግብር', rate: 'የአንድ ዶላር ዋጋ በብር',
-    note: 'ይህ ግምት ነው። ይላኩልንና ትክክለኛውን ዋጋ እንፈልግልዎታለን።', other: 'ከፍተኛውን የቀረጥ መጠን ተጠቅመናል። የእርስዎ ዕቃ ከዚህ ያነሰ ሊከፍል ይችላል።', ask: 'በዋትስአፕ ይላኩልን',
+    note: 'ይህ ግምት ነው። ይላኩልንና ትክክለኛውን ዋጋ እንፈልግልዎታለን።', other: 'ከፍተኛውን የቀረጥ መጠን ተጠቅመናል። የእርስዎ ዕቃ ከዚህ ያነሰ ሊከፍል ይችላል።', ask: 'በዋትስአፕ ይላኩልን', hello: 'ሰላም Beyliana፣ ይህን ዋጋ ማወቅ እፈልጋለሁ።',
+  },
+  zh: {
+    q1: '您想买什么？', q2: '在中国的价格是多少？', q2car: '哪款车？', q3: '订单有多大？',
+    kind: '具体是哪一种？', cars: '需要几辆？',
+    knowOne: '我知道单价', knowTotal: '我知道总价',
+    price: { piece: '单件价格（美元）', sqm: '每平方米价格（美元）', pair: '每双价格（美元）', machine: '每台价格（美元）' },
+    many: { piece: '需要多少件？', sqm: '需要多少平方米？', pair: '需要多少双？', machine: '需要多少台？' },
+    unitName: { piece: '件', sqm: '平方米', pair: '双', machine: '台' }, eachUnit: { piece: '单件成本', sqm: '每平方米成本', pair: '每双成本', machine: '每台成本' }, carUnit: '单车成本',
+    totalPrice: '所有货物的总价（美元）', totalHelp: '适合混合采购，例如一个订单里有多种服装。',
+    example: '例如', allGoods: '（全部货物）', containers: '需要几个柜？', chosen: '我们根据数量选择了这个大小，您可以更改。', unsure: '不确定？请选最接近的。',
+    total: '到埃塞俄比亚的总成本', about: '约', birr: '比尔', wait: '输入在中国的价格即可查看总价。', waitMany: '现在请输入购买数量。', waitSize: '现在请选择订单大小。',
+    china: '在中国的价格', transport: '运输', tax: '埃塞俄比亚税费',
+    how: '查看税费计算方法', base: '货值和海运费', duty: '关税', excise: '消费税', surtax: '附加税', levy: '社会福利税', vat: '增值税', withholding: '预扣税', rate: '1 美元兑换比尔',
+    note: '这是估算。发给我们，我们为您找到真实价格。', other: '我们使用了最高税率，您的产品可能更低。', ask: '用 WhatsApp 发给我们', hello: '您好 Beyliana，我想了解这个的真实价格。',
   },
 };
 
@@ -44,7 +59,7 @@ const pill = (on: boolean) => `min-h-11 rounded-full border-2 bg-white px-5 py-2
 const cars = catalogue.vehicles;
 const number = (value: number) => Math.round(value).toLocaleString('en-US');
 
-export default function CostCalculator({ lang = 'en' }: { lang?: 'en' | 'am' }) {
+export default function CostCalculator({ lang = 'en' }: { lang?: Lang }) {
   const t = words[lang];
   const [productId, setProductId] = useState('car');
   const [carId, setCarId] = useState(cars[0].id);
@@ -178,7 +193,7 @@ export default function CostCalculator({ lang = 'en' }: { lang?: 'en' | 'am' }) 
               {sizes.map((item) => (
                 <button key={item.id} type="button" aria-pressed={item.id === sizeId} onClick={() => { setPickedSize(item.id); setPickedContainers(''); }} className={choice(item.id === sizeId)}>
                   <span className="block text-base font-medium text-[#1d1d1f]">{item[lang]}</span>
-                  <span className="mt-1 block text-sm text-[#5f5f64]">{lang === 'am' ? item.amHelp : item.enHelp}</span>
+                  <span className="mt-1 block text-sm text-[#5f5f64]">{item[`${lang}Help`]}</span>
                 </button>
               ))}
             </div>
@@ -220,7 +235,7 @@ export default function CostCalculator({ lang = 'en' }: { lang?: 'en' | 'am' }) 
                 <input type="number" inputMode="decimal" min={1} step="any" value={birrRate} onChange={(event) => setBirrRate(event.target.value)} className={`${field} h-11 text-base`} />
               </label>
             </details>
-            <a href={whatsappLink([lang === 'am' ? 'ሰላም Beyliana፣ ይህን ዋጋ ማወቅ እፈልጋለሁ።' : 'Hi Beyliana, I would like a real price for this.', '', orderLine, sizeLine, `${t.china}: $${number(goodsUsd)}`, `${t.total}: ${birr(total)}`].filter((line, index) => line || index === 1).join('\n'))} target="_blank" rel="noopener noreferrer" className={`${buttonWhatsApp} mt-6 w-full`}>{t.ask}</a>
+            <a href={whatsappLink([t.hello, '', orderLine, sizeLine, `${t.china}: $${number(goodsUsd)}`, `${t.total}: ${birr(total)}`].filter((line, index) => line || index === 1).join('\n'))} target="_blank" rel="noopener noreferrer" className={`${buttonWhatsApp} mt-6 w-full`}>{t.ask}</a>
             <p className="mt-4 text-sm text-[#5f5f64]">{productId === 'other' ? `${t.other} ` : ''}{t.note}</p>
           </>
         ) : <p className="mt-3 text-xl text-[#1d1d1f]" aria-live="polite">{waiting}</p>}

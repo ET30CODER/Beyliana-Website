@@ -20,7 +20,7 @@ export async function copyText(text: string) {
   }
 }
 
-export default function CopyButton({ text, label, done = 'Copied', className }: { text: string; label: string; done?: string; className?: string }) {
+export default function CopyButton({ text, label, done = 'Copied', failed = 'Copy failed', className }: { text: string; label: string; done?: string; failed?: string; className?: string }) {
   const [state, setState] = useState<'idle' | 'done' | 'failed'>('idle');
   return (
     <button
@@ -31,7 +31,7 @@ export default function CopyButton({ text, label, done = 'Copied', className }: 
         window.setTimeout(() => setState('idle'), 3000);
       }}
     >
-      <span aria-live="polite">{state === 'done' ? done : state === 'failed' ? 'Copy failed' : label}</span>
+      <span aria-live="polite">{state === 'done' ? done : state === 'failed' ? failed : label}</span>
     </button>
   );
 }

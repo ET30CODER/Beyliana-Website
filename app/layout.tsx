@@ -1,7 +1,4 @@
 import type { Metadata } from "next";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import ContactFloat from "@/components/ContactFloat";
 import { WeChatProvider } from "@/components/WeChatProvider";
 import { getWeChat } from "@/lib/wechat";
 import JsonLd from "@/components/JsonLd";
@@ -45,17 +42,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     >
       <body className="min-h-full flex flex-col bg-white">
         <JsonLd data={organization} />
-        <WeChatProvider value={getWeChat()}>
-        <Navbar />
-        
-        <main className="flex-grow">
-          {children}
-        </main>
-
-        <Footer />
-        <ContactFloat />
-        </WeChatProvider>
-        
+        <WeChatProvider value={getWeChat()}>{children}</WeChatProvider>
       </body>
     </html>
   );

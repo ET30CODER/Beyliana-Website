@@ -2,6 +2,8 @@
 
 import { useState } from 'react';
 import ShareMessage from '@/components/ShareMessage';
+import type { Lang } from '@/lib/i18n/routes';
+import { ui } from '@/lib/i18n/ui';
 
 /* Usable volume and typical payload are planning figures; real limits vary. */
 const containers = [
@@ -20,7 +22,7 @@ const inputs = [
 
 const format = (value: number, digits = 1) => new Intl.NumberFormat('en-US', { maximumFractionDigits: digits }).format(value);
 
-export default function ContainerCalculator() {
+export default function ContainerCalculator({ lang = 'en' }: { lang?: Lang }) {
   const [values, setValues] = useState({ length: '60', width: '40', height: '40', weight: '15', cartons: '100' });
   const number = (key: keyof typeof values) => Math.max(0, Number(values[key]) || 0);
   const cbm = (number('length') * number('width') * number('height') * number('cartons')) / 1_000_000;
@@ -29,21 +31,21 @@ export default function ContainerCalculator() {
   const ready = cbm > 0;
   const fit = containers.find((item) => cbm <= item.cbm && kg <= item.kg);
   const advice = !ready
-    ? 'Enter the carton size and number of cartons.'
+    ? ui('Enter the carton size and number of cartons.', lang)
     : cbm < 13 && kg < 10000
-      ? 'No. Share a container with other people and pay only for your space.'
+      ? ui('No. Share a container with other people and pay only for your space.', lang)
       : fit
-        ? `Your goods should fit in one ${fit.name}.`
-        : 'You will need more than one container.';
+        ? `${ui('Your goods should fit in one container:', lang)} ${ui(fit.name, lang)}`
+        : ui('You will need more than one container.', lang);
 
   return (
     <div className="space-y-6">
       <section className="">
-        <p className="mt-1 text-[17px] text-[#424245]">Ask your supplier for the size and weight of one carton.</p>
+        <p className="mt-1 text-[17px] text-[#424245]">{ui('Ask your supplier for the size and weight of one carton.', lang)}</p>
         <div className="mt-5 grid grid-cols-2 gap-4 lg:grid-cols-5">
           {inputs.map((item) => (
             <label key={item.key} className="block text-sm font-medium text-[#424245]">
-              {item.label}
+              {ui(item.label, lang)}
               <input type="number" min={0} step="any" value={values[item.key]} onChange={(e) => setValues({ ...values, [item.key]: e.target.value })} className="mt-2 w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-[#1d1d1f]" />
             </label>
           ))}
@@ -52,9 +54,9 @@ export default function ContainerCalculator() {
       <section className="">
         <div className="grid gap-4 sm:grid-cols-3">
           {[
-            ['Space needed (CBM)', format(cbm, 2)],
-            ['Total weight', `${format(kg)} kg`],
-            ['Weight the airline charges for', `${format(airKg)} kg`],
+            [ui('Space needed (CBM)', lang), format(cbm, 2)],
+            [ui('Total weight', lang), `${format(kg)} kg`],
+            [ui('Weight the airline charges for', lang), `${format(airKg)} kg`],
           ].map(([label, value]) => (
             <div key={label} className="rounded-xl bg-[#f5f5f7] p-4"><div className="text-sm text-[#424245]">{label}</div><div className="mt-1 text-2xl font-semibold text-[#1d1d1f]">{value}</div></div>
           ))}
@@ -65,13 +67,13 @@ export default function ContainerCalculator() {
             const used = Math.max(cbm / item.cbm, kg / item.kg) * 100;
             return (
               <div key={item.name}>
-                <div className="flex justify-between text-sm text-[#424245]"><span>{item.name} (about {item.cbm} CBM)</span><span className="font-semibold">{format(used, 0)}% full</span></div>
+                <div className="flex justify-between text-sm text-[#424245]"><span>{ui(item.name, lang)} ({ui('about', lang)} {item.cbm} CBM)</span><span className="font-semibold">{format(used, 0)}% {ui('full', lang)}</span></div>
                 <div className="mt-1 h-2 rounded-full bg-gray-200"><div className={`h-2 rounded-full ${used > 100 ? 'bg-red-500' : 'bg-[#0B4AB3]'}`} style={{ width: `${Math.min(used, 100)}%` }} /></div>
               </div>
             );
           })}
         </div>
-        {ready && <ShareMessage message={['Hi Beyliana, I would like a freight quote.', '', `Cartons: ${format(number('cartons'), 0)}`, `Carton size: ${values.length} x ${values.width} x ${values.height} cm`, `Total: ${format(cbm, 2)} CBM, ${format(kg)} kg`].join('\n')} />}
+        {ready && <ShareMessage message={[ui('Hi Beyliana, I would like a freight quote.', lang), '', `${ui('Cartons', lang)}: ${format(number('cartons'), 0)}`, `${ui('Carton size', lang)}: ${values.length} x ${values.width} x ${values.height} cm`, `${ui('Total', lang)}: ${format(cbm, 2)} CBM, ${format(kg)} kg`].join('\n')} lang={lang} />}
       </section>
     </div>
   );
