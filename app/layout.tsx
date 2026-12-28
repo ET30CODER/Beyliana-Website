@@ -28,6 +28,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
+  robots: { 'max-image-preview': 'large', 'max-snippet': -1 },
   openGraph: {
     images: [{ url: "/images/share-card.png", width: 1200, height: 630 }],
     siteName: "Beyliana", type: "website", locale: "en_US" },

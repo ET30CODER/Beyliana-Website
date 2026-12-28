@@ -11,7 +11,7 @@ export const evArticle = {
     </p>
 
     <div class="my-10 rounded-xl overflow-hidden ">
-     <img src="/images/zeekr-001-800.webp" loading="lazy" alt="Zeekr 001" class="w-full h-64 md:h-80 object-cover" />
+     <img src="/images/zeekr-001-800.webp" loading="lazy" alt="Zeekr 001 electric car from China" class="w-full h-64 md:h-80 object-cover" />
       <p class="text-sm text-[#424245] mt-2 italic text-center">Addis Ababa's roads are rapidly filling with electric vehicles as fuel prices climb</p>
     </div>
 
@@ -43,7 +43,7 @@ export const evArticle = {
         The Grand Ethiopian Renaissance Dam (GERD) represents a game-changer for Ethiopia's energy future. With an <strong>installed capacity of 5,150 MW</strong>, GERD is positioned to be the cornerstone of Ethiopia's expanding electricity grid.
       </p>
       <div class="my-6 rounded-lg overflow-hidden">
-      <img src="/images/gerd-dam-800.webp" loading="lazy" alt="Grand Ethiopian Renaissance Dam" class="w-full h-64 object-cover" />
+      <img src="/images/gerd-dam-800.webp" loading="lazy" alt="Grand Ethiopian Renaissance Dam (GERD) in Ethiopia" class="w-full h-64 object-cover" />
       </div>
       <p class="text-gray-300">
         By January 2026, Ethiopia's overall generation capacity had doubled to <strong>9.6 GW</strong>, providing the foundation for mass EV adoption without straining the grid.
@@ -96,7 +96,7 @@ export const evArticle = {
     <p class="text-[#424245] leading-relaxed mb-6">Based on our sourcing data from Yiwu and Guangzhou, here are the models that offer the best combination of value, reliability, and suitability for Ethiopian conditions:</p>
     
     <div class="my-10 rounded-xl overflow-hidden ">
-    <img src="/images/byd-atto3-hero-800.webp" loading="lazy" alt="BYD Atto 3" class="w-full h-64 md:h-80 object-cover" />
+    <img src="/images/byd-atto3-hero-800.webp" loading="lazy" alt="BYD Atto 3 (Yuan Plus) electric SUV" class="w-full h-64 md:h-80 object-cover" />
       <div class="p-6">
         <h3 class="text-2xl font-semibold text-[#1d1d1f] mb-3">1. BYD Atto 3 (Yuan Plus) - The All-Rounder</h3>
         <ul class="list-disc pl-6 space-y-2 text-[#424245]">
@@ -109,7 +109,7 @@ export const evArticle = {
     </div>
 
     <div class="my-10 rounded-xl overflow-hidden ">
-<img src="/images/byd-seagull-800.webp" loading="lazy" alt="BYD Seagull" class="w-full h-64 md:h-80 object-cover" />
+<img src="/images/byd-seagull-800.webp" loading="lazy" alt="BYD Seagull small electric car" class="w-full h-64 md:h-80 object-cover" />
       <div class="p-6">
         <h3 class="text-2xl font-semibold text-[#1d1d1f] mb-3">2. BYD Seagull - The Budget Champion</h3>
         <ul class="list-disc pl-6 space-y-2 text-[#424245]">
@@ -122,7 +122,7 @@ export const evArticle = {
     </div>
 
     <div class="my-10 rounded-xl overflow-hidden ">
-    <img src="/images/zeekr-001-800.webp" loading="lazy" alt="Zeekr 001" class="w-full h-64 md:h-80 object-cover" />
+    <img src="/images/zeekr-001-800.webp" loading="lazy" alt="Zeekr 001 electric car from China" class="w-full h-64 md:h-80 object-cover" />
       <div class="p-6">
         <h3 class="text-2xl font-semibold text-[#1d1d1f] mb-3">3. Zeekr 001 - The Luxury Statement</h3>
         <ul class="list-disc pl-6 space-y-2 text-[#424245]">
