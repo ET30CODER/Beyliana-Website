@@ -15,8 +15,8 @@ const title = 'China Sourcing Agent for Ethiopia | Beyliana';
 const description = 'Beyliana sources products in China for Ethiopian businesses. Office in Yiwu and Addis Ababa. Factory search, price negotiation, quality checks and delivery.';
 export const homePageMeta = (lang: Lang) => pageMeta(path, lang, t(title, lang), t(description, lang));
 
-/* What comes out of the container. */
-const goods = [['electric-vehicles', 'vw-id4-white', 'Electric cars'], ['machinery', 'seeding-machine', 'Machines'], ['yiwu-market', 'kitchenware-shelf', 'Home goods'], ['textiles', 'bags-shelf', 'Bags and clothes'], ['building-materials', 'steel-pipes', 'Steel']];
+/* What comes out of the container, in the order of components/container/scene.js. */
+const goods = [['electric-vehicles', 'Electric cars'], ['machinery', 'Machines'], ['furniture', 'Furniture'], ['building-materials', 'Tiles'], ['raw-materials', 'Steel'], ['yiwu-market', 'Home goods']];
 const work = [
   { photo: photos.bales, text: 'Packed and ready to leave' },
   { photo: photos.crates, text: 'Heavy goods, tied down' },
@@ -41,7 +41,7 @@ const answers = [
 ];
 
 export default function HomePage({ lang }: { lang: Lang }) {
-  const items: Goods[] = goods.map(([slug, image, name]) => ({ href: to(`/sourcing/${slug}`, lang), name: t(name, lang), image: `/images/real/${image}-square.webp` }));
+  const items: Goods[] = goods.map(([slug, name]) => ({ href: to(`/sourcing/${slug}`, lang), name: t(name, lang) }));
   return (
     <>
       {/* The name Google shows above our results. It is read from the English home page. */}
@@ -59,7 +59,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
               <Link href={to('/sourcing', lang)} className="inline-flex items-center justify-center rounded-full border border-white/50 px-7 py-3.5 text-[17px] font-medium text-white hover:bg-white hover:text-[#0a1020]">{t('See what we do', lang)}</Link>
             </div>
           </div>
-          <Container goods={items} words={{ open: t('Open the container', lang), close: t('Close the container', lang), hint: t('Drag to turn it', lang) }} />
+          <Container goods={items} words={{ open: t('Open the container', lang), close: t('Close the container', lang), again: t('Play again', lang), checked: t('Everything is checked', lang), hint: t('Drag to turn it', lang) }} />
         </div>
       </section>
 

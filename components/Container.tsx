@@ -1,141 +1,66 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useRef, useState, type PointerEvent } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
-/* A shipping container drawn with plain CSS (see .box- in globals.css).
-   A crane sets it down, you can turn it all the way round, and it opens to show real products. */
-export type Goods = { href: string; name: string; image: string };
-const cartons = [0, 1, 2, 3, 4, 5, 6, 7, 8];
-const closed = { x: -13, y: -36 };
-const opened = { x: -15, y: -54 };
+/* A crane sets a container down, it opens, the goods come out and an inspector checks each one. You can turn it and choose a product.
+   The 3D part (components/container/scene.js) loads after the page is ready. Devices without a graphics chip,
+   and people who switched animations off, see a still picture with the same links. */
+export type Goods = { href: string; name: string };
+type Scene = { toggle: () => void; replay: () => void; end: () => void };
 
-function Side({ back = false }: { back?: boolean }) {
-  return (
-    <div className={`box-face box-side${back ? ' box-side-back' : ''}`}>
-      {/* The same file as the menu logo, without its small text line. */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/images/beyliana-import-sourcing-logo.svg#svgView(viewBox(0,0,200,42))" alt="" width={200} height={42} draggable={false} />
-    </div>
-  );
+function can3d() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+  const context = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true });
+  if (!context) return false;
+  // Some browsers draw 3D without a graphics chip. That is far too slow, so those devices get the picture.
+  const info = context.getExtension('WEBGL_debug_renderer_info');
+  const chip = String(context.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : context.RENDERER));
+  context.getExtension('WEBGL_lose_context')?.loseContext();
+  return !/swiftshader|llvmpipe|software|basic render/i.test(chip);
 }
 
-function Door({ side }: { side: 'left' | 'right' }) {
-  return (
-    <div className={`box-door box-door-${side}`}>
-      <i className="box-rod" /><i className="box-rod" />
-      <i className="box-handle" />
-      {side === 'right' && <b className="box-code">YIWU<br />ADDIS ABABA</b>}
-    </div>
-  );
-}
+export default function Container({ goods, words }: { goods: Goods[]; words: { open: string; close: string; again: string; hint: string; checked: string } }) {
+  const [mode, setMode] = useState<'wait' | 'scene' | 'still'>('wait');
+  const [open, setOpen] = useState(true);
+  const stage = useRef<HTMLDivElement>(null);
+  const scene = useRef<Scene | null>(null);
 
-export default function Container({ goods, words }: { goods: Goods[]; words: { open: string; close: string; hint: string } }) {
-  const [open, setOpen] = useState(false);
-  const [ready, setReady] = useState(false); // product photos load only when they are first needed
-  const box = useRef<HTMLDivElement>(null);
-  const angle = useRef({ ...closed });
-  const drag = useRef({ on: false, moved: 0, x: 0, y: 0, speed: 0, frame: 0 });
-  const touched = useRef(false);
-
-  const turn = (x: number, y: number, live = false) => {
-    angle.current = { x, y };
-    const style = box.current?.style;
-    if (!style) return;
-    style.transition = live ? 'none' : '';
-    style.setProperty('--rx', `${x}deg`);
-    style.setProperty('--ry', `${y}deg`);
-  };
-
-  const toggle = (next: boolean) => {
-    cancelAnimationFrame(drag.current.frame);
-    setReady(true);
-    setOpen(next);
-    // Turn the shortest way to the side with the doors.
-    const target = next ? opened : closed;
-    turn(target.x, target.y + 360 * Math.round((angle.current.y - target.y) / 360));
-  };
-
-  // Once the container has landed it opens by itself, one time, unless the visitor was faster.
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const wait = setTimeout(() => {
-      const place = box.current?.getBoundingClientRect();
-      if (!touched.current && place && place.top < window.innerHeight * 0.75) toggle(true);
-    }, 3600);
-    const state = drag.current;
-    return () => { clearTimeout(wait); cancelAnimationFrame(state.frame); };
-    // Only once, after the page opens.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    let gone = false;
+    const begin = async () => {
+      if (gone || !stage.current) return;
+      try {
+        const { start } = await import('@/components/container/scene');
+        if (gone || !stage.current) return;
+        const made: Scene = await start(stage.current, [...stage.current.querySelectorAll('a')], stage.current.querySelector('.box-note')!, setOpen, () => { scene.current?.end(); scene.current = null; setMode('still'); });
+        if (gone) { made.end(); return; }
+        scene.current = made;
+        setMode('scene');
+      } catch { if (!gone) setMode('still'); }
+    };
+    const later = () => { if ('requestIdleCallback' in window) requestIdleCallback(begin, { timeout: 1500 }); else setTimeout(begin, 200); };
+    // Decide at once, so the picture comes early. The 3D files wait until the page is ready.
+    if (!can3d()) { const now = requestAnimationFrame(() => setMode('still')); return () => cancelAnimationFrame(now); }
+    if (document.readyState === 'complete') later(); else window.addEventListener('load', later, { once: true });
+    return () => { gone = true; window.removeEventListener('load', later); scene.current?.end(); scene.current = null; };
   }, []);
 
-  const down = (event: PointerEvent<HTMLDivElement>) => {
-    touched.current = true;
-    cancelAnimationFrame(drag.current.frame);
-    drag.current = { on: true, moved: 0, x: event.clientX, y: event.clientY, speed: 0, frame: 0 };
-    event.currentTarget.setPointerCapture(event.pointerId);
-  };
-  const move = (event: PointerEvent<HTMLDivElement>) => {
-    const state = drag.current;
-    if (!state.on) return;
-    const dx = event.clientX - state.x;
-    const dy = event.clientY - state.y;
-    state.x = event.clientX; state.y = event.clientY;
-    state.moved += Math.abs(dx) + Math.abs(dy);
-    state.speed = dx * 0.45;
-    if (state.moved > 4) turn(Math.max(-38, Math.min(4, angle.current.x - dy * 0.25)), angle.current.y + dx * 0.45, true);
-  };
-  const up = () => {
-    const state = drag.current;
-    if (!state.on) return;
-    state.on = false;
-    if (state.moved <= 4) { toggle(!open); return; }
-    // Let it roll on a little after the hand lets go.
-    const roll = () => {
-      state.speed *= 0.94;
-      if (Math.abs(state.speed) < 0.05) return;
-      turn(angle.current.x, angle.current.y + state.speed, true);
-      state.frame = requestAnimationFrame(roll);
-    };
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) roll();
-  };
-  const cancel = () => { drag.current.on = false; };
-
   return (
-    <div className={`box-stage${open ? ' is-open' : ''}`}>
-      <div className="box-view">
-        <div aria-hidden="true" className="box-lift">
-          <div ref={box} className="box" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={cancel}>
-            <div className="box-crane"><i /><i /><i /><i /><b /></div>
-            <div className="box-face box-floor" />
-            <div className="box-face box-inside" />
-            <div className="box-face box-inside box-inside-front" />
-            <div className="box-face box-load">{cartons.map((n) => <i key={n} />)}</div>
-            <div className="box-face box-top" />
-            <div className="box-face box-wall" />
-            <Side />
-            <Side back />
-            <div className="box-face box-end">
-              <Door side="left" />
-              <Door side="right" />
-            </div>
-          </div>
-        </div>
-        <div aria-hidden="true" className="box-shadow" />
+    <div className={`box-stage is-${mode}`}>
+      <div ref={stage} className="box-view">
+        {mode === 'still' && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src="/images/container-open.webp" srcSet="/images/container-open-small.webp 700w, /images/container-open.webp 1238w" sizes="(min-width: 1024px) 600px, 100vw" alt="" width={1238} height={880} />
+        )}
+        <ul>{goods.map((item) => <li key={item.name}><Link href={item.href} prefetch={false} draggable={false}>{item.name}</Link></li>)}</ul>
+        <p className="box-note">{words.checked}</p>
       </div>
-      <ul className="box-goods" inert={!open}>
-        {goods.map((item) => (
-          <li key={item.href}>
-            <Link href={item.href} prefetch={false}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              {ready ? <img src={item.image} alt="" width={240} height={240} draggable={false} /> : <span className="box-blank" />}
-              <span>{item.name}</span>
-            </Link>
-          </li>
-        ))}
-      </ul>
       <div className="box-help">
-        <button type="button" aria-expanded={open} onClick={() => { touched.current = true; toggle(!open); }}>{open ? words.close : words.open}</button>
+        <div>
+          <button type="button" onClick={() => scene.current?.toggle()}>{open ? words.close : words.open}</button>
+          <button type="button" onClick={() => scene.current?.replay()}>{words.again}</button>
+        </div>
         <p>{words.hint}</p>
       </div>
     </div>
