@@ -23,7 +23,7 @@ const more = [
 export default function ToolsPage({ lang }: { lang: Lang }) {
   return (
     <>
-      <PageHero title={t('What will it cost in Ethiopia?', lang)} subtitle={t('Choose your products. See the full cost in birr.', lang)} />
+      <PageHero title={t('Import tax and cost calculator for Ethiopia', lang)} subtitle={t('Choose your products. See the full cost in birr.', lang)} />
       <div className={wrap}>
         <CostCalculator lang={lang} />
         <div className="pt-20"><StartHere lang={lang} short /></div>

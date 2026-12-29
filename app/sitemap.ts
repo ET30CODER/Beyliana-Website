@@ -29,7 +29,7 @@ const full = (path: string) => `${site.url}${path === '/' ? '' : path}`;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages = ['', '/sourcing', ...products.map((item) => `/sourcing/${item.slug}`), '/tools', '/blog', '/faq', '/about-us', '/contact', '/quote', '/shipping-request', '/privacy', '/terms'];
-  const downloads = ['english', 'amharic', 'chinese'].map((lang) => `/downloads/beyliana-customs-tariff-2027-${lang}.pdf`);
+  const downloads = ['english', 'amharic', 'chinese'].flatMap((lang) => [`/downloads/beyliana-customs-tariff-2027-${lang}.pdf`, `/downloads/beyliana-import-guide-${lang}.pdf`]);
   return [
     ...langs.flatMap((lang) => pages.flatMap((path) => entry(path, lang, site.updated, pageImages[path]))),
     ...posts.flatMap((post) => [

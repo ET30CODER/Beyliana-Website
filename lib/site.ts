@@ -7,7 +7,7 @@ export const site = {
   // The one place the public address is set. next.config.ts sends the old vercel.app address here.
   url: 'https://beyliana.com',
   // Tells search engines when the main pages last changed. Update it after real content changes.
-  updated: '2026-12-29',
+  updated: '2026-12-30',
   email: 'contactbeyliana@gmail.com',
   phoneDisplay: '+86 152 5899 4802',
   whatsappNumber: '8615258994802',

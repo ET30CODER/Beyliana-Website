@@ -17,6 +17,7 @@ export type Post = {
   readTime: string;
   icon: string;
   featured?: boolean;
+  pdf?: boolean; // a free PDF of the guide is in public/downloads, made by scripts/guide-pdf.py
   ownPage?: boolean; // has its own file in app/blog, so the shared template skips it
   sections?: Section[];
   sources?: { label: string; url: string }[];
@@ -30,9 +31,8 @@ const shortTitles: Record<string, string> = {
   'shipping-cost-china-to-ethiopia': 'Shipping Cost From China to Ethiopia: Sea and Air Prices',
   'import-business-ethiopia': 'How to Start an Import Business in Ethiopia: Step by Step',
   'what-ethiopia-imports-from-china': 'Top 10 Products Ethiopia Imports From China, With Tax',
-  'how-to-import-from-china-to-ethiopia': 'How to Import From China to Ethiopia: 9 Steps (2026)',
+  'how-to-import-from-china-to-ethiopia': 'How to Import From China to Ethiopia: 9 Steps + Free PDF',
   'buy-from-1688-alibaba-ethiopia': 'How to Buy From 1688 and Alibaba in Ethiopia',
-  'ethiopia-ev-import-boom-2026': 'Import an Electric Car to Ethiopia: Price, Tax and Models',
   'apartment-developers-import-finishing-materials': 'Import Finishing Materials From China for Apartments',
   'forex-lc-challenges-ethiopian-importers': 'How to Pay Chinese Suppliers From Ethiopia: LC and Forex',
 };
@@ -117,7 +117,7 @@ const list: Post[] = [
     ],
   },
   {
-    slug: 'how-to-import-from-china-to-ethiopia', category: 'Import Guide', tag: 'Sourcing', categoryColor: 'bg-purple-100 text-purple-800',
+    slug: 'how-to-import-from-china-to-ethiopia', pdf: true, category: 'Import Guide', tag: 'Sourcing', categoryColor: 'bg-purple-100 text-purple-800',
     title: 'How to Import From China to Ethiopia: Step-by-Step Guide (2026)',
     excerpt: 'The full process in order: choosing a product, finding a supplier, bank approval, payment, inspection, transport, taxes and delivery.',
     author, date: published, updated: 'December 29, 2026', readTime: '6 min read', icon: '🧭', featured: true,
@@ -190,7 +190,7 @@ const list: Post[] = [
   },
   {
     slug: evArticle.slug, category: 'Electric Vehicles', tag: 'EVs', categoryColor: 'bg-green-100 text-green-800',
-    title: evArticle.title, excerpt: evArticle.excerpt, author, date: evArticle.date, readTime: evArticle.readTime, icon: '⚡',
+    title: evArticle.title, seoTitle: evArticle.seoTitle, excerpt: evArticle.excerpt, author, date: evArticle.date, updated: evArticle.updated, sources: evArticle.sources, readTime: evArticle.readTime, icon: '⚡',
     sections: evArticle.sections,
   },
   {

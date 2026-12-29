@@ -5,7 +5,7 @@ import { postsAm } from '@/lib/postsAm';
 import { postsZh } from '@/lib/postsZh';
 import { tariffText } from '@/lib/tariffArticle';
 
-export const translationDate = { am: { iso: '2026-12-28', text: 'ታኅሣሥ 19 ቀን 2019 ዓ.ም.' }, zh: { iso: '2026-12-28', text: '2026 年 12 月 28 日' } };
+export const translationDate = { am: { iso: '2026-12-30', text: 'ታኅሣሥ 21 ቀን 2019 ዓ.ም.' }, zh: { iso: '2026-12-30', text: '2026 年 12 月 30 日' } };
 
 export function guides(lang: Lang): Post[] {
   if (lang === 'en') return posts;

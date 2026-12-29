@@ -6,9 +6,10 @@ import { guides, translationDate } from '@/lib/guides';
 import { t, pageMeta } from '@/lib/i18n';
 import { htmlLang, to, type Lang } from '@/lib/i18n/routes';
 import { site, whatsappLink } from '@/lib/site';
-import { textLink } from '@/lib/ui';
+import { buttonLight, textLink } from '@/lib/ui';
 
 const fullTitle = (title: string) => (title.length > 48 ? title : `${title} | Beyliana`);
+const pdfLanguage = { en: 'english', am: 'amharic', zh: 'chinese' };
 const day = (text: string) => new Date(`${text} 12:00 UTC`).toISOString().slice(0, 10);
 
 export function articlePageMeta(slug: string, lang: Lang) {
@@ -37,6 +38,8 @@ export default function ArticlePage({ slug, lang }: { slug: string; lang: Lang }
       <article className="pb-24">
         <div className="mx-auto max-w-3xl px-5 sm:px-8">
           <p className="mb-10 border-b border-gray-200 pb-5 text-[#5f5f64]">{byline}</p>
+
+          {post.pdf && <p className="mb-10 print:hidden"><a href={`/downloads/beyliana-import-guide-${pdfLanguage[lang]}.pdf`} className={buttonLight}>{t('Free PDF: download this guide', lang)}</a></p>}
 
           {post.sections?.map((section, i) => (
             <section key={section.heading} className="mb-10">

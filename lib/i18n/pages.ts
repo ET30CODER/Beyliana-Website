@@ -376,4 +376,6 @@ export const pageText: Record<string, [string, string]> = {
   'Choose your products. See the full cost in birr.': ['ዕቃዎችዎን ይምረጡ፤ ሙሉ ወጪውን በብር ይመልከቱ።', '选择产品，查看以比尔计算的总成本。'],
   'Not sure? Write to us.': ['እርግጠኛ አይደሉም? ይጻፉልን።', '还不确定？写信给我们。'],
   'We are here to answer your questions. You do not need to know the product or the steps yet.': ['ጥያቄዎን ለመመለስ ዝግጁ ነን። ዕቃውንም ሆነ ሂደቱን ገና ባያውቁ ችግር የለውም።', '我们随时解答您的问题。您还不了解产品或流程也没关系。'],
+  'Free PDF: download this guide': ['ነፃ PDF፦ ይህን መመሪያ ያውርዱ', '免费 PDF：下载本指南'],
+  'Import tax and cost calculator for Ethiopia': ['የገቢ ዕቃ ግብርና ወጪ ማስያ', '埃塞俄比亚进口税费与成本计算器'],
 };
