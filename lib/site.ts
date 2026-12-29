@@ -11,6 +11,9 @@ export const site = {
   email: 'contactbeyliana@gmail.com',
   phoneDisplay: '+86 152 5899 4802',
   whatsappNumber: '8615258994802',
+  // The Addis Ababa office. Also on WhatsApp.
+  ethiopiaPhoneDisplay: '+251 91 148 3521',
+  ethiopiaNumber: '251911483521',
   // WeChat: add the ID here. For the QR code, save the image from WeChat as
   // public/images/wechat-qr.png (or .jpg) and it appears automatically.
   wechatId: '',
@@ -36,7 +39,16 @@ export const site = {
   customerStats: [] as { label: string; value: string }[],
 };
 
-export function whatsappLink(message?: string) {
-  const base = `https://wa.me/${site.whatsappNumber}`;
+/* Both offices, the one nearest to the reader first. */
+export function phones(lang: 'en' | 'am' | 'zh') {
+  const list = [
+    { country: 'Ethiopia', display: site.ethiopiaPhoneDisplay, number: site.ethiopiaNumber },
+    { country: 'China', display: site.phoneDisplay, number: site.whatsappNumber },
+  ];
+  return lang === 'zh' ? list.reverse() : list;
+}
+
+export function whatsappLink(message?: string, number = site.whatsappNumber) {
+  const base = `https://wa.me/${number}`;
   return message ? `${base}?text=${encodeURIComponent(message)}` : base;
 }

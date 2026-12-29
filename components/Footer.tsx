@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { t } from '@/lib/i18n';
 import { htmlLang, to, translated, type Lang } from '@/lib/i18n/routes';
 import { products } from '@/lib/products';
-import { site } from '@/lib/site';
+import { phones, site } from '@/lib/site';
 
 const groups = [
   { title: 'Beyliana', links: [['What We Do', '/sourcing'], ['About', '/about-us'], ['Contact', '/contact'], ['Request a Product', '/quote'], ['Delivery only', '/shipping-request']] },
@@ -28,7 +28,7 @@ export default function Footer({ lang }: { lang: Lang }) {
           ))}
           <div className="col-span-2 space-y-3 lg:col-span-1">
             <h2 className="font-semibold text-[#1d1d1f]">{t('Contact', lang)}</h2>
-            <p><a href={`tel:+${site.whatsappNumber}`} className={item}>{site.phoneDisplay}</a><br /><a href={`mailto:${site.email}`} className={`${item} break-all`}>{site.email}</a></p>
+            <p>{phones(lang).map((phone) => <span key={phone.number} className="block">{t(phone.country, lang)}: <a href={`tel:+${phone.number}`} className={`${item} whitespace-nowrap`}>{phone.display}</a></span>)}<a href={`mailto:${site.email}`} className={`${item} break-all`}>{site.email}</a></p>
             <p>{site.chinaAddress}</p>
             <p>{site.ethiopiaAddress}</p>
           </div>

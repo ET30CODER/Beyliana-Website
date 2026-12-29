@@ -17,7 +17,10 @@ const organization = {
   areaServed: { "@type": "Country", name: "Ethiopia" },
   knowsLanguage: ["en", "am", "zh"],
   knowsAbout: ["China product sourcing", "Importing from China to Ethiopia", "Yiwu market", "Supplier checks", "Quality inspection", "Ethiopian import tax"],
-  contactPoint: { "@type": "ContactPoint", contactType: "sales", telephone: `+${site.whatsappNumber}`, email: site.email, availableLanguage: ["English", "Amharic", "Chinese"] },
+  contactPoint: [
+    { "@type": "ContactPoint", contactType: "sales", telephone: `+${site.ethiopiaNumber}`, areaServed: "ET", availableLanguage: ["Amharic", "English"] },
+    { "@type": "ContactPoint", contactType: "sales", telephone: `+${site.whatsappNumber}`, email: site.email, availableLanguage: ["English", "Amharic", "Chinese"] },
+  ],
   sameAs: ["https://www.instagram.com/beyliana_group_trading/", "https://www.tiktok.com/@beyliana_group_trading"],
   address: [
     { "@type": "PostalAddress", streetAddress: "Room 2601-51, Zhongfu Building 4, Futian", addressLocality: "Yiwu", addressRegion: "Zhejiang", addressCountry: "CN" },

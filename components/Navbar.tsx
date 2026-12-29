@@ -7,7 +7,7 @@ import { usePathname } from 'next/navigation';
 import { rememberChoice } from '@/components/LanguageHint';
 import { to, toEnglish, translated, type Lang } from '@/lib/i18n/routes';
 import { ui } from '@/lib/i18n/ui';
-import { site, whatsappLink } from '@/lib/site';
+import { phones, whatsappLink } from '@/lib/site';
 
 const menu = [
   { name: 'What We Do', href: '/sourcing' },
@@ -92,7 +92,7 @@ export default function Navbar({ lang }: { lang: Lang }) {
             <Link href={to('/quote', lang)} onClick={close} className="block rounded-full bg-[#C93C0A] py-3.5 text-center text-[17px] font-medium text-white">{ui('Request a Product', lang)}</Link>
             <div className="grid grid-cols-2 gap-3">
               <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="rounded-full bg-[#25D366] py-3.5 text-center text-[17px] font-medium text-[#052e16]">{ui('WhatsApp', lang)}</a>
-              <a href={`tel:+${site.whatsappNumber}`} className="rounded-full border border-[#1d1d1f] py-3.5 text-center text-[17px] font-medium text-[#1d1d1f]">{ui('Call', lang)}</a>
+              <a href={`tel:+${phones(lang)[0].number}`} className="rounded-full border border-[#1d1d1f] py-3.5 text-center text-[17px] font-medium text-[#1d1d1f]">{ui('Call', lang)}</a>
             </div>
           </div>
         </div>

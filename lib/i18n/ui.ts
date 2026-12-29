@@ -9,6 +9,8 @@ export const uiText: Record<string, [string, string]> = {
   'About': ['ስለ እኛ', '关于我们'],
   'Contact': ['ያግኙን', '联系我们'],
   'Request a Product': ['ዕቃ ይዘዙ', '提交采购需求'],
+  'Ethiopia': ['ኢትዮጵያ', '埃塞俄比亚'],
+  'China': ['ቻይና', '中国'],
   'Call': ['ይደውሉ', '致电'],
   'Beyliana home': ['Beyliana መነሻ ገጽ', 'Beyliana 首页'],
   'Main': ['ዋና ማውጫ', '主菜单'],
