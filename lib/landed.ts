@@ -75,18 +75,26 @@ export const sizes = [
   { id: 'c40', en: '40-foot container', enHelp: 'The big container', am: 'ባለ 40 ጫማ ኮንቴይነር', amHelp: 'ትልቁ ኮንቴይነር', zh: '40 尺柜', zhHelp: '大柜', sea: 5000, local: 2200 },
 ];
 
-/* Suggest the size of the whole order from the space of every item in it.
-   space is in cubic metres. For heavy goods it stands for weight: 28 is the most one container may carry, and they really take about 40% of it. */
-export function suggest(items: { space: number; heavy?: boolean }[]): { size: string; containers: number } | null {
-  if (!items.length || items.some((item) => item.space <= 0)) return null;
+/* How full a size is with these goods: 1 means full. space is in cubic metres.
+   For heavy goods it stands for weight: 28 is the most one container may carry, and they really take about 40% of it. */
+export type Load = { space: number; heavy?: boolean };
+const HEAVY_VOLUME = 0.4;
+export const heavySpace = (cubicMetres: number) => cubicMetres / HEAVY_VOLUME; // real carton volume to the number used here
+export function filled(items: Load[], sizeId: string, containers = 1): number {
   const sum = (heavy: boolean) => items.reduce((total, item) => total + (Boolean(item.heavy) === heavy ? item.space : 0), 0);
   const weight = sum(true);
-  const volume = sum(false) + weight * 0.4;
-  if (sum(false) + weight <= 1.5) return { size: 'boxes', containers: 1 };
-  if (sum(false) + weight <= 14) return { size: 'truck', containers: 1 };
-  const need = (room: number) => Math.max(1, Math.ceil(weight / 28), Math.ceil(volume / room));
-  const price = (id: string) => { const size = sizes.find((item) => item.id === id)!; return size.sea + size.local; };
-  return need(28) * price('c20') <= need(65) * price('c40') ? { size: 'c20', containers: need(28) } : { size: 'c40', containers: need(65) };
+  if (sizeId === 'boxes' || sizeId === 'truck') return (sum(false) + weight) / (sizeId === 'boxes' ? 1.5 : 14);
+  return Math.max(weight / 28, (sum(false) + weight * HEAVY_VOLUME) / (sizeId === 'c20' ? 28 : 65)) / containers;
+}
+export const needed = (items: Load[], sizeId: string) => Math.max(1, Math.ceil(filled(items, sizeId) - 0.001));
+
+/* Suggest the size of the whole order: the smallest that fits, or the cheaper kind of container. */
+export function suggest(items: Load[]): { size: string; containers: number } | null {
+  if (!items.length) return null;
+  for (const size of ['boxes', 'truck']) if (filled(items, size) <= 1) return { size, containers: 1 };
+  const price = (id: string) => { const size = sizes.find((item) => item.id === id)!; return (size.sea + size.local) * needed(items, id); };
+  const size = price('c20') <= price('c40') ? 'c20' : 'c40';
+  return { size, containers: needed(items, size) };
 }
 
 export function taxes(cif: number, rate: { duty: number; excise: number; surtax: number }) {
