@@ -18,7 +18,7 @@ const organization = {
   knowsLanguage: ["en", "am", "zh"],
   knowsAbout: ["China product sourcing", "Importing from China to Ethiopia", "Yiwu market", "Supplier checks", "Quality inspection", "Ethiopian import tax"],
   contactPoint: [
-    { "@type": "ContactPoint", contactType: "sales", telephone: `+${site.ethiopiaNumber}`, areaServed: "ET", availableLanguage: ["Amharic", "English"] },
+    { "@type": "ContactPoint", contactType: "sales", name: "WhatsApp, Addis Ababa", url: `https://wa.me/${site.ethiopiaNumber}`, areaServed: "ET", availableLanguage: ["Amharic", "English"] },
     { "@type": "ContactPoint", contactType: "sales", telephone: `+${site.whatsappNumber}`, email: site.email, availableLanguage: ["English", "Amharic", "Chinese"] },
   ],
   sameAs: ["https://www.instagram.com/beyliana_group_trading/", "https://www.tiktok.com/@beyliana_group_trading"],

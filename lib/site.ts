@@ -11,7 +11,7 @@ export const site = {
   email: 'contactbeyliana@gmail.com',
   phoneDisplay: '+86 152 5899 4802',
   whatsappNumber: '8615258994802',
-  // The Addis Ababa office. Also on WhatsApp.
+  // The Addis Ababa office. WhatsApp only: never show it as a number to call.
   ethiopiaPhoneDisplay: '+251 91 148 3521',
   ethiopiaNumber: '251911483521',
   // WeChat: add the ID here. For the QR code, save the image from WeChat as
@@ -39,11 +39,11 @@ export const site = {
   customerStats: [] as { label: string; value: string }[],
 };
 
-/* Both offices, the one nearest to the reader first. */
+/* Both offices, the one nearest to the reader first. call: false means WhatsApp only. */
 export function phones(lang: 'en' | 'am' | 'zh') {
   const list = [
-    { country: 'Ethiopia', display: site.ethiopiaPhoneDisplay, number: site.ethiopiaNumber },
-    { country: 'China', display: site.phoneDisplay, number: site.whatsappNumber },
+    { country: 'Ethiopia', display: site.ethiopiaPhoneDisplay, number: site.ethiopiaNumber, call: false },
+    { country: 'China', display: site.phoneDisplay, number: site.whatsappNumber, call: true },
   ];
   return lang === 'zh' ? list.reverse() : list;
 }

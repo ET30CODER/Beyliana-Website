@@ -23,7 +23,7 @@ export default function ContactFloat({ lang }: { lang: Lang }) {
               <p className="text-[#424245]">{phone.display}</p>
               <div className="mt-3 flex gap-2">
                 <a href={whatsappLink(undefined, phone.number)} target="_blank" rel="noopener noreferrer" aria-label={`${ui('WhatsApp', lang)}: ${phone.display}`} className="flex-1 rounded-full bg-[#25D366] px-3 py-2.5 text-center font-semibold text-[#052e16]">{ui('WhatsApp', lang)}</a>
-                <a href={`tel:+${phone.number}`} aria-label={`${ui('Call', lang)}: ${phone.display}`} className="flex-1 rounded-full border border-[#1d1d1f] px-3 py-2.5 text-center font-semibold text-[#1d1d1f]">{ui('Call', lang)}</a>
+                {phone.call && <a href={`tel:+${phone.number}`} aria-label={`${ui('Call', lang)}: ${phone.display}`} className="flex-1 rounded-full border border-[#1d1d1f] px-3 py-2.5 text-center font-semibold text-[#1d1d1f]">{ui('Call', lang)}</a>}
               </div>
             </div>
           ))}

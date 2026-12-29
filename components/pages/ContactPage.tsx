@@ -18,8 +18,8 @@ const fields: RequestField[] = [
 ];
 
 const offices = [
-  { name: 'China Office', role: 'Product sourcing, factory visits and quality control', address: site.chinaAddress, phone: site.phoneDisplay, hours: 'Mon-Sat, 9:00 AM - 6:00 PM (China time)' },
-  { name: 'Ethiopia Office', role: 'Customer service, orders and local delivery', address: site.ethiopiaAddress, phone: site.ethiopiaPhoneDisplay, hours: 'Every day, 9:00 AM - 5:00 PM (Ethiopia time)' },
+  { name: 'China Office', role: 'Product sourcing, factory visits and quality control', address: site.chinaAddress, phone: site.phoneDisplay, whatsapp: '', hours: 'Mon-Sat, 9:00 AM - 6:00 PM (China time)' },
+  { name: 'Ethiopia Office', role: 'Customer service, orders and local delivery', address: site.ethiopiaAddress, phone: site.ethiopiaPhoneDisplay, whatsapp: site.ethiopiaNumber, hours: 'Every day, 9:00 AM - 5:00 PM (Ethiopia time)' },
 ];
 
 export default function ContactPage({ lang }: { lang: Lang }) {
@@ -43,7 +43,7 @@ export default function ContactPage({ lang }: { lang: Lang }) {
             </div>
             <dl className="mt-6 space-y-3 text-[#424245]">
               <div><dt className="inline font-semibold text-[#1d1d1f]">{t('Email', lang)}: </dt><dd className="inline"><a className="underline break-all" href={`mailto:${site.email}`}>{site.email}</a></dd></div>
-              {phones(lang).map((phone) => <div key={phone.number}><dt className="inline font-semibold text-[#1d1d1f]">{t(phone.country, lang)}: </dt><dd className="inline"><a className="inline-block py-1 underline" href={`tel:+${phone.number}`}>{phone.display}</a> · <a className="inline-block py-1 underline" href={whatsappLink(undefined, phone.number)} target="_blank" rel="noopener noreferrer">{t('WhatsApp', lang)}</a></dd></div>)}
+              {phones(lang).map((phone) => <div key={phone.number}><dt className="inline font-semibold text-[#1d1d1f]">{t(phone.country, lang)}: </dt><dd className="inline">{phone.call ? <a className="inline-block py-1 underline" href={`tel:+${phone.number}`}>{phone.display}</a> : phone.display} · <a className="inline-block py-1 underline" href={whatsappLink(undefined, phone.number)} target="_blank" rel="noopener noreferrer">{t('WhatsApp', lang)}</a></dd></div>)}
               {site.paymentMethods.length > 0 && (
                 <div><dt className="inline font-semibold text-[#1d1d1f]">{t('Payment methods', lang)}: </dt><dd className="inline">{site.paymentMethods.join(', ')}</dd></div>
               )}
@@ -61,7 +61,7 @@ export default function ContactPage({ lang }: { lang: Lang }) {
                 <h3 className="text-2xl font-semibold text-[#1d1d1f] mb-2">{t(office.name, lang)}</h3>
                 <p className="text-[#424245] mb-4">{t(office.role, lang)}</p>
                 <p className="text-sm text-[#424245]"><strong>{t('Address:', lang)}</strong> {office.address}</p>
-                <p className="text-sm text-[#424245] mt-2"><strong>{t('Phone', lang)}:</strong> <a className="underline" href={`tel:${office.phone.replace(/ /g, '')}`}>{office.phone}</a></p>
+                <p className="text-sm text-[#424245] mt-2"><strong>{t(office.whatsapp ? 'WhatsApp' : 'Phone', lang)}:</strong> <a className="underline" href={office.whatsapp ? whatsappLink(undefined, office.whatsapp) : `tel:${office.phone.replace(/ /g, '')}`}>{office.phone}</a></p>
                 <p className="text-sm text-[#424245] mt-2"><strong>{t('Hours:', lang)}</strong> {office.hours}</p>
               </div>
             ))}
