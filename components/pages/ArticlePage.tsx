@@ -8,10 +8,13 @@ import { htmlLang, to, type Lang } from '@/lib/i18n/routes';
 import { site, whatsappLink } from '@/lib/site';
 import { textLink } from '@/lib/ui';
 
+const fullTitle = (title: string) => (title.length > 48 ? title : `${title} | Beyliana`);
+const day = (text: string) => new Date(`${text} 12:00 UTC`).toISOString().slice(0, 10);
+
 export function articlePageMeta(slug: string, lang: Lang) {
   const post = guides(lang).find((item) => item.slug === slug);
   if (!post) return {};
-  const meta = pageMeta(`/blog/${slug}`, lang, post.title.length > 48 ? post.title : `${post.title} | Beyliana`, post.excerpt);
+  const meta = pageMeta(`/blog/${slug}`, lang, fullTitle(lang === 'en' && post.seoTitle ? post.seoTitle : post.title), post.excerpt);
   return { ...meta, openGraph: { ...meta.openGraph, type: 'article' as const } };
 }
 
@@ -19,12 +22,13 @@ export default function ArticlePage({ slug, lang }: { slug: string; lang: Lang }
   const post = guides(lang).find((item) => item.slug === slug);
   if (!post) notFound();
   const here = to(`/blog/${slug}`, lang);
-  const date = lang !== 'en' ? translationDate[lang] : { iso: new Date(`${post.date} 12:00 UTC`).toISOString().slice(0, 10), text: post.date };
+  const date = lang !== 'en' ? translationDate[lang] : { iso: day(post.date), text: post.updated ? `updated ${post.updated}` : post.date };
   const byline = lang === 'en' ? `${post.author}, ${date.text}. ${post.readTime}.` : lang === 'am' ? `${t('Beyliana Team', lang)}፣ ${date.text} ${post.readTime}` : `${t('Beyliana Team', lang)}，${date.text}。${post.readTime}。`;
 
   return (
     <div>
-      <JsonLd data={{ '@context': 'https://schema.org', '@type': 'BlogPosting', headline: post.title, description: post.excerpt, inLanguage: htmlLang[lang], datePublished: date.iso, author: { '@id': `${site.url}/#organization` }, publisher: { '@id': `${site.url}/#organization` }, image: `${site.url}/images/share-card.png`, mainEntityOfPage: `${site.url}${here}` }} />
+      <JsonLd data={{ '@context': 'https://schema.org', '@type': 'BlogPosting', headline: post.title, description: post.excerpt, inLanguage: htmlLang[lang], datePublished: date.iso, dateModified: lang === 'en' && post.updated ? day(post.updated) : date.iso, author: { '@id': `${site.url}/#organization` }, publisher: { '@id': `${site.url}/#organization` }, image: `${site.url}/images/share-card.png`, mainEntityOfPage: `${site.url}${here}` }} />
+      <JsonLd data={{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: t('All guides', lang), item: `${site.url}${to('/blog', lang)}` }, { '@type': 'ListItem', position: 2, name: post.title, item: `${site.url}${here}` }] }} />
       <PageHero 
         title={post.title}
         subtitle={post.excerpt}

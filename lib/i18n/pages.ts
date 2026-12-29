@@ -349,4 +349,16 @@ export const pageText: Record<string, [string, string]> = {
   'You can visit us': ['በራችን ክፍት ነው', '欢迎来访'],
   'Come to either office, or join us at the market and the factory.': ['ከሁለቱ ቢሮዎች ወደሚቀርብዎ ይምጡ፤ ከፈለጉም ገበያውንና ፋብሪካውን አብረን እንይ።', '欢迎到任一办公室，也可以和我们一起去市场和工厂。'],
   'Founder': ['መሥራች', '创始人'],
+  /* Home page: short answers */
+  'What is Beyliana?': ['Beyliana ምን ይሠራል?', 'Beyliana 是做什么的？'],
+  'Can I order a small quantity?': ['ትንሽ ብዛት ማዘዝ እችላለሁ?', '可以少量订购吗？'],
+  'How long does it take to reach Addis Ababa?': ['አዲስ አበባ ለመድረስ ስንት ቀን ይፈጃል?', '多久能到亚的斯亚贝巴？'],
+  'How much does a sourcing agent cost?': ['የግዢ ወኪል ስንት ያስከፍላል?', '采购代理费用是多少？'],
+  'Beyliana is a China sourcing agent for businesses in Ethiopia. We find the supplier, negotiate the price, check the goods and arrange delivery. We have an office in Yiwu and an office in Addis Ababa.': ['Beyliana ለኢትዮጵያ ነጋዴዎች ከቻይና ዕቃ የሚገዛ የግዢ ወኪል ነው። አቅራቢ እንፈልጋለን፣ ዋጋ እንደራደራለን፣ ዕቃውን እንፈትሻለን፣ እስከ ኢትዮጵያ እናደርሳለን። ዪውም አዲስ አበባም ቢሮ አለን።', 'Beyliana 是服务埃塞俄比亚企业的中国采购代理。我们寻找供应商、谈判价格、检查货物并安排运输，在义乌和亚的斯亚贝巴都有办公室。'],
+  'Yes, for many products. Sellers in Yiwu often sell by the carton, and we can put goods from several sellers into one shipment. Goods made to order need a larger quantity.': ['ለብዙ ዕቃዎች ይቻላል። ዪው ላይ ብዙ ጊዜ በካርቶን ይሸጣል፤ ከተለያዩ ሻጮች የገዙትንም በአንድ ጭነት እናመጣለን። በትዕዛዝ የሚመረት ዕቃ ግን ብዛት ይፈልጋል።', '很多产品都可以。义乌的卖家常按箱销售，我们也可以把多家卖家的货物合并成一批。定做的产品需要较大数量。'],
+  'Air cargo usually takes 4 to 10 days. A full container by sea usually takes 35 to 60 days. If the goods must be made first, add the production time.': ['በአየር ብዙውን ጊዜ ከ4 እስከ 10 ቀን፣ ሙሉ ኮንቴይነር በባሕር ከሆነ ከ35 እስከ 60 ቀን ይፈጃል። ዕቃው ገና የሚመረት ከሆነ የማምረቻው ጊዜ ይጨመራል።', '空运通常需要 4 至 10 天，海运整柜通常需要 35 至 60 天。如果需要先生产，还要加上生产时间。'],
+  'Fees published in the market are usually 5% to 10% of the order, and less for large orders. Tell us what you need, and you will see our price before you decide.': ['ገበያው ላይ ብዙውን ጊዜ ከትዕዛዙ ከ5% እስከ 10% ይጠየቃል፤ ትልቅ ትዕዛዝ ከሆነ ይቀንሳል። የሚፈልጉትን ይንገሩን፤ ከመወሰንዎ በፊት ዋጋችንን ያያሉ።', '市场公开的费用通常为订单金额的 5% 至 10%，大订单更低。告诉我们您的需求，决定之前您会先看到我们的价格。'],
+  'Short answers': ['አጭር መልሶች', '简短回答'],
+  'How to choose a sourcing agent': ['የግዢ ወኪል እንዴት ይመረጣል?', '如何选择采购代理'],
+  'All questions': ['ሁሉም ጥያቄዎች', '全部问题'],
 };

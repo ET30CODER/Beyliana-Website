@@ -32,6 +32,14 @@ const steps = [
   { title: 'We check and deliver', text: 'We check the goods, then send them to Ethiopia.' },
 ];
 
+/* Direct answers, so people and AI search see at once what we do. */
+const answers = [
+  { q: 'What is Beyliana?', a: 'Beyliana is a China sourcing agent for businesses in Ethiopia. We find the supplier, negotiate the price, check the goods and arrange delivery. We have an office in Yiwu and an office in Addis Ababa.' },
+  { q: 'Can I order a small quantity?', a: 'Yes, for many products. Sellers in Yiwu often sell by the carton, and we can put goods from several sellers into one shipment. Goods made to order need a larger quantity.' },
+  { q: 'How long does it take to reach Addis Ababa?', a: 'Air cargo usually takes 4 to 10 days. A full container by sea usually takes 35 to 60 days. If the goods must be made first, add the production time.' },
+  { q: 'How much does a sourcing agent cost?', a: 'Fees published in the market are usually 5% to 10% of the order, and less for large orders. Tell us what you need, and you will see our price before you decide.' },
+];
+
 export default function HomePage({ lang }: { lang: Lang }) {
   const items: Goods[] = goods.map(([slug, image, name]) => ({ href: to(`/sourcing/${slug}`, lang), name: t(name, lang), image: `/images/real/${image}-square.webp` }));
   return (
@@ -41,8 +49,10 @@ export default function HomePage({ lang }: { lang: Lang }) {
       <section className="isolate overflow-hidden bg-[#0a1020] bg-[radial-gradient(ellipse_at_70%_60%,#24365c,#0a1020_65%)] text-white">
         <div className="mx-auto grid max-w-6xl items-center gap-6 px-5 pb-10 pt-14 sm:px-8 md:pt-20 lg:min-h-[640px] lg:grid-cols-[1.05fr_1fr] lg:py-16">
           <div className="text-center lg:text-left">
-            <p className="text-sm font-semibold uppercase tracking-[.14em] text-gray-300">{t('China sourcing agent for Ethiopia', lang)}</p>
-            <h1 className="mt-5 text-[42px] font-semibold leading-[1.05] tracking-tight sm:text-6xl xl:text-[64px]">{t('We source it in China. You sell it in Ethiopia.', lang)}</h1>
+            <h1>
+              <span className="block text-sm font-semibold uppercase tracking-[.14em] text-gray-300">{t('China sourcing agent for Ethiopia', lang)}</span>{' '}
+              <span className="mt-5 block text-[42px] font-semibold leading-[1.05] tracking-tight sm:text-6xl xl:text-[64px]">{t('We source it in China. You sell it in Ethiopia.', lang)}</span>
+            </h1>
             <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-gray-300 md:text-xl lg:mx-0">{t('We find the factory, get you a good price, check the quality and bring the goods to you.', lang)}</p>
             <div className="mt-8 flex flex-col items-center gap-4 sm:flex-row sm:justify-center lg:justify-start">
               <Link href={to('/quote', lang)} className={button}>{t('Request a Product', lang)}</Link>
@@ -122,7 +132,17 @@ export default function HomePage({ lang }: { lang: Lang }) {
         </div>
       </section>
 
-      <section className="border-t border-gray-200 px-5 py-20 text-center md:py-28">
+      <section className="bg-[#f5f5f7] py-20 md:py-28">
+        <div className={wrap}>
+          <h2 className={h2}>{t('Short answers', lang)}</h2>
+          <div className="mt-10 grid gap-x-14 gap-y-10 md:grid-cols-2">
+            {answers.map((item) => <div key={item.q}><h3 className="text-xl font-semibold text-[#1d1d1f]">{t(item.q, lang)}</h3><p className="mt-2 text-[17px] leading-relaxed text-[#424245]">{t(item.a, lang)}</p></div>)}
+          </div>
+          <p className="mt-12 flex flex-col gap-3 sm:flex-row sm:gap-8"><Link href={to('/blog/china-sourcing-agent-ethiopia-guide', lang)} className={textLink}>{t('How to choose a sourcing agent', lang)} ›</Link><Link href={to('/faq', lang)} className={textLink}>{t('All questions', lang)} ›</Link></p>
+        </div>
+      </section>
+
+      <section className="px-5 py-20 text-center md:py-28">
         <h2 className={h2}>{t('What are you looking for?', lang)}</h2>
         <p className="mt-4 text-lg text-[#424245] md:text-[21px]">{t('Send us a photo. We will start looking.', lang)}</p>
         <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">

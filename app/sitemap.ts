@@ -33,7 +33,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...langs.flatMap((lang) => pages.flatMap((path) => entry(path, lang, site.updated, pageImages[path]))),
     ...posts.flatMap((post) => [
-      ...entry(`/blog/${post.slug}`, 'en', new Date(`${post.date} 12:00 UTC`), inPost(post)),
+      ...entry(`/blog/${post.slug}`, 'en', new Date(`${post.updated ?? post.date} 12:00 UTC`), inPost(post)),
       ...entry(`/blog/${post.slug}`, 'am', site.updated, inPost(post)),
       ...entry(`/blog/${post.slug}`, 'zh', site.updated, inPost(post)),
     ]),

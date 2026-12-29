@@ -12,6 +12,8 @@ export type Post = {
   excerpt: string;
   author: string;
   date: string;
+  updated?: string; // shown instead of the date after a real rewrite
+  seoTitle?: string; // shorter title for search results, English only
   readTime: string;
   icon: string;
   featured?: boolean;
@@ -23,7 +25,19 @@ export type Post = {
 const published = 'December 22, 2026';
 const author = 'Beyliana Team';
 
-export const posts: Post[] = [
+/* Google cuts titles after about 60 characters, so long ones have a short version here. */
+const shortTitles: Record<string, string> = {
+  'shipping-cost-china-to-ethiopia': 'Shipping Cost From China to Ethiopia: Sea and Air Prices',
+  'import-business-ethiopia': 'How to Start an Import Business in Ethiopia: Step by Step',
+  'what-ethiopia-imports-from-china': 'Top 10 Products Ethiopia Imports From China, With Tax',
+  'how-to-import-from-china-to-ethiopia': 'How to Import From China to Ethiopia: 9 Steps (2026)',
+  'buy-from-1688-alibaba-ethiopia': 'How to Buy From 1688 and Alibaba in Ethiopia',
+  'ethiopia-ev-import-boom-2026': 'Import an Electric Car to Ethiopia: Price, Tax and Models',
+  'apartment-developers-import-finishing-materials': 'Import Finishing Materials From China for Apartments',
+  'forex-lc-challenges-ethiopian-importers': 'How to Pay Chinese Suppliers From Ethiopia: LC and Forex',
+};
+
+const list: Post[] = [
   {
     slug: shippingCost.slug, category: 'Import Guide', tag: 'Logistics', categoryColor: 'bg-blue-100 text-blue-800', ...shippingCost.en,
     author, date: 'December 28, 2026', icon: '🚢', sources: shippingCost.sources,
@@ -106,9 +120,9 @@ export const posts: Post[] = [
     slug: 'how-to-import-from-china-to-ethiopia', category: 'Import Guide', tag: 'Sourcing', categoryColor: 'bg-purple-100 text-purple-800',
     title: 'How to Import From China to Ethiopia: Step-by-Step Guide (2026)',
     excerpt: 'The full process in order: choosing a product, finding a supplier, bank approval, payment, inspection, transport, taxes and delivery.',
-    author, date: published, readTime: '6 min read', icon: '🧭', featured: true,
+    author, date: published, updated: 'December 29, 2026', readTime: '6 min read', icon: '🧭', featured: true,
     sections: [
-      { heading: 'The short answer', paragraphs: ['To import from China to Ethiopia for business, you need a trade licence that covers importing, a supplier with a proforma invoice, a purchase order approved by your bank, local insurance, and matching shipping documents. The goods usually arrive through Djibouti by sea or Bole Airport by air, and are released after customs duty and taxes are paid.'] },
+      { heading: 'The short answer', paragraphs: ['To import from China to Ethiopia for business, you need a trade licence that covers importing, a supplier with a proforma invoice, a purchase order approved by your bank, local insurance, and matching shipping documents. The goods usually arrive through Djibouti by sea or Bole Airport by air, and are released after customs duty and taxes are paid.', 'From China to Addis Ababa, plan 4 to 10 days by air cargo or 35 to 60 days for a full container by sea, after the goods are ready.'] },
       { heading: '1. Choose the product and work out the real cost', paragraphs: ['Start with demand in Ethiopia, not with a cheap price in China. Find out what similar products sell for in Merkato or in your city, then work backwards.', 'Add the product price, transport inside China, freight, insurance, duty, taxes, clearance and local delivery. This total is your landed cost. If the landed cost leaves no room for profit, change the product before you order.'] },
       { heading: '2. Write a clear specification', bullets: ['Size, weight, material and colour', 'Power, plug or connection type', 'Packaging and labels', 'Quantity per colour or size', 'Photos of what you want and what you do not want'] },
       { heading: '3. Find and check the supplier', paragraphs: ['You can search Alibaba, 1688, Global Sources, the Canton Fair or the Yiwu market. Ask for the business licence, find out whether the company makes the product or trades it, and order a sample.', 'A sourcing agent in China does this work for you: searching, negotiating in Mandarin, visiting the supplier and checking the goods.'] },
@@ -123,7 +137,8 @@ export const posts: Post[] = [
         links: [{ href: '/blog/shipping-cost-china-to-ethiopia', text: 'All transport prices' }, { href: '/tools', text: 'Calculate your product in birr' }] },
       { heading: 'Can I import from China without a licence?', paragraphs: ['Goods for sale need an importer with a valid licence. Personal items, gifts and samples follow other rules and have limits. If you want to sell, get your own licence or work with a company that has one.'],
         links: [{ href: '/blog/import-business-ethiopia', text: 'How to start an import business' }] },
-      { heading: 'How long does it take?', paragraphs: ['Allow time for production, inspection, booking, the sea journey, Djibouti, inland transport and clearance. For a first sea order, plan in months rather than weeks. Air is much faster once the goods are ready.'] },
+      { heading: 'How long does it take?', paragraphs: ['Allow time for production, inspection, booking, the sea journey, Djibouti, inland transport and clearance. For a first sea order, plan in months rather than weeks. These are the usual times on the way to Addis Ababa, once the goods are ready.'],
+        table: { head: ['Way to send', 'Usual time'], rows: [['Air cargo', '4 to 10 days'], ['Full container by sea', '35 to 60 days'], ['Shared container by sea', '45 to 65 days']] } },
     ],
     sources: [
       { label: 'National Bank of Ethiopia: Foreign Exchange Directive FXD/01/2024', url: 'https://nbe.gov.et/wp-content/uploads/2024/07/FXD012024-FOREIGN-EXCHANGE-1-1.pdf' },
@@ -133,16 +148,30 @@ export const posts: Post[] = [
   },
   {
     slug: 'china-sourcing-agent-ethiopia-guide', category: 'Sourcing', tag: 'Sourcing', categoryColor: 'bg-purple-100 text-purple-800',
-    title: 'Do You Need a China Sourcing Agent? A Guide for Ethiopian Buyers',
-    excerpt: 'What a sourcing agent does, when you need one, how agents charge, and the questions to ask before you choose.',
-    author, date: published, readTime: '4 min read', icon: '🤝',
+    title: 'China Sourcing Agents in Ethiopia: Fees, Time and How to Choose', seoTitle: 'China Sourcing Agents in Ethiopia: Fees and How to Choose',
+    excerpt: 'What a sourcing agent does, usual fees by order size, how long an order takes to reach Addis Ababa, and the questions to ask before you choose.',
+    author, date: published, updated: 'December 29, 2026', readTime: '5 min read', icon: '🤝',
     sections: [
-      { heading: 'What a sourcing agent does', paragraphs: ['A sourcing agent is your buying team in China. The agent looks for suppliers, compares prices, negotiates in Mandarin, arranges samples, follows production and checks the goods before they leave. A freight company moves your goods. A sourcing agent helps you buy the right goods in the first place.'] },
+      { heading: 'The short answer', paragraphs: ['A China sourcing agent finds suppliers, negotiates the price, checks the goods and arranges delivery for you. Published fees are usually 5% to 10% of the order value, and less for large orders. For Ethiopia, choose an agent with people in China to check the goods and people in Ethiopia who know the bank and customs steps. Beyliana works this way, with an office in Yiwu and an office in Addis Ababa.'] },
+      { heading: 'Four ways to buy from China', paragraphs: ['A sourcing agent is not the same as a cargo company. A cargo company moves goods that you already bought. A sourcing agent helps you buy the right goods first.'],
+        table: { head: ['Way to buy', 'Who checks the goods', 'Good when'], rows: [['Sourcing agent', 'The agent, in China', 'You want someone to find, check and send the goods'], ['Cargo company', 'Usually nobody', 'You already have a supplier you trust'], ['Alibaba, on your own', 'You, from photos and samples', 'You order one product and know it well'], ['Travel to China', 'You, in person', 'The order is big enough to pay for the trip']] } },
       { heading: 'When an agent is worth it', bullets: ['You are buying from China for the first time', 'You need several products from different suppliers', 'You want to buy from 1688 or the Yiwu market', 'The order is too important to approve from photos', 'You do not have time to travel or follow production'] },
-      { heading: 'When you may not need one', paragraphs: ['If you already have a factory you know well, repeat the same order and have someone to check it, you may only need transport and clearance. In that case, ask for those services alone.'] },
-      { heading: 'How agents charge', paragraphs: ['Common models are a percentage of the order value, a fixed fee for a project, or a margin inside the product price. None of these is wrong, but you should know which one you are paying and what it includes. Inspection, warehousing and samples may be separate.'] },
-      { heading: 'Questions to ask before you choose', bullets: ['Do you have an office and people in China?', 'Where is the company registered?', 'Will I see the supplier’s price?', 'Who inspects the goods, and will I get photos?', 'What happens if the goods do not match the sample?', 'Can you explain the process in Amharic or English?'] },
-      { heading: 'Why an agent who knows Ethiopia helps', paragraphs: ['A general agent can find a product. An agent who works with Ethiopia also thinks about the plug type, the season, the bank documents, the Djibouti route and what sells in the local market. Beyliana has its China office in Yiwu and an office in Addis Ababa.'] },
+      { heading: 'When you may not need one', paragraphs: ['If you already have a factory you know well, repeat the same order and have someone to check it, you may only need transport and clearance. In that case, ask for those services alone.'],
+        links: [{ href: '/shipping-request', text: 'I already have a supplier' }] },
+      { heading: 'How much does a sourcing agent charge?', paragraphs: ['Most agents take a percentage of the order. Others ask for a fixed fee or put their profit inside the product price. These are fees published in 2026 by companies in the market. They are not our price list.', 'For example, 5% of a $20,000 order is $1,000. Ask if samples, inspection and storage are included, and ask to see the supplier’s own invoice.'],
+        table: { head: ['Order value', 'Usual fee'], rows: [['About $2,000', '8% to 10%'], ['About $20,000', '4% to 6%'], ['More than $100,000', '3% to 4%']] },
+        links: [{ href: '/quote', text: 'Ask for our price for your order' }] },
+      { heading: 'How long does an order take?', paragraphs: ['First the goods must be found or made. Ready stock can leave quickly, and goods made to order wait for the factory. After that, this is the usual time on the way to Addis Ababa.'],
+        table: { head: ['Way to send', 'Usual time'], rows: [['Samples by courier', '3 to 11 days'], ['Air cargo', '4 to 10 days'], ['Full container by sea', '35 to 60 days'], ['Shared container by sea', '45 to 65 days']] },
+        links: [{ href: '/blog/shipping-cost-china-to-ethiopia', text: 'See transport prices' }] },
+      { heading: 'Should the agent be in China or in Ethiopia?', paragraphs: ['You need both sides. Someone in China must stand in front of the goods before they are loaded. Someone in Ethiopia must understand your bank, the import permit, the Djibouti route and what sells in the local market. If a company has only one side, ask who does the other part.'] },
+      { heading: 'Questions to ask before you choose', bullets: ['Do you have an office and people in China?', 'What is the registered name of the company?', 'Will I see the supplier’s price?', 'Who inspects the goods, and will I get photos?', 'What happens if the goods do not match the sample?', 'Can you explain the process in Amharic or English?'] },
+      { heading: 'How Beyliana works', paragraphs: ['Beyliana is a sourcing company for Ethiopian businesses. Its registered name is Yiwu Beyliana Trading Company Limited.'], bullets: ['Offices: Futian District in Yiwu, and Kidus Complex, Kirkos, in Addis Ababa', 'Where we buy: Yiwu, Guangzhou, Foshan and Shenzhen', 'Products: electric cars, machines, building materials, furniture, electronics, clothes, raw materials and Yiwu market goods', 'Small orders: we can put goods from several sellers into one shipment', 'Before you decide, you see photos, samples and the price', 'Before loading, we count and check the goods and send you photos'],
+        links: [{ href: '/quote', text: 'Request a product' }, { href: '/about-us', text: 'About Beyliana' }] },
+    ],
+    sources: [
+      { label: 'Statrys: China sourcing agent cost by order size, 2026', url: 'https://statrys.com/blog/china-sourcing-agent-cost' },
+      { label: 'Supplyia: service fee for a China sourcing agent, August 2026', url: 'https://www.supplyia.com/China-sourcing-agent/' },
     ],
   },
   {
@@ -463,3 +492,5 @@ export const posts: Post[] = [
     ],
   },
 ];
+
+export const posts: Post[] = list.map((post) => ({ seoTitle: shortTitles[post.slug], ...post }));
