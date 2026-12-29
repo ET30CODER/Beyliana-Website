@@ -18,15 +18,20 @@ export const goods: Goods[] = [
 ];
 
 /* What exactly are they buying? cbm is the usual packed space of one unit in cubic metres. It is only used to suggest the order size.
-   heavy: the weight fills a container before the space does. duty: when it differs from the group. example: a sample number for the empty boxes. */
+   heavy: the weight fills a container before the space does. duty: when it differs from the group.
+   highest: we could not confirm the exact rate, so the group's 35% (the highest duty) is used and the page says so. example: a sample number for the empty boxes. */
 export type Unit = 'piece' | 'sqm' | 'pair' | 'machine';
-export type Kind = { id: string; en: string; am: string; zh: string; unit: Unit; cbm: number; example: [number, number]; heavy?: boolean; duty?: number };
+export type Kind = { id: string; en: string; am: string; zh: string; unit: Unit; cbm: number; example: [number, number]; heavy?: boolean; duty?: number; highest?: boolean };
 export const kinds: Record<string, Kind[]> = {
   building: [
     { id: 'tiles', en: 'Floor or wall tiles', am: 'የወለል ወይም የግድግዳ ሴራሚክ', zh: '地砖或墙砖', unit: 'sqm', cbm: 0.023, heavy: true, example: [6, 1000] },
     { id: 'toilet', en: 'Toilets', am: 'የሽንት ቤት መቀመጫ', zh: '马桶', unit: 'piece', cbm: 0.25, example: [50, 100] },
     { id: 'basin', en: 'Wash basins', am: 'የእጅ መታጠቢያ ሳህን', zh: '洗手盆', unit: 'piece', cbm: 0.08, example: [25, 100] },
     { id: 'pvc', en: 'PVC pipes', am: 'የፒቪሲ ቧንቧ', zh: 'PVC 管', unit: 'piece', cbm: 0.03, duty: 25, example: [5, 500] },
+    { id: 'taps', en: 'Taps and showers', am: 'የውሃ ቧንቧ መክፈቻና ሻወር', zh: '水龙头和淋浴', unit: 'piece', cbm: 0.01, highest: true, example: [20, 100] },
+    { id: 'doors', en: 'Doors', am: 'በር', zh: '门', unit: 'piece', cbm: 0.12, highest: true, example: [90, 50] },
+    { id: 'lights', en: 'Lights', am: 'መብራት', zh: '灯具', unit: 'piece', cbm: 0.015, highest: true, example: [10, 200] },
+    { id: 'finishing', en: 'Other finishing goods', am: 'ሌላ የፊኒሺንግ ዕቃ', zh: '其他装修材料', unit: 'piece', cbm: 0, highest: true, example: [10, 100] },
   ],
   furniture: [
     { id: 'sofa', en: 'Sofa sets', am: 'ሶፋ', zh: '沙发', unit: 'piece', cbm: 2, example: [300, 10] },
@@ -62,17 +67,6 @@ export const kinds: Record<string, Kind[]> = {
   other: [{ id: 'other', en: 'Something else', am: 'ሌላ ዕቃ', zh: '其他', unit: 'piece', cbm: 0, example: [10, 200] }],
 };
 
-/* Suggest an order size, and how many containers, from the space the goods need. */
-export function suggest(kind: Kind, count: number): { size: string; containers: number } | null {
-  const space = kind.cbm * count;
-  if (space <= 0) return null;
-  if (space <= 1.5) return { size: 'boxes', containers: 1 };
-  if (space <= 14) return { size: 'truck', containers: 1 };
-  if (space <= 28) return { size: 'c20', containers: 1 };
-  if (kind.heavy) return { size: 'c20', containers: Math.ceil(space / 28) };
-  return { size: 'c40', containers: Math.ceil(space / 65) };
-}
-
 /* Sea freight to Djibouti, and local handling with transport to Addis Ababa, in USD. */
 export const sizes = [
   { id: 'boxes', en: 'A few boxes', enHelp: 'About the size of a fridge', am: 'ጥቂት ካርቶኖች', amHelp: 'የአንድ ፍሪጅ ያህል', zh: '几个纸箱', zhHelp: '约一台冰箱大小', sea: 175, local: 45 },
@@ -80,6 +74,20 @@ export const sizes = [
   { id: 'c20', en: '20-foot container', enHelp: 'The small container', am: 'ባለ 20 ጫማ ኮንቴይነር', amHelp: 'ትንሹ ኮንቴይነር', zh: '20 尺柜', zhHelp: '小柜', sea: 3900, local: 1800 },
   { id: 'c40', en: '40-foot container', enHelp: 'The big container', am: 'ባለ 40 ጫማ ኮንቴይነር', amHelp: 'ትልቁ ኮንቴይነር', zh: '40 尺柜', zhHelp: '大柜', sea: 5000, local: 2200 },
 ];
+
+/* Suggest the size of the whole order from the space of every item in it.
+   space is in cubic metres. For heavy goods it stands for weight: 28 is the most one container may carry, and they really take about 40% of it. */
+export function suggest(items: { space: number; heavy?: boolean }[]): { size: string; containers: number } | null {
+  if (!items.length || items.some((item) => item.space <= 0)) return null;
+  const sum = (heavy: boolean) => items.reduce((total, item) => total + (Boolean(item.heavy) === heavy ? item.space : 0), 0);
+  const weight = sum(true);
+  const volume = sum(false) + weight * 0.4;
+  if (sum(false) + weight <= 1.5) return { size: 'boxes', containers: 1 };
+  if (sum(false) + weight <= 14) return { size: 'truck', containers: 1 };
+  const need = (room: number) => Math.max(1, Math.ceil(weight / 28), Math.ceil(volume / room));
+  const price = (id: string) => { const size = sizes.find((item) => item.id === id)!; return size.sea + size.local; };
+  return need(28) * price('c20') <= need(65) * price('c40') ? { size: 'c20', containers: need(28) } : { size: 'c40', containers: need(65) };
+}
 
 export function taxes(cif: number, rate: { duty: number; excise: number; surtax: number }) {
   const duty = (cif * rate.duty) / 100;

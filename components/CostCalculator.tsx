@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import Icon from '@/components/Icon';
 import catalogue from '@/data/specificProducts.json';
 import type { Lang } from '@/lib/i18n/routes';
@@ -10,6 +10,7 @@ import { buttonWhatsApp } from '@/lib/ui';
 
 const words = {
   en: {
+    add: 'Add another product to this order', order: 'Your order', addHelp: 'Added. Now choose the next product, or see the total for the whole order.', remove: 'Remove', change: 'Change', together: 'All products travel together, so you pay for one transport.', each: 'each', highest: 'We used the highest duty rate for some products. You may pay less.', 
     q1: 'What do you want to buy?', q2: 'What is the price in China?', q2car: 'Which car?', q3: 'How big is the order?',
     kind: 'Which one?', cars: 'How many cars?',
     knowOne: 'I know the price of one', knowTotal: 'I know the total price',
@@ -24,6 +25,7 @@ const words = {
     note: 'This is an estimate. Send it to us and we will find the real price for you.', other: 'We used the highest duty rate. Your product may pay less.', ask: 'Send to us on WhatsApp', hello: 'Hi Beyliana, I would like a real price for this.',
   },
   am: {
+    add: 'ሌላ ዕቃ ይጨምሩ', order: 'የእርስዎ ትዕዛዝ', addHelp: 'ተጨምሯል። ቀጣዩን ዕቃ ይምረጡ ወይም የሁሉንም ድምር ይመልከቱ።', remove: 'አጥፋ', change: 'ቀይር', together: 'ሁሉም ዕቃ አንድ ላይ ስለሚጫን የአንድ ጭነት ብቻ ይከፍላሉ።', each: 'አንዱ', highest: 'ለአንዳንድ ዕቃዎች ከፍተኛውን የቀረጥ መጠን ተጠቅመናል። ከዚህ ያነሰ ሊከፍሉ ይችላሉ።', 
     q1: 'ምን መግዛት ይፈልጋሉ?', q2: 'በቻይና ዋጋው ስንት ነው?', q2car: 'የትኛውን መኪና?', q3: 'ዕቃው ምን ያህል ቦታ ይይዛል?',
     kind: 'የትኛውን?', cars: 'ስንት መኪና?',
     knowOne: 'የአንዱን ዋጋ አውቃለሁ', knowTotal: 'ጠቅላላ ዋጋውን አውቃለሁ',
@@ -38,6 +40,7 @@ const words = {
     note: 'ይህ ግምት ነው። ይላኩልንና ትክክለኛውን ዋጋ እንፈልግልዎታለን።', other: 'ከፍተኛውን የቀረጥ መጠን ተጠቅመናል። የእርስዎ ዕቃ ከዚህ ያነሰ ሊከፍል ይችላል።', ask: 'በዋትስአፕ ይላኩልን', hello: 'ሰላም Beyliana፣ ይህን ዋጋ ማወቅ እፈልጋለሁ።',
   },
   zh: {
+    add: '再加一种产品', order: '您的订单', addHelp: '已添加。请选择下一种产品，或查看整个订单的总价。', remove: '删除', change: '修改', together: '所有产品一起运输，只付一次运费。', each: '每单位', highest: '部分产品按最高税率计算，实际可能更低。', 
     q1: '您想买什么？', q2: '在中国的价格是多少？', q2car: '哪款车？', q3: '订单有多大？',
     kind: '具体是哪一种？', cars: '需要几辆？',
     knowOne: '我知道单价', knowTotal: '我知道总价',
@@ -59,71 +62,130 @@ const pill = (on: boolean) => `min-h-11 rounded-full border-2 bg-white px-5 py-2
 const cars = catalogue.vehicles;
 const number = (value: number) => Math.round(value).toLocaleString('en-US');
 
+/* One product in the order, as the visitor typed it. */
+type Item = { key: number; productId: string; carId: string; kindId: string; mode: 'one' | 'total'; price: string; quantity: string };
+const blank = (key: number, productId: string, kindId = ''): Item => ({ key, productId, carId: cars[0].id, kindId, mode: productId === 'parts' || productId === 'other' ? 'total' : 'one', price: '', quantity: productId === 'car' ? '1' : '' });
+
+function read(item: Item, lang: Lang) {
+  const t = words[lang];
+  const isCar = item.productId === 'car';
+  const group = goods.find((entry) => entry.id === item.productId)!;
+  const options = kinds[item.productId] ?? [];
+  const kind = options.find((entry) => entry.id === item.kindId) ?? options[0];
+  const byTotal = !isCar && item.mode === 'total';
+  const car = cars.find((entry) => entry.id === item.carId)!;
+  const count = byTotal ? 1 : Math.max(0, Math.floor(Number(item.quantity) || 0));
+  const unit = isCar ? car.basePriceUsd : Math.max(0, Number(item.price) || 0);
+  const name = isCar ? `${car.make} ${car.model}` : byTotal || !kind ? group[lang] : kind[lang];
+  return {
+    isCar, options, kind, byTotal, count, unit, name, usd: unit * count,
+    rate: { duty: (!byTotal && kind?.duty) || group.duty, excise: group.excise, surtax: group.surtax },
+    highest: item.productId === 'other' || (!byTotal && Boolean(kind?.highest)),
+    space: isCar ? car.cbm * count : byTotal ? 0 : kind.cbm * count, heavy: Boolean(!byTotal && kind?.heavy),
+    amount: byTotal ? '' : isCar ? `x ${count}` : `${number(count)} ${t.unitName[kind.unit]}`,
+  };
+}
+
 export default function CostCalculator({ lang = 'en' }: { lang?: Lang }) {
   const t = words[lang];
-  const [productId, setProductId] = useState('car');
-  const [carId, setCarId] = useState(cars[0].id);
-  const [kindId, setKindId] = useState('');
-  const [mode, setMode] = useState<'one' | 'total'>('one');
-  const [price, setPrice] = useState('');
-  const [quantity, setQuantity] = useState('1');
+  const [saved, setSaved] = useState<Item[]>([]);
+  const [draft, setDraft] = useState<Item>(blank(1, 'car'));
   const [pickedSize, setPickedSize] = useState('');
   const [pickedContainers, setPickedContainers] = useState('');
   const [birrRate, setBirrRate] = useState(String(USD_TO_ETB));
+  const top = useRef<HTMLDivElement>(null);
 
-  const isCar = productId === 'car';
-  const group = goods.find((item) => item.id === productId)!;
-  const options = kinds[productId] ?? [];
-  const kind = options.find((item) => item.id === kindId) ?? options[0];
-  const product = { ...group, duty: kind?.duty ?? group.duty };
-  const byTotal = !isCar && mode === 'total';
-  const car = cars.find((item) => item.id === carId)!;
-  const count = byTotal ? 1 : Math.max(0, Math.floor(Number(quantity) || 0));
-  const unit = isCar ? car.basePriceUsd : Math.max(0, Number(price) || 0);
-  const goodsUsd = unit * count;
+  const { productId, carId, price, quantity } = draft;
+  const now = read(draft, lang);
+  const { isCar, options, kind, byTotal, count, unit } = now;
+  const lines = [...saved, ...(now.usd > 0 ? [draft] : [])].map((item) => ({ ...read(item, lang), key: item.key }));
+  const goodsUsd = lines.reduce((sum, line) => sum + line.usd, 0);
 
-  /* The order size comes from the quantity, unless the visitor picks one. */
-  const auto = kind && !byTotal ? suggest(kind, count) : null;
+  /* Cars have their own transport price. Everything else travels together, and its size comes from the quantities unless the visitor picks one. */
+  const together = lines.filter((line) => !line.isCar);
+  const needsSize = together.length > 0 || !isCar;
+  const auto = suggest(together);
   const sizeId = pickedSize || auto?.size || '';
-  const size = sizes.find((item) => item.id === sizeId);
+  const size = needsSize ? sizes.find((item) => item.id === sizeId) : undefined;
   const inContainers = sizeId === 'c20' || sizeId === 'c40';
   const autoContainers = auto && auto.size === sizeId ? auto.containers : 1;
   const containers = inContainers ? Math.max(1, Math.floor(Number(pickedContainers) || autoContainers)) : 1;
-  const sea = isCar ? car.cbm * 150 * count : (size?.sea ?? 0) * containers;
-  const local = isCar ? car.cbm * 60 * count : (size?.local ?? 0) * containers;
 
-  const chooseProduct = (id: string) => {
-    if (id === productId) return;
-    setProductId(id); setKindId(''); setPrice(''); setQuantity(id === 'car' ? '1' : ''); setPickedSize(''); setPickedContainers('');
-    setMode(id === 'parts' || id === 'other' ? 'total' : 'one');
+  /* Each product pays its share of the transport: by space when we know it, otherwise by price. */
+  const known = together.every((line) => line.space > 0);
+  const weigh = (line: (typeof lines)[number]) => (known ? line.space : line.usd);
+  const all = together.reduce((sum, line) => sum + weigh(line), 0) || 1;
+  const costs = lines.map((line) => {
+    const share = line.isCar ? 0 : weigh(line) / all;
+    const sea = line.isCar ? line.space * 150 : (size?.sea ?? 0) * containers * share;
+    const local = line.isCar ? line.space * 60 : (size?.local ?? 0) * containers * share;
+    const insurance = line.usd * 0.005;
+    const cif = line.usd + sea + insurance;
+    const tax = taxes(cif, line.rate);
+    return { ...line, cif, tax, transport: sea + insurance + local, total: line.usd + sea + insurance + local + tax.total };
+  });
+  const sum = (pick: (cost: (typeof costs)[number]) => number) => costs.reduce((value, cost) => value + pick(cost), 0);
+
+  const resetSize = () => { setPickedSize(''); setPickedContainers(''); };
+  const chooseProduct = (id: string) => { if (id !== productId) { setDraft(blank(draft.key, id)); resetSize(); } };
+  const chooseKind = (id: string) => { setDraft({ ...draft, kindId: id, price: '', quantity: '' }); resetSize(); };
+  const chooseMode = (mode: 'one' | 'total') => { setDraft({ ...draft, mode, price: '', quantity: '' }); resetSize(); };
+  const change = (part: Partial<Item>) => setDraft({ ...draft, ...part });
+  const show = () => requestAnimationFrame(() => top.current?.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
+
+  /* Keep the finished product and offer the next one from the same group that is not in the order yet. */
+  const add = () => {
+    const list = [...saved, draft];
+    const next = options.find((item) => !list.some((line) => line.productId === productId && (line.kindId || options[0].id) === item.id));
+    setSaved(list);
+    setDraft({ ...blank(Math.max(...list.map((item) => item.key)) + 1, productId, isCar ? '' : next?.id ?? ''), ...(isCar ? { quantity: '' } : {}) });
+    resetSize(); show();
   };
-  const chooseKind = (id: string) => { setKindId(id); setPrice(''); setQuantity(''); setPickedSize(''); setPickedContainers(''); };
-  const chooseMode = (next: 'one' | 'total') => { setMode(next); setPrice(''); setQuantity(''); setPickedSize(''); setPickedContainers(''); };
-  const insurance = goodsUsd * 0.005;
-  const cif = goodsUsd + sea + insurance;
-  const tax = taxes(cif, product);
-  const transport = sea + insurance + local;
-  const total = goodsUsd + transport + tax.total;
+  const edit = (item: Item) => { setSaved([...saved.filter((line) => line.key !== item.key), ...(now.usd > 0 ? [draft] : [])]); setDraft(item); resetSize(); show(); };
+  const remove = (key: number) => { setSaved(saved.filter((line) => line.key !== key)); resetSize(); };
+
+  const transport = sum((cost) => cost.transport);
+  const taxTotal = sum((cost) => cost.tax.total);
+  const total = sum((cost) => cost.total);
   const rate = Number(birrRate) || USD_TO_ETB;
   const birr = (usd: number) => `${number((usd * rate) / 100) === '0' ? number(usd * rate) : number(Math.round((usd * rate) / 100) * 100)} ${t.birr}`;
-  const ready = goodsUsd > 0 && (isCar || Boolean(size));
-  const waiting = !unit ? t.wait : !count ? t.waitMany : t.waitSize;
-  const name = isCar ? `${car.make} ${car.model}` : byTotal || !kind ? product[lang] : kind[lang];
-  const orderLine = byTotal ? name : isCar ? `${name} x ${count}` : `${name}: ${number(count)} ${t.unitName[kind.unit]}`;
-  const sizeLine = isCar || !size ? '' : `${size[lang]}${containers > 1 ? ` x ${containers}` : ''}`;
+  const ready = goodsUsd > 0 && (!together.length || Boolean(size));
+  const waiting = goodsUsd > 0 ? t.waitSize : !unit ? t.wait : t.waitMany;
+  const single = costs.length === 1 ? costs[0] : null;
+  const sizeLine = !size || !together.length ? '' : `${size[lang]}${containers > 1 ? ` x ${containers}` : ''}`;
   const parts = [
     { label: t.china, value: goodsUsd, color: 'bg-[#1d1d1f]' },
     { label: t.transport, value: transport, color: 'bg-[#0B4AB3]' },
-    { label: t.tax, value: tax.total, color: 'bg-[#C93C0A]' },
+    { label: t.tax, value: taxTotal, color: 'bg-[#C93C0A]' },
   ];
-  const lines = [
-    [`${t.base}`, cif], [`${t.duty} ${product.duty}%`, tax.duty], [`${t.excise} ${product.excise}%`, tax.excise], [`${t.surtax} ${product.surtax}%`, tax.surtax],
-    [`${t.levy} 3%`, tax.levy], [`${t.vat} 15%`, tax.vat], [`${t.withholding} 3%`, tax.withholding],
-  ].filter(([, value], index) => index === 0 || Number(value) > 0 || index === 1) as [string, number][];
+  /* The percentage is shown only when every product pays the same one. */
+  const percent = (key: 'duty' | 'excise' | 'surtax') => (costs.every((cost) => cost.rate[key] === costs[0].rate[key]) && costs.length ? ` ${costs[0].rate[key]}%` : '');
+  const taxLines = ([
+    [t.base, sum((cost) => cost.cif)], [`${t.duty}${percent('duty')}`, sum((cost) => cost.tax.duty)], [`${t.excise}${percent('excise')}`, sum((cost) => cost.tax.excise)], [`${t.surtax}${percent('surtax')}`, sum((cost) => cost.tax.surtax)],
+    [`${t.levy} 3%`, sum((cost) => cost.tax.levy)], [`${t.vat} 15%`, sum((cost) => cost.tax.vat)], [`${t.withholding} 3%`, sum((cost) => cost.tax.withholding)],
+  ] as [string, number][]).filter(([, value], index) => index < 2 || value > 0);
 
   return (
     <div className="grid gap-6 lg:grid-cols-[1fr_24rem] lg:items-start">
       <div className="space-y-12 rounded-3xl bg-[#f5f5f7] p-5 sm:p-10">
+        <div ref={top} className={`scroll-mt-24 ${saved.length ? '' : 'hidden'}`}>
+          <h2 className="text-2xl font-semibold tracking-tight text-[#1d1d1f]">{t.order}</h2>
+          <ul className="mt-4 divide-y divide-gray-200 rounded-2xl bg-white px-5">
+            {saved.map((item) => {
+              const line = read(item, lang);
+              return (
+                <li key={item.key} className="flex flex-wrap items-center justify-between gap-x-5 gap-y-1 py-3">
+                  <span className="text-lg font-medium text-[#1d1d1f]">{line.name}<span className="block text-base font-normal text-[#5f5f64]">{line.amount ? `${line.amount}, ` : ''}${number(line.usd)}</span></span>
+                  <span className="flex gap-1 text-base font-medium">
+                    <button type="button" onClick={() => edit(item)} aria-label={`${t.change}: ${line.name}`} className="min-h-11 px-3 text-[#0B4AB3] hover:underline">{t.change}</button>
+                    <button type="button" onClick={() => remove(item.key)} aria-label={`${t.remove}: ${line.name}`} className="min-h-11 px-3 text-[#424245] hover:underline">{t.remove}</button>
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+          <p className="mt-3 text-base text-[#424245]" aria-live="polite">{saved.length ? t.addHelp : ''}</p>
+        </div>
         <fieldset>
           <legend className="text-2xl font-semibold tracking-tight text-[#1d1d1f]">1. {t.q1}</legend>
           <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
@@ -149,12 +211,12 @@ export default function CostCalculator({ lang = 'en' }: { lang?: Lang }) {
           {isCar ? (
             <div className="mt-4 grid gap-5 sm:grid-cols-[1fr_9rem]">
               <label className="block text-base text-[#424245]">{t.china}
-                <select value={carId} onChange={(event) => setCarId(event.target.value)} className={`${field} !text-[17px]`}>
+                <select value={carId} onChange={(event) => change({ carId: event.target.value })} className={`${field} !text-[17px]`}>
                   {cars.map((item) => <option key={item.id} value={item.id}>{item.make} {item.model}: ${number(item.basePriceUsd)}</option>)}
                 </select>
               </label>
               <label className="block text-base text-[#424245]">{t.cars}
-                <input type="number" inputMode="numeric" min={1} value={quantity} onChange={(event) => setQuantity(event.target.value)} className={field} />
+                <input type="number" inputMode="numeric" min={1} value={quantity} onChange={(event) => change({ quantity: event.target.value })} className={field} />
               </label>
             </div>
           ) : (
@@ -165,30 +227,31 @@ export default function CostCalculator({ lang = 'en' }: { lang?: Lang }) {
               </div>
               {byTotal ? (
                 <label className="mt-6 block text-base text-[#424245]">{t.totalPrice}
-                  <input type="number" inputMode="decimal" min={0} step="any" value={price} onChange={(event) => setPrice(event.target.value)} placeholder={`${t.example}: 3000`} className={field} />
+                  <input type="number" inputMode="decimal" min={0} step="any" value={price} onChange={(event) => change({ price: event.target.value })} placeholder={`${t.example}: 3000`} className={field} />
                   <span className="mt-2 block">{t.totalHelp}</span>
                 </label>
               ) : (
                 <>
                   <div className="mt-6 grid items-end gap-5 sm:grid-cols-2">
                     <label className="block text-base text-[#424245]">{t.price[kind.unit]}
-                      <input type="number" inputMode="decimal" min={0} step="any" value={price} onChange={(event) => setPrice(event.target.value)} placeholder={`${t.example}: ${kind.example[0]}`} className={field} />
+                      <input type="number" inputMode="decimal" min={0} step="any" value={price} onChange={(event) => change({ price: event.target.value })} placeholder={`${t.example}: ${kind.example[0]}`} className={field} />
                     </label>
                     <label className="block text-base text-[#424245]">{t.many[kind.unit]}
-                      <input type="number" inputMode="numeric" min={1} value={quantity} onChange={(event) => setQuantity(event.target.value)} placeholder={`${t.example}: ${kind.example[1]}`} className={field} />
+                      <input type="number" inputMode="numeric" min={1} value={quantity} onChange={(event) => change({ quantity: event.target.value })} placeholder={`${t.example}: ${kind.example[1]}`} className={field} />
                     </label>
                   </div>
-                  {goodsUsd > 0 && <p className="mt-4 text-lg text-[#1d1d1f]">{number(count)} {t.unitName[kind.unit]} × ${unit.toLocaleString('en-US')} = <strong className="font-semibold">${number(goodsUsd)}</strong> {t.allGoods}</p>}
+                  {now.usd > 0 && <p className="mt-4 text-lg text-[#1d1d1f]">{number(count)} {t.unitName[kind.unit]} × ${unit.toLocaleString('en-US')} = <strong className="font-semibold">${number(now.usd)}</strong> {t.allGoods}</p>}
                 </>
               )}
             </>
           )}
+          {now.usd > 0 && <button type="button" onClick={add} className="mt-6 flex min-h-12 w-full items-center justify-center gap-2 rounded-full border-2 border-[#0B4AB3] bg-white px-6 py-2.5 text-[17px] font-medium text-[#0B4AB3] hover:bg-[#0B4AB3] hover:text-white sm:w-auto"><span aria-hidden="true" className="text-2xl font-light leading-none">+</span>{t.add}</button>}
         </fieldset>
 
-        {!isCar && (
+        {needsSize && (
           <fieldset>
             <legend className="text-2xl font-semibold tracking-tight text-[#1d1d1f]">3. {t.q3}</legend>
-            <p className="mt-2 text-base text-[#424245]">{auto && !pickedSize ? t.chosen : t.unsure}</p>
+            <p className="mt-2 text-base text-[#424245]">{auto && !pickedSize ? t.chosen : t.unsure}{together.length > 1 ? ` ${t.together}` : ''}</p>
             <div className="mt-5 grid grid-cols-2 gap-3">
               {sizes.map((item) => (
                 <button key={item.id} type="button" aria-pressed={item.id === sizeId} onClick={() => { setPickedSize(item.id); setPickedContainers(''); }} className={choice(item.id === sizeId)}>
@@ -213,7 +276,7 @@ export default function CostCalculator({ lang = 'en' }: { lang?: Lang }) {
             <div aria-live="polite">
               <p className="mt-1 text-[34px] font-semibold leading-tight tracking-tight text-[#1d1d1f]">{birr(total)}</p>
               <p className="text-[#5f5f64]">{t.about} ${number(total)}</p>
-              {count > 1 && <p className="mt-2 font-medium text-[#1d1d1f]">{isCar ? t.carUnit : t.eachUnit[kind.unit]}: {birr(total / count)}</p>}
+              {single && single.count > 1 && <p className="mt-2 font-medium text-[#1d1d1f]">{single.isCar ? t.carUnit : t.eachUnit[single.kind.unit]}: {birr(total / single.count)}</p>}
             </div>
             <div aria-hidden="true" className="mt-6 flex h-3 gap-0.5 overflow-hidden rounded-full">
               {parts.map((part) => <span key={part.label} className={part.color} style={{ width: `${(part.value / total) * 100}%` }} />)}
@@ -226,17 +289,27 @@ export default function CostCalculator({ lang = 'en' }: { lang?: Lang }) {
                 </div>
               ))}
             </dl>
+            {costs.length > 1 && (
+              <ul className="mt-5 space-y-3 border-t border-gray-200 pt-5">
+                {costs.map((cost) => (
+                  <li key={cost.key} className="flex items-start justify-between gap-4">
+                    <span className="font-medium text-[#1d1d1f]">{cost.name}<span className="block text-sm font-normal text-[#5f5f64]">{cost.amount}</span></span>
+                    <span className="whitespace-nowrap text-right font-medium text-[#1d1d1f]">{birr(cost.total)}{cost.count > 1 && <span className="block text-sm font-normal text-[#5f5f64]">{t.each} {birr(cost.total / cost.count)}</span>}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
             <details className="mt-5 border-t border-gray-200 pt-2">
               <summary className="cursor-pointer py-2 font-medium text-[#0B4AB3]">{t.how}</summary>
               <dl className="mt-1 space-y-2 text-sm text-[#424245]">
-                {lines.map(([label, value]) => <div key={label} className="flex justify-between gap-4"><dt>{label}</dt><dd className="whitespace-nowrap">{birr(value)}</dd></div>)}
+                {taxLines.map(([label, value]) => <div key={label} className="flex justify-between gap-4"><dt>{label}</dt><dd className="whitespace-nowrap">{birr(value)}</dd></div>)}
               </dl>
               <label className="mt-4 block text-sm text-[#424245]">{t.rate}
                 <input type="number" inputMode="decimal" min={1} step="any" value={birrRate} onChange={(event) => setBirrRate(event.target.value)} className={`${field} h-11 text-base`} />
               </label>
             </details>
-            <a href={whatsappLink([t.hello, '', orderLine, sizeLine, `${t.china}: $${number(goodsUsd)}`, `${t.total}: ${birr(total)}`].filter((line, index) => line || index === 1).join('\n'))} target="_blank" rel="noopener noreferrer" className={`${buttonWhatsApp} mt-6 w-full`}>{t.ask}</a>
-            <p className="mt-4 text-sm text-[#5f5f64]">{productId === 'other' ? `${t.other} ` : ''}{t.note}</p>
+            <a href={whatsappLink([t.hello, '', ...costs.map((cost) => `${cost.name}${cost.amount ? `: ${cost.amount}` : ''}${costs.length > 1 ? `, $${number(cost.usd)}` : ''}`), sizeLine, `${t.china}: $${number(goodsUsd)}`, `${t.total}: ${birr(total)}`].filter((line, index) => line || index === 1).join('\n'))} target="_blank" rel="noopener noreferrer" className={`${buttonWhatsApp} mt-6 w-full`}>{t.ask}</a>
+            <p className="mt-4 text-sm text-[#5f5f64]">{costs.some((cost) => cost.highest) ? `${single ? t.other : t.highest} ` : ''}{t.note}</p>
           </>
         ) : <p className="mt-3 text-xl text-[#1d1d1f]" aria-live="polite">{waiting}</p>}
       </section>
