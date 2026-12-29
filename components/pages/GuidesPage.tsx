@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import PageHero from '@/components/PageHero';
+import StartHere from '@/components/StartHere';
 import { guides } from '@/lib/guides';
 import { t, pageMeta } from '@/lib/i18n';
 import { to, type Lang } from '@/lib/i18n/routes';
@@ -30,6 +31,7 @@ export default function GuidesPage({ lang }: { lang: Lang }) {
           <h2 className="mt-2 max-w-2xl text-3xl font-semibold tracking-tight text-[#1d1d1f] md:text-4xl">{first.title}</h2>
           <p className="mt-3 max-w-2xl text-lg text-[#424245]">{first.excerpt}</p>
         </Link>
+        <div className="mt-6"><StartHere lang={lang} short /></div>
         {groups.map((group) => (
           <section key={group.title} className="mt-16">
             <h2 className={h2}>{t(group.title, lang)}</h2>

@@ -364,4 +364,16 @@ export const pageText: Record<string, [string, string]> = {
   'Short answers': ['አጭር መልሶች', '简短回答'],
   'How to choose a sourcing agent': ['የግዢ ወኪል እንዴት ይመረጣል?', '如何选择采购代理'],
   'All questions': ['ሁሉም ጥያቄዎች', '全部问题'],
+  /* New to importing */
+  'New to importing? Start here.': ['ለአስመጪነት አዲስ ነዎት? ከዚህ ይጀምሩ።', '第一次做进口？从这里开始。'],
+  'New to importing? Ask us.': ['ለአስመጪነት አዲስ ነዎት? ይጠይቁን።', '第一次做进口？问我们。'],
+  'See what sells': ['ምን እንደሚሸጥ ይዩ', '看看什么好卖'],
+  'The ten products Ethiopia buys most from China, with the tax on each.': ['ኢትዮጵያ ከቻይና በብዛት የምትገዛቸው አሥር ዕቃዎችና የእያንዳንዳቸው ግብር።', '埃塞俄比亚从中国购买最多的十种产品，以及各自的税费。'],
+  'Learn the steps': ['ሂደቱን ይወቁ', '了解步骤'],
+  'The licence, the bank, the money and your first order.': ['ፈቃዱ፣ ባንኩ፣ ገንዘቡና የመጀመሪያ ትዕዛዝዎ።', '执照、银行、资金和第一笔订单。'],
+  'Know the cost': ['ወጪውን ይወቁ', '算清成本'],
+  'Choose your products and see the full cost in birr.': ['ዕቃዎችዎን መርጠው ሙሉ ወጪውን በብር ይመልከቱ።', '选择产品，查看以比尔计算的总成本。'],
+  'Choose your products. See the full cost in birr.': ['ዕቃዎችዎን ይምረጡ፤ ሙሉ ወጪውን በብር ይመልከቱ።', '选择产品，查看以比尔计算的总成本。'],
+  'Not sure? Write to us.': ['እርግጠኛ አይደሉም? ይጻፉልን።', '还不确定？写信给我们。'],
+  'We are here to answer your questions. You do not need to know the product or the steps yet.': ['ጥያቄዎን ለመመለስ ዝግጁ ነን። ዕቃውንም ሆነ ሂደቱን ገና ባያውቁ ችግር የለውም።', '我们随时解答您的问题。您还不了解产品或流程也没关系。'],
 };

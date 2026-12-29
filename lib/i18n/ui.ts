@@ -88,6 +88,20 @@ export const uiText: Record<string, [string, string]> = {
   'done': ['ተጠናቋል', '已完成'],
   'Your ticks are cleared when you leave this page. Print it to keep a copy.': ['ከዚህ ገጽ ከወጡ ምልክቶቹ ይጠፋሉ፤ እንዲቀመጥልዎ ያትሙት።', '离开本页后勾选会清除。如需保存请打印。'],
   'Print checklist': ['ዝርዝሩን አትም', '打印清单'],
+  /* New to importing */
+  'When should we call you back?': ['መቼ እንደውልልዎ?', '我们什么时候给您回电话？'],
+  'Morning, 9 AM to 12 PM': ['ጠዋት፣ ከ3 እስከ 6 ሰዓት', '上午 9 点至 12 点（埃塞时间）'],
+  'Afternoon, 1 PM to 5 PM': ['ከሰዓት በኋላ፣ ከ7 እስከ 11 ሰዓት', '下午 1 点至 5 点（埃塞时间）'],
+  'No call, write to me': ['አይደወልልኝ፤ ይጻፉልኝ', '不用打电话，请文字回复'],
+  'Please call me back in the morning, 9 AM to 12 PM in Addis Ababa.': ['እባክዎ ጠዋት ከ3 እስከ 6 ሰዓት ባለው ጊዜ ይደውሉልኝ።', '请在埃塞俄比亚时间上午 9 点至 12 点给我回电话。'],
+  'Please call me back in the afternoon, 1 PM to 5 PM in Addis Ababa.': ['እባክዎ ከሰዓት በኋላ ከ7 እስከ 11 ሰዓት ባለው ጊዜ ይደውሉልኝ።', '请在埃塞俄比亚时间下午 1 点至 5 点给我回电话。'],
+  'Please answer me here in writing.': ['እባክዎ እዚሁ በጽሑፍ ይመልሱልኝ።', '请在这里用文字回复我。'],
+  'Hi Beyliana, I am new to importing and I have questions.': ['ሰላም Beyliana፣ ለአስመጪነት አዲስ ነኝ፤ ጥያቄዎች አሉኝ።', '您好 Beyliana，我第一次做进口，有一些问题。'],
+  'My name': ['ስሜ', '我的姓名'],
+  'My phone number': ['ስልክ ቁጥሬ', '我的电话'],
+  'My question': ['ጥያቄዬ', '我的问题'],
+  'I am new to importing': ['ለአስመጪነት አዲስ ነኝ', '我第一次做进口'],
+  'Your message is copied. Add us on WeChat and paste it.': ['መልእክትዎ ተቀድቷል። ዊቻት ላይ ይጨምሩንና ይለጥፉት።', '消息已复制。请添加我们的微信并粘贴发送。'],
 };
 
 export function ui(text: string, lang: Lang): string {

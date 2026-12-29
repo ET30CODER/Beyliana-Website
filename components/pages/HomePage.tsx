@@ -3,6 +3,7 @@ import Container, { type Goods } from '@/components/Container';
 import Icon from '@/components/Icon';
 import JsonLd from '@/components/JsonLd';
 import Photo from '@/components/Photo';
+import StartHere from '@/components/StartHere';
 import { photos, productPhotos } from '@/lib/photos';
 import { products } from '@/lib/products';
 import { site, whatsappLink } from '@/lib/site';
@@ -93,6 +94,8 @@ export default function HomePage({ lang }: { lang: Lang }) {
           </ol>
         </div>
       </section>
+
+      <section className={`${wrap} pt-20 md:pt-28`}><StartHere lang={lang} /></section>
 
       <section className={`${wrap} pt-20 md:pt-28`}>
         <h2 className={h2}>{t('From our work', lang)}</h2>

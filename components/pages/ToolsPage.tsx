@@ -3,6 +3,7 @@ import ContainerCalculator from '@/components/ContainerCalculator';
 import CostCalculator from '@/components/CostCalculator';
 import ImportChecklist from '@/components/ImportChecklist';
 import PageHero from '@/components/PageHero';
+import StartHere from '@/components/StartHere';
 import rates from '@/data/hsCodes.json';
 import { taxes } from '@/lib/landed';
 import { h2, textLink, wrap } from '@/lib/ui';
@@ -22,9 +23,10 @@ const more = [
 export default function ToolsPage({ lang }: { lang: Lang }) {
   return (
     <>
-      <PageHero title={t('What will it cost in Ethiopia?', lang)} subtitle={t('Answer three simple questions. See the full cost in birr.', lang)} />
+      <PageHero title={t('What will it cost in Ethiopia?', lang)} subtitle={t('Choose your products. See the full cost in birr.', lang)} />
       <div className={wrap}>
         <CostCalculator lang={lang} />
+        <div className="pt-20"><StartHere lang={lang} short /></div>
 
         <section id="rates" className="scroll-mt-24 py-20">
           <h2 className={h2}>{t('How much tax for each product?', lang)}</h2>
